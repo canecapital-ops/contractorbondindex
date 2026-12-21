@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import '../styles/design-v2.css';
+import SisterNetwork from '../components/SisterNetwork.astro';
 
 interface Props {
   title: string;
@@ -117,6 +118,7 @@ const isInner = Astro.url.pathname !== '/' && Astro.url.pathname !== '';
             </ul>
           </div>
         </div>
+        <SisterNetwork />
         <div class="footer-bottom">
           <p style="margin:0 0 6px;">
             &copy; 2026 Cane Capital LLC. All rights reserved. ContractorBondIndex.com is an independent informational publisher and is not a licensed insurance producer, broker, or surety agency.
