@@ -4,6 +4,7 @@ import QuoteCards from "../components/QuoteCards.astro";
 import { getStates, getTrades, formatCurrency } from "../lib/data";
 import NextSteps from '../components/NextSteps.astro';
 import LatestUpdates from '../components/LatestUpdates.astro';
+import QuantumSuretyCTA from '../components/QuantumSuretyCTA.astro';
 
 const states = getStates();
 const trades = getTrades();
@@ -97,6 +98,8 @@ const jsonLd = [
     </div>
   </section>
 
+  <QuantumSuretyCTA placement="home-quick-texas" dynamic={true} />
+
   <section class="section" id="states">
     <div class="container">
       <h2 class="section-title">2026 Verified State Contractor Licensing &amp; Bond Matrix</h2>
@@ -166,6 +169,8 @@ const jsonLd = [
     </div>
   </section>
 
+  <QuantumSuretyCTA placement="home-texas-bond-quote" />
+
   <QuoteCards
     contextSlug="homepage"
     heading="Top Commercial Insurance Carriers for US Contractors"
@@ -209,6 +214,7 @@ const jsonLd = [
         : "Check local city bond rules";
       qkGl.textContent = fmt(s.insurance.glMinAmount);
       qkTradeGl.textContent = "$" + t.glMonthlyLow + "–$" + t.glMonthlyHigh + "/mo";
+    document.querySelectorAll('[data-qs-dynamic="texas"]').forEach(el => { el.hidden = s.slug !== "texas"; });
     }
 
     stateSel.addEventListener("change", updateQuick);

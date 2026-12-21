@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import QuoteCards from "../../components/QuoteCards.astro";
 import { getStates, getTrades, type TradeData } from "../../lib/data";
 import NextSteps from '../../components/NextSteps.astro';
+import QuantumSuretyCTA from '../../components/QuantumSuretyCTA.astro';
 
 export async function getStaticPaths() {
   const trades = getTrades();
@@ -233,6 +234,8 @@ const jsonLd = [
     </div>
   </section>
 
+  <QuantumSuretyCTA placement="trade-calculator-texas" dynamic={true} />
+
   <QuoteCards
     contextSlug={"trade_" + trade.slug}
     vendorIds={trade.topVendorIds}
@@ -276,6 +279,7 @@ const jsonLd = [
       outTotal.textContent = fmt(glYrLow + wcLow) + " – " + fmt(glYrHigh + wcHigh);
       stateLink.setAttribute("href", "/" + s.slug + "-contractor-license-bond-calculator/");
       stateLink.textContent = "Open " + s.name + " statutory calculator →";
+      document.querySelectorAll('[data-qs-dynamic="texas"]').forEach(el => { el.hidden = s.slug !== "texas"; });
     }
 
     [elState, elRev, elPay, elLimit].forEach(el => el.addEventListener("input", recalc));

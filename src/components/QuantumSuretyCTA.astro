@@ -1,0 +1,74 @@
+---
+// Quantum Surety partner CTA — TEXAS BONDS ONLY (Cane Capital LLC affiliate).
+// Render this ONLY on Texas-specific pages, or hidden (dynamic=true) on pages with a state selector
+// where client script reveals it only while Texas is selected. Never place it on non-Texas state pages.
+// Never mention commission rates on the public site.
+export interface Props {
+  placement?: string;
+  /** When true, the card starts hidden and is revealed by page script only when Texas is selected. */
+  dynamic?: boolean;
+  variant?: "full" | "compact";
+}
+const { placement = "texas-bond", dynamic = false, variant = "full" } = Astro.props;
+export const QUANTUM_SURETY_URL = "https://quantumsurety.bond/get-bond?ref=QS-ALANSKA79B";
+const hid = "qs-h-" + placement.replace(/[^a-z0-9-]/gi, "");
+---
+<section
+  class={"section-tight qs-section" + (variant === "compact" ? " qs-compact" : "")}
+  aria-labelledby={hid}
+  data-qs-dynamic={dynamic ? "texas" : undefined}
+  hidden={dynamic}
+>
+  <div class="container">
+    <div class="qs-card">
+      <div class="qs-copy">
+        <div class="qs-kicker"><span class="qs-tx">TX</span> Texas Surety Bonds &middot; Partner</div>
+        <h2 id={hid} class="qs-title">Texas Contractor Bond Quote</h2>
+        <p class="qs-text">
+          Need a bond for Texas work? Quantum Surety is a Texas surety bond provider (TDI-licensed Texas surety agency)
+          offering online Texas contractor license and city permit / right-of-way bonds, with same-day PDF bond
+          certificates by email. Texas has no statewide general contractor bond, but many Texas cities and project
+          owners require a local bond, so confirm the bond type and amount your city or contract requires.
+        </p>
+        <ul class="qs-points">
+          <li>Texas contractor license bonds</li>
+          <li>Texas city permit &amp; right-of-way bonds</li>
+          <li>Apply online, same-day certificate</li>
+        </ul>
+      </div>
+      <div class="qs-action">
+        <a
+          class="btn btn-primary qs-cta quantum-surety-cta"
+          href={QUANTUM_SURETY_URL}
+          target="_blank"
+          rel="sponsored noopener"
+          data-affiliate="quantum-surety"
+          data-partner="quantum-surety"
+          data-cta-slot={placement}
+        >
+          Get a Texas Bond Quote &rarr;
+        </a>
+        <div class="qs-foot">
+          Affiliate link: Cane Capital LLC may earn a commission if you buy a bond through Quantum Surety, at no extra cost to you.
+          Bond pricing and eligibility are set by Quantum Surety. <a href="/disclosure/">Affiliate disclosure</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+.qs-section{padding-top:10px;padding-bottom:10px}
+.qs-section[hidden]{display:none!important}
+.qs-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);gap:24px;align-items:center;padding:24px 26px;border-radius:var(--p-radius,14px);background:linear-gradient(135deg,#fff7e6 0%,#fff 55%);border:1px solid color-mix(in srgb,var(--p-accent,#b7791f) 32%,var(--p-line,#e3e8ef));border-left:5px solid var(--p-cta,#e0a020);box-shadow:var(--p-shadow,0 1px 2px rgba(11,18,32,.05))}
+.qs-kicker{display:flex;align-items:center;gap:8px;font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--p-accent-ink,#8a5a10)}
+.qs-tx{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:22px;padding:0 6px;border-radius:6px;background:#0b1f33;color:#f5c451;font-size:.72rem;letter-spacing:.04em}
+.qs-title{margin:8px 0 8px;font-family:var(--p-display);font-size:clamp(1.15rem,2.2vw,1.45rem);font-weight:800;letter-spacing:-.015em;color:var(--p-ink,#0b1220);line-height:1.25}
+.qs-text{margin:0;font-size:.93rem;line-height:1.55;color:var(--p-muted,#56657a)}
+.qs-points{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;padding:0;margin:12px 0 0}
+.qs-points li{position:relative;padding-left:18px;font-size:.84rem;font-weight:600;color:var(--p-ink,#0b1220)}
+.qs-points li::before{content:"\2713";position:absolute;left:0;color:var(--p-accent,#b7791f);font-weight:800}
+.qs-action{display:flex;flex-direction:column;gap:8px;text-align:center}
+.qs-action .btn{width:100%}
+.qs-foot{font-size:.76rem;line-height:1.45;color:var(--p-muted,#56657a)}
+@media (max-width:760px){.qs-card{grid-template-columns:1fr;padding:20px 18px;gap:16px}}
+</style>

@@ -4,6 +4,7 @@ import QuoteCards from "../../components/QuoteCards.astro";
 import { getStates, getTrades, formatCurrency, type StateData } from "../../lib/data";
 import { calculateStateCosts } from "../../lib/calculator";
 import NextSteps from '../../components/NextSteps.astro';
+import QuantumSuretyCTA from '../../components/QuantumSuretyCTA.astro';
 
 export async function getStaticPaths() {
   const states = getStates();
@@ -294,6 +295,8 @@ const jsonLd = [
       </div>
     </div>
   </section>
+
+  {state.slug === "texas" && <QuantumSuretyCTA placement="texas-state-calculator" />}
 
   <QuoteCards
     contextSlug={"state_" + state.slug}
