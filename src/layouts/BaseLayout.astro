@@ -1,0 +1,103 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  jsonLd?: Record<string, unknown>[];
+}
+
+const { title, description, canonicalPath, jsonLd = [] } = Astro.props;
+const siteOrigin = "https://contractorbondindex.com";
+const canonicalUrl = new URL(canonicalPath, siteOrigin).toString();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ContractorBondIndex" />
+    {jsonLd.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">
+          <span>ContractorBondIndex</span>
+          <span class="brand-badge">2026 Verified</span>
+        </a>
+        <nav class="main-nav" aria-label="Primary Navigation">
+          <a href="/#states">State Calculators</a>
+          <a href="/#trades">Trade Insurance</a>
+          <a href="/compare/hiscox-vs-thimble-vs-embroker-vs-next/">Compare Carriers</a>
+          <a href="/about/">Methodology</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <strong style="color:#fff;font-size:1rem;">ContractorBondIndex.com</strong>
+            <p style="margin:8px 0 0;">
+              Primary-source state contractor licensing fee, statutory surety bond, and commercial insurance cost directory operated by <strong>Cane Capital LLC</strong>.
+            </p>
+          </div>
+          <div>
+            <strong style="color:#fff;">Top States</strong>
+            <ul style="list-style:none;padding:0;margin:8px 0 0;line-height:1.9;">
+              <li><a href="/california-contractor-license-bond-calculator/">California (CSLB)</a></li>
+              <li><a href="/texas-contractor-license-bond-calculator/">Texas (TDLR)</a></li>
+              <li><a href="/florida-contractor-license-bond-calculator/">Florida (DBPR)</a></li>
+              <li><a href="/washington-contractor-license-bond-calculator/">Washington (L&amp;I)</a></li>
+              <li><a href="/arizona-contractor-license-bond-calculator/">Arizona (ROC)</a></li>
+            </ul>
+          </div>
+          <div>
+            <strong style="color:#fff;">Trade Calculators</strong>
+            <ul style="list-style:none;padding:0;margin:8px 0 0;line-height:1.9;">
+              <li><a href="/general-contractor-insurance-cost-calculator/">General Contractor</a></li>
+              <li><a href="/electrician-insurance-cost-calculator/">Electrician</a></li>
+              <li><a href="/plumber-insurance-cost-calculator/">Plumber</a></li>
+              <li><a href="/hvac-insurance-cost-calculator/">HVAC Contractor</a></li>
+              <li><a href="/roofer-insurance-cost-calculator/">Roofing Contractor</a></li>
+            </ul>
+          </div>
+          <div>
+            <strong style="color:#fff;">Trust &amp; Legal</strong>
+            <ul style="list-style:none;padding:0;margin:8px 0 0;line-height:1.9;">
+              <li><a href="/compare/hiscox-vs-thimble-vs-embroker-vs-next/">Carrier Comparison</a></li>
+              <li><a href="/about/">About &amp; Sources</a></li>
+              <li><a href="/disclosure/">FTC Affiliate Disclosure</a></li>
+              <li><a href="/privacy/">Privacy Policy</a></li>
+              <li><a href="/terms/">Terms &amp; Disclaimer</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p style="margin:0 0 6px;">
+            &copy; 2026 Cane Capital LLC. All rights reserved. ContractorBondIndex.com is an independent informational publisher and is not a licensed insurance producer, broker, or surety agency.
+          </p>
+          <p style="margin:0;">
+            FTC Disclosure: We may receive referral compensation when you request quotes through partner links on this site, at no extra cost to you. Statutory board fees and bond minimums are verified from official state agencies; bond premium and insurance figures are illustrative market ranges.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

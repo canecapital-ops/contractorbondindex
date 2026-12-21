@@ -1,0 +1,231 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import QuoteCards from "../../components/QuoteCards.astro";
+import { getStates, getTrades, type TradeData } from "../../lib/data";
+
+export async function getStaticPaths() {
+  const trades = getTrades();
+  return trades.map((trade) => ({
+    params: { trade: trade.slug },
+    props: { trade },
+  }));
+}
+
+interface Props {
+  trade: TradeData;
+}
+
+const { trade } = Astro.props;
+const states = getStates();
+const allTrades = getTrades();
+const canonicalPath = "/" + trade.slug + "-insurance-cost-calculator/";
+const pageTitle = trade.name + " Insurance Cost Calculator (2026) — GL, Workers' Comp & Bonds | ContractorBondIndex";
+const pageDesc = "Estimate 2026 " + trade.name + " General Liability, Workers' Compensation, and state license surety bond costs by revenue, payroll, and state.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": trade.name + " Insurance Cost Calculator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://contractorbondindex.com" + canonicalPath,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://contractorbondindex.com/" },
+      { "@type": "ListItem", "position": 2, "name": trade.name + " Insurance Calculator", "item": "https://contractorbondindex.com" + canonicalPath }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": trade.faqs.map(f => ({
+      "@type": "Question",
+      "name": f.q,
+      "acceptedAnswer": { "@type": "Answer", "text": f.a }
+    }))
+  }
+];
+---
+<BaseLayout
+  title={pageTitle}
+  description={pageDesc}
+  canonicalPath={canonicalPath}
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="/">Home</a> &rsaquo; <span>{trade.name} Insurance Cost Calculator</span>
+      </div>
+      <span class="verified-pill">Risk Class: {trade.riskTier} &middot; 2026 Market Benchmarks</span>
+      <h1>{trade.name} Insurance Cost Calculator</h1>
+      <p class="lead">{trade.summary}</p>
+    </div>
+  </section>
+
+  <section class="container calc-panel">
+    <div class="calc-layout">
+      <div class="card">
+        <h2 class="section-title" style="font-size:1.2rem;margin-bottom:14px;">Estimate Your {trade.name} Policy Costs</h2>
+        <div class="form-group">
+          <label for="tc-state">Operating State</label>
+          <select id="tc-state" class="form-control">
+            {states.map(s => (
+              <option value={s.slug}>{s.name} ({s.abbr})</option>
+            ))}
+          </select>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="tc-rev">Annual Revenue ($)</label>
+            <input id="tc-rev" class="form-control num" type="number" min="25000" max="20000000" step="25000" value="300000" />
+          </div>
+          <div class="form-group">
+            <label for="tc-pay">Annual W-2 Payroll ($)</label>
+            <input id="tc-pay" class="form-control num" type="number" min="0" max="10000000" step="10000" value="75000" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="tc-limit">General Liability Limit</label>
+          <select id="tc-limit" class="form-control">
+            <option value="1" selected>$1,000,000 / $2,000,000 (Standard)</option>
+            <option value="1.28">$2,000,000 / $4,000,000 (Commercial)</option>
+          </select>
+        </div>
+        <div class="notice-box">
+          <strong>Typical Policy Limits:</strong> {trade.typicalLimits}. Insurance figures shown are illustrative market ranges; final rates depend on loss history, subcontractor mix, and carrier underwriting.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title" style="font-size:1.2rem;margin-bottom:14px;">Estimated Annual {trade.name} Coverage Budget</h2>
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">Est. General Liability / Mo</div>
+            <div class="kpi-value" id="tc-gl-mo">$0</div>
+            <div class="kpi-note" id="tc-gl-yr">$0 / year</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Est. Workers' Comp / Yr</div>
+            <div class="kpi-value" id="tc-wc-yr">$0</div>
+            <div class="kpi-note">Rate: &#36;{trade.wcRatePer100Low}–&#36;{trade.wcRatePer100High} per $100 payroll</div>
+          </div>
+        </div>
+        <div class="kpi-box highlight" style="margin-bottom:14px;">
+          <div class="kpi-label">Combined Annual GL + Workers' Comp Estimate</div>
+          <div class="kpi-value" id="tc-total" style="font-size:1.6rem;">$0</div>
+          <div class="kpi-note">
+            Plus state statutory fees &amp; bonds: <a id="tc-state-link" href="/california-contractor-license-bond-calculator/">Open state statutory calculator &rarr;</a>
+          </div>
+        </div>
+        <a class="btn btn-primary" style="width:100%;" href="#quotes">
+          Compare {trade.name} Quotes Now &darr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="section-title" style="font-size:1.25rem;">Essential {trade.name} Coverage Checklist</h2>
+          <ul style="padding-left:18px;color:var(--slate-700);line-height:1.75;margin:10px 0 0;">
+            {trade.coverageChecklist.map(item => (
+              <li>{item}</li>
+            ))}
+          </ul>
+          <h3 style="margin:20px 0 8px;font-size:1rem;color:var(--navy);">Check State-Specific Licensing &amp; Bond Rules</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            {states.map(s => (
+              <a
+                href={"/" + s.slug + "-contractor-license-bond-calculator/"}
+                style="font-size:0.82rem;background:var(--slate-100);padding:4px 9px;border-radius:5px;color:var(--navy);font-weight:600;"
+              >
+                {s.name} ({s.abbr})
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title" style="font-size:1.25rem;">{trade.name} Insurance FAQs</h2>
+          {trade.faqs.map(f => (
+            <div class="faq-item">
+              <h3>{f.q}</h3>
+              <p>{f.a}</p>
+            </div>
+          ))}
+          <div style="margin-top:16px;">
+            <strong style="font-size:0.86rem;color:var(--navy);">Other Trade Calculators:</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+              {allTrades.filter(t => t.slug !== trade.slug).map(other => (
+                <a
+                  href={"/" + other.slug + "-insurance-cost-calculator/"}
+                  style="font-size:0.82rem;background:var(--slate-100);padding:4px 9px;border-radius:5px;color:var(--navy);font-weight:600;"
+                >
+                  {other.name}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <QuoteCards
+    contextSlug={"trade_" + trade.slug}
+    vendorIds={trade.topVendorIds}
+    heading={"Best Insurance Carriers for " + trade.shortName + "s"}
+    subheading="Shortlisted carriers with fast digital COI issuance and strong trade underwriting."
+  />
+
+  <script define:vars={{ trade, states }}>
+    const elState = document.getElementById("tc-state");
+    const elRev = document.getElementById("tc-rev");
+    const elPay = document.getElementById("tc-pay");
+    const elLimit = document.getElementById("tc-limit");
+    const outGlMo = document.getElementById("tc-gl-mo");
+    const outGlYr = document.getElementById("tc-gl-yr");
+    const outWcYr = document.getElementById("tc-wc-yr");
+    const outTotal = document.getElementById("tc-total");
+    const stateLink = document.getElementById("tc-state-link");
+
+    const fmt = (n) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(n);
+
+    function recalc() {
+      const s = states.find(x => x.slug === elState.value) || states[0];
+      const rev = Math.max(0, Number(elRev.value) || 0);
+      const pay = Math.max(0, Number(elPay.value) || 0);
+      const lim = Number(elLimit.value) || 1;
+
+      const revFactor = Math.max(0.85, Math.min(4.5, 0.75 + (rev / 250000) * 0.35));
+      const stateRisk = s.slug === "new-york" ? 1.55 : (s.slug === "california" || s.slug === "florida" ? 1.18 : 1.0);
+
+      const glYrLow = Math.round(trade.glMonthlyLow * 12 * revFactor * stateRisk * lim);
+      const glYrHigh = Math.round(trade.glMonthlyHigh * 12 * revFactor * stateRisk * lim);
+      const zeroMand = s.insurance.wcMandatoryZeroEmployeesTrades.includes(trade.slug);
+      const wcTrig = pay > 0 || zeroMand;
+      const effPay = pay > 0 ? pay : (zeroMand ? 45000 : 0);
+      const wcLow = wcTrig ? Math.max(650, Math.round((effPay / 100) * trade.wcRatePer100Low)) : 0;
+      const wcHigh = wcTrig ? Math.max(1100, Math.round((effPay / 100) * trade.wcRatePer100High)) : 0;
+
+      outGlMo.textContent = fmt(Math.round(glYrLow / 12)) + "–" + fmt(Math.round(glYrHigh / 12)) + "/mo";
+      outGlYr.textContent = fmt(glYrLow) + "–" + fmt(glYrHigh) + " / year";
+      outWcYr.textContent = wcTrig ? fmt(wcLow) + "–" + fmt(wcHigh) : "$0 (0 payroll)";
+      outTotal.textContent = fmt(glYrLow + wcLow) + " – " + fmt(glYrHigh + wcHigh);
+      stateLink.setAttribute("href", "/" + s.slug + "-contractor-license-bond-calculator/");
+      stateLink.textContent = "Open " + s.name + " statutory calculator →";
+    }
+
+    [elState, elRev, elPay, elLimit].forEach(el => el.addEventListener("input", recalc));
+    [elState, elLimit].forEach(el => el.addEventListener("change", recalc));
+    recalc();
+  </script>
+</BaseLayout>

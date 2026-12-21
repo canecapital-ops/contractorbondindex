@@ -1,0 +1,64 @@
+{
+  "slug": "georgia",
+  "name": "Georgia",
+  "abbr": "GA",
+  "boardName": "Georgia State Licensing Board for Residential and Commercial General Contractors",
+  "boardUrl": "https://sos.ga.gov/state-licensing-board-residential-and-commercial-general-contractors",
+  "secondaryUrl": "https://sos.ga.gov/how-to-guide-residential-contractors",
+  "lastVerifiedDate": "2026-12-20",
+  "statewideGcLicense": true,
+  "licenseCycleYears": 2,
+  "fees": {
+    "applicationFee": 200,
+    "initialLicenseFeeSole": 0,
+    "initialLicenseFeeEntity": 0,
+    "renewalFeeSole": 100,
+    "renewalFeeEntity": 100,
+    "extraNotes": "Official Georgia Secretary of State application fee is $200 ($210 by mail including $10 processing fee); biennial renewal is $100. General Contractors must affirm $150,000 minimum net worth ($25,000 Residential Basic)."
+  },
+  "bond": {
+    "required": false,
+    "generalAmount": 0,
+    "specialtyAmount": 0,
+    "llcExtraBond": 0,
+    "ruleSummary": "No statewide license surety bond for Residential/General Contractors. Instead, Georgia requires proof of minimum net worth ($150,000 General Contractor; $25,000 Residential Basic) or bank line of credit."
+  },
+  "insurance": {
+    "glRequiredByBoard": "Mandatory: General Contractors and Residential Light Commercial contractors must carry at least $500,000 General Liability; Residential Basic requires at least $300,000 General Liability.",
+    "glMinAmount": 500000,
+    "wcRule": "Mandatory Workers' Compensation for Georgia businesses with 3 or more employees regularly in service.",
+    "wcMandatoryZeroEmployeesTrades": []
+  },
+  "tradeOverrides": {
+    "general-contractor": {
+      "boardFeeNote": "GA SOS General Contractor: $200 app / $100 biennial renewal; $500k GL + $150k net worth required",
+      "bondAmount": 0
+    },
+    "electrician": {
+      "boardFeeNote": "GA Construction Industry Licensing Board (Electrical Division); statewide license required",
+      "bondAmount": 0
+    },
+    "plumber": {
+      "boardFeeNote": "GA Construction Industry Licensing Board (Plumbing Division); statewide Master Plumber required",
+      "bondAmount": 0
+    },
+    "hvac": {
+      "boardFeeNote": "GA Construction Industry Licensing Board (Conditioned Air Division); Class I or II license required",
+      "bondAmount": 0
+    },
+    "roofer": {
+      "boardFeeNote": "No separate GA state roofing license (residential/commercial work >$2,500 may fall under GC/local rules); $500k–$1M GL standard",
+      "bondAmount": 0
+    }
+  },
+  "faqs": [
+    {
+      "q": "What are the Georgia General Contractor insurance and net worth minimums?",
+      "a": "Georgia requires Commercial General Contractors to carry at least $500,000 in General Liability insurance and affirm a minimum net worth of $150,000. Residential Basic contractors must carry at least $300,000 in General Liability."
+    },
+    {
+      "q": "How many employees trigger mandatory Workers' Compensation in Georgia?",
+      "a": "Georgia requires Workers' Compensation insurance for any contractor with 3 or more full-time or part-time employees regularly in service."
+    }
+  ]
+}

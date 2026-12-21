@@ -1,0 +1,38 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getStates } from "../../lib/data";
+
+const states = getStates();
+---
+<BaseLayout
+  title="About & Primary-Source Methodology | ContractorBondIndex"
+  description="How ContractorBondIndex (operated by Cane Capital LLC) verifies US state contractor licensing fees, statutory surety bond schedules, and commercial insurance rules."
+  canonicalPath="/about/"
+>
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <span>About &amp; Methodology</span></div>
+      <h1>About ContractorBondIndex &amp; Data Methodology</h1>
+      <p class="lead">Built and operated by Cane Capital LLC to give US trade contractors instant, ungated access to verified statutory licensing costs and commercial insurance benchmarks.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="card">
+        <h2 class="section-title">Primary-Source Verification Standard</h2>
+        <p>Every state licensing fee, statutory surety bond face amount, and board-mandated General Liability / Workers' Compensation threshold on ContractorBondIndex.com is audited directly against official state regulatory boards and statutes.</p>
+        <p><strong>Clear Separation of Fact vs. Market Estimate:</strong> Official state board fees and statutory bond face amounts are exact primary-source figures. Annual surety bond premiums (which vary by personal credit score) and General Liability / Workers' Compensation cost ranges are clearly labeled as illustrative market ranges to help contractors budget before requesting formal carrier quotes.</p>
+        <h3>Verified Official Sources ({states.length} Launch States)</h3>
+        <ul style="line-height:1.85;padding-left:20px;">
+          {states.map(s => (
+            <li>
+              <strong>{s.name} ({s.abbr}):</strong>{" "}
+              <a href={s.boardUrl} target="_blank" rel="noopener noreferrer">{s.boardName}</a>{" "}
+              (Verified {s.lastVerifiedDate})
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

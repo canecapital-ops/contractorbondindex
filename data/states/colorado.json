@@ -1,0 +1,64 @@
+{
+  "slug": "colorado",
+  "name": "Colorado",
+  "abbr": "CO",
+  "boardName": "Colorado DORA (Electrical & Plumbing) + Municipal Boards (e.g., Denver CPD)",
+  "boardUrl": "https://dpo.colorado.gov/Electrical/Applications",
+  "secondaryUrl": "https://dpo.colorado.gov/Plumbing/Applications",
+  "lastVerifiedDate": "2026-12-20",
+  "statewideGcLicense": false,
+  "licenseCycleYears": 3,
+  "fees": {
+    "applicationFee": 250,
+    "initialLicenseFeeSole": 0,
+    "initialLicenseFeeEntity": 0,
+    "renewalFeeSole": 250,
+    "renewalFeeEntity": 250,
+    "extraNotes": "Colorado DORA licenses Electrical & Plumbing contractors statewide on a 3-year cycle (expiring Sept 30). General Contractors and Roofers are licensed locally; benchmark fee shown reflects City of Denver Class A GC ($250 per 3 years)."
+  },
+  "bond": {
+    "required": false,
+    "generalAmount": 0,
+    "specialtyAmount": 0,
+    "llcExtraBond": 0,
+    "ruleSummary": "No statewide contractor license bond. Select Colorado municipalities (e.g., Aurora, Colorado Springs, Lakewood, Pueblo) require local license bonds typically between $2,000 and $10,000."
+  },
+  "insurance": {
+    "glRequiredByBoard": "Required at the municipal level for GC/Roofing permits (typically $1,000,000 per occurrence in Denver and Front Range cities).",
+    "glMinAmount": 1000000,
+    "wcRule": "Mandatory Workers' Compensation for all Colorado employers with 1 or more full-time or part-time employees (explicitly verified by DORA on Electrical/Plumbing registrations).",
+    "wcMandatoryZeroEmployeesTrades": []
+  },
+  "tradeOverrides": {
+    "general-contractor": {
+      "boardFeeNote": "Local municipal license (e.g., Denver Class A GC $250 / 3-yr); $1M GL standard",
+      "bondAmount": 0
+    },
+    "electrician": {
+      "boardFeeNote": "Statewide Colorado DORA Electrical Contractor Registration (3-yr cycle); proof of Workers' Comp & Unemployment compliance required",
+      "bondAmount": 0
+    },
+    "plumber": {
+      "boardFeeNote": "Statewide Colorado DORA Plumbing Contractor Registration (3-yr cycle); Master Plumber qualifier & Workers' Comp required",
+      "bondAmount": 0
+    },
+    "hvac": {
+      "boardFeeNote": "Local municipal mechanical/HVAC license (e.g., Denver Class D / Mechanical); $1M GL typical",
+      "bondAmount": 0
+    },
+    "roofer": {
+      "boardFeeNote": "Local municipal roofing license + Colorado Roofing Disclosure Act compliance; $1M GL typical",
+      "bondAmount": 0
+    }
+  },
+  "faqs": [
+    {
+      "q": "Does Colorado require a state General Contractor license?",
+      "a": "No. Colorado licenses Electrical and Plumbing contractors at the state level through DORA, while General Contractors, HVAC, and Roofing contractors are licensed by individual cities and counties (such as Denver's $250 3-year Class A GC license)."
+    },
+    {
+      "q": "When is Workers' Compensation mandatory in Colorado?",
+      "a": "Colorado requires Workers' Compensation insurance as soon as a business hires its first employee (full-time or part-time), and DORA requires proof of Workers' Comp compliance for state electrical and plumbing contractor registrations."
+    }
+  ]
+}

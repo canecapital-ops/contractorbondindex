@@ -1,0 +1,68 @@
+{
+  "slug": "illinois",
+  "name": "Illinois",
+  "abbr": "IL",
+  "boardName": "Illinois IDFPR (Roofing) & Local Municipal Boards (e.g., Chicago DOB)",
+  "boardUrl": "https://idfpr.illinois.gov/profs/roof.html",
+  "secondaryUrl": "https://www.chicago.gov/city/en/depts/bldgs/provdrs/bldg_code/alerts/2025/december/2026changes.html",
+  "lastVerifiedDate": "2026-12-20",
+  "statewideGcLicense": false,
+  "licenseCycleYears": 2,
+  "fees": {
+    "applicationFee": 125,
+    "initialLicenseFeeSole": 0,
+    "initialLicenseFeeEntity": 0,
+    "renewalFeeSole": 125,
+    "renewalFeeEntity": 125,
+    "extraNotes": "Illinois licenses Roofing Contractors statewide via IDFPR ($125 application fee) and Plumbers via IDPH. General Contractors are licensed locally (e.g., Chicago DOB Class E $300 up to $500k projects, scaling to Class A $2,000–$3,500)."
+  },
+  "bond": {
+    "required": true,
+    "generalAmount": 0,
+    "specialtyAmount": 25000,
+    "llcExtraBond": 0,
+    "ruleSummary": "Mandatory for Illinois Roofing Contractors (68 Ill. Admin. Code § 1460.30): $10,000 continuous surety bond (Limited residential) or $25,000 continuous surety bond (Unlimited commercial & residential). Local city GC bonds vary."
+  },
+  "insurance": {
+    "glRequiredByBoard": "Mandatory for IDFPR Roofing Contractors: $250,000 property damage + $500,000 personal/bodily injury. City of Chicago GC licenses require $1,000,000 (Class E/D/C) up to $5,000,000 (Class A) GL.",
+    "glMinAmount": 500000,
+    "wcRule": "Mandatory Workers' Compensation for virtually all Illinois employers with 1 or more employees (even a single part-time worker).",
+    "wcMandatoryZeroEmployeesTrades": []
+  },
+  "tradeOverrides": {
+    "general-contractor": {
+      "boardFeeNote": "Local municipal license (e.g., Chicago DOB Class E $300/yr up to $500k projects; $1M+ GL mandatory)",
+      "bondAmount": 0,
+      "overrideAppFee": 300,
+      "overrideRenewalFee": 300
+    },
+    "electrician": {
+      "boardFeeNote": "Local municipal Electrical Contractor license (e.g., City of Chicago Electrical Contractor)",
+      "bondAmount": 0
+    },
+    "plumber": {
+      "boardFeeNote": "Statewide Illinois IDPH Plumbing Contractor registration + $20,000 indemnification bond & $100k/$300k GL",
+      "bondAmount": 20000
+    },
+    "hvac": {
+      "boardFeeNote": "Local municipal HVAC/Mechanical license; $1M GL standard",
+      "bondAmount": 0
+    },
+    "roofer": {
+      "boardFeeNote": "Statewide IDFPR Roofing License: $125 app fee; $10k (Limited) or $25k (Unlimited) surety bond + $250k/$500k GL",
+      "bondAmount": 25000,
+      "overrideAppFee": 125,
+      "overrideRenewalFee": 125
+    }
+  },
+  "faqs": [
+    {
+      "q": "What are the Illinois IDFPR Roofing Contractor bond and insurance requirements?",
+      "a": "Under 68 Ill. Admin. Code § 1460.30, Illinois roofing applicants must pay a $125 application fee, maintain a continuous surety bond of $10,000 (Limited residential) or $25,000 (Unlimited commercial & residential), and carry at least $250,000 property damage and $500,000 bodily injury liability insurance."
+    },
+    {
+      "q": "Does Illinois license General Contractors statewide?",
+      "a": "No. General Contractors are licensed by municipalities. For example, the City of Chicago Department of Buildings issues Class E ($300, up to $500k projects) through Class A (unlimited projects) licenses with mandatory $1M–$5M General Liability."
+    }
+  ]
+}

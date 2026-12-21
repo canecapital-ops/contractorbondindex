@@ -1,0 +1,142 @@
+{
+  "lastVerifiedDate": "2026-12-20",
+  "subIdParam": "subid",
+  "disclosureNote": "Cane Capital LLC may earn a referral commission when you request a quote or bind a policy through partner links at no additional cost to you. All links currently point directly to official carrier pages pending partner tracking activation.",
+  "vendors": [
+    {
+      "id": "hiscox",
+      "name": "Hiscox",
+      "tagline": "Direct small-business GL & E&O specialist with instant online COI",
+      "officialUrl": "https://www.hiscox.com/small-business-insurance",
+      "trackingUrl": null,
+      "bestFor": "Solo contractors, electricians, handypersons, and established small LLCs needing fast GL + Professional Liability",
+      "coiSpeed": "Instant digital COI online after binding",
+      "policyFlexibility": "Annual policies with monthly billing options",
+      "coverageLines": [
+        "General Liability",
+        "Business Owner's Policy (BOP)",
+        "Professional Liability (E&O)",
+        "Workers' Compensation (via partners)",
+        "Commercial Auto (via partners)"
+      ],
+      "indicativeStartingPrice": "Market quotes commonly start around $30–$45/mo for low-risk trades (varies by state, trade & revenue)",
+      "strengths": [
+        "Direct A-rated carrier underwriting with transparent online quote flow",
+        "Strong fit for low-to-moderate risk trades and consulting/design-build contractors",
+        "Immediate Certificate of Insurance (COI) download for permit offices and GCs"
+      ],
+      "limitations": [
+        "Higher-hazard structural roofing or large commercial fleets may require brokerage placement",
+        "Surety bonds are not issued directly by Hiscox"
+      ],
+      "recommendedTrades": [
+        "electrician",
+        "plumber",
+        "hvac",
+        "general-contractor"
+      ]
+    },
+    {
+      "id": "thimble",
+      "name": "Thimble",
+      "tagline": "On-demand hourly, daily, monthly & annual contractor GL with instant COI",
+      "officialUrl": "https://www.thimble.com/contractor-insurance",
+      "trackingUrl": null,
+      "bestFor": "Independent tradespeople, seasonal subcontractors, and fast COI needs for single jobs or annual GL",
+      "coiSpeed": "Under 60 seconds via mobile app or web",
+      "policyFlexibility": "Hourly, daily, monthly, or annual policies; unlimited free Additional Insureds",
+      "coverageLines": [
+        "General Liability",
+        "Business Equipment Protection",
+        "Professional Liability",
+        "Commercial Property",
+        "Workers' Compensation"
+      ],
+      "indicativeStartingPrice": "Published starting quotes from ~$17/mo for eligible low-risk classes (varies by state & trade)",
+      "strengths": [
+        "Fastest path to an Additional Insured COI for job-site access",
+        "Flexible short-term and monthly policies ideal for new or part-time contractors",
+        "Optional Business Equipment Protection for tools and gear"
+      ],
+      "limitations": [
+        "Short-term policies may not satisfy annual state licensing board continuous-coverage rules",
+        "Larger multi-crew commercial GCs often outgrow small-business online limits"
+      ],
+      "recommendedTrades": [
+        "electrician",
+        "plumber",
+        "hvac",
+        "roofer",
+        "general-contractor"
+      ]
+    },
+    {
+      "id": "next",
+      "name": "ERGO NEXT (NEXT Insurance)",
+      "tagline": "All-in-one digital carrier for trade contractors: GL, Workers' Comp, Tools & Commercial Auto",
+      "officialUrl": "https://www.nextinsurance.com/industry/contractors-insurance/",
+      "trackingUrl": null,
+      "bestFor": "Growing trade crews needing bundled GL + Workers' Comp + Tools & Equipment + Commercial Auto under one dashboard",
+      "coiSpeed": "Instant 24/7 live COI link & PDF",
+      "policyFlexibility": "Annual policies with monthly payments and multi-policy bundle discounts",
+      "coverageLines": [
+        "General Liability",
+        "Workers' Compensation",
+        "Tools & Equipment",
+        "Commercial Auto",
+        "Commercial Property",
+        "Errors & Omissions"
+      ],
+      "indicativeStartingPrice": "Customer quotes commonly start around $25–$65/mo for GL depending on trade & state",
+      "strengths": [
+        "Purpose-built underwriting for Electricians, Plumbers, HVAC, Roofers, and General Contractors",
+        "True multi-line bundling (GL + Workers' Comp + Commercial Auto + Tools)",
+        "24/7 self-service COI portal with unlimited Additional Insured certificates"
+      ],
+      "limitations": [
+        "Not every high-hazard commercial roofing class is eligible in every state",
+        "Surety bonds require a separate surety provider"
+      ],
+      "recommendedTrades": [
+        "electrician",
+        "plumber",
+        "hvac",
+        "roofer",
+        "general-contractor"
+      ]
+    },
+    {
+      "id": "embroker",
+      "name": "Embroker",
+      "tagline": "Digital commercial brokerage for larger GCs, high-revenue contractors & complex risk packages",
+      "officialUrl": "https://www.embroker.com/",
+      "trackingUrl": null,
+      "bestFor": "Mid-size to scaling commercial General Contractors ($1M+ revenue), multi-state operations, and complex excess/umbrella needs",
+      "coiSpeed": "Digital platform with dedicated broker support",
+      "policyFlexibility": "Annual tailored commercial packages & excess/umbrella layers",
+      "coverageLines": [
+        "Commercial General Liability",
+        "Excess / Umbrella Liability",
+        "Workers' Compensation",
+        "Commercial Auto Fleet",
+        "Builders Risk",
+        "Cyber & Management Liability"
+      ],
+      "indicativeStartingPrice": "Custom commercial underwriting based on payroll, sub-costs, and project limits",
+      "strengths": [
+        "Access to broad commercial carrier markets when automated small-business platforms decline",
+        "Handles higher-limit commercial GC requirements ($2M–$10M+ umbrella/excess)",
+        "Dedicated commercial advisors for multi-state compliance and contract reviews"
+      ],
+      "limitations": [
+        "Overkill for a solo handyperson needing a quick $30/mo policy",
+        "Complex accounts take longer to bind than instant small-business quotes"
+      ],
+      "recommendedTrades": [
+        "general-contractor",
+        "roofer",
+        "hvac"
+      ]
+    }
+  ]
+}

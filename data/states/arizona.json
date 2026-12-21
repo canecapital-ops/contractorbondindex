@@ -1,0 +1,77 @@
+{
+  "slug": "arizona",
+  "name": "Arizona",
+  "abbr": "AZ",
+  "boardName": "Arizona Registrar of Contractors (ROC)",
+  "boardUrl": "https://roc.az.gov/licensing-fees",
+  "secondaryUrl": "https://roc.az.gov/bond-information",
+  "lastVerifiedDate": "2026-12-20",
+  "statewideGcLicense": true,
+  "licenseCycleYears": 2,
+  "fees": {
+    "applicationFee": 200,
+    "initialLicenseFeeSole": 580,
+    "initialLicenseFeeEntity": 580,
+    "renewalFeeSole": 580,
+    "renewalFeeEntity": 580,
+    "extraNotes": "2-year ROC totals: General Commercial $780 ($580 renewal); Specialty Commercial $580 ($480 renewal); General Residential $870 incl. $370 Recovery Fund ($590 renewal); General Dual $1,050 ($750 renewal). Exams: $61 SRE + $66 PSI trade exam."
+  },
+  "bond": {
+    "required": true,
+    "generalAmount": 15000,
+    "specialtyAmount": 7500,
+    "llcExtraBond": 0,
+    "ruleSummary": "Mandatory volume-based bond schedule: Commercial General scales from $5,000 (<=$150k) to $15,000 ($150k–$500k), $25,000 ($500k–$1M), $50,000 ($1M–$5M), $75,000 ($5M–$10M), and $100,000 (>$10M). Residential General is $9,000 (<$750k) or $15,000 (>=$750k)."
+  },
+  "insurance": {
+    "glRequiredByBoard": "ROC does not statutorily mandate GL for license issuance, but $1,000,000/$2,000,000 General Liability is standard across commercial GCs and residential contracts.",
+    "glMinAmount": 1000000,
+    "wcRule": "Mandatory Workers' Compensation for all Arizona contractors with 1 or more employees.",
+    "wcMandatoryZeroEmployeesTrades": []
+  },
+  "tradeOverrides": {
+    "general-contractor": {
+      "boardFeeNote": "AZ ROC General Commercial (B-1/B-2): $780 initial / $580 renewal; Dual (KB-1/KB-2): $1,050 initial",
+      "bondAmount": 15000,
+      "volumeBondTiers": true
+    },
+    "electrician": {
+      "boardFeeNote": "AZ ROC Specialty Commercial (C-11) $580 initial or Dual (CR-11) $850 initial",
+      "bondAmount": 7500,
+      "overrideAppFee": 100,
+      "overrideInitialFee": 480,
+      "overrideRenewalFee": 480
+    },
+    "plumber": {
+      "boardFeeNote": "AZ ROC Specialty Commercial (C-37) $580 initial or Dual (CR-37) $850 initial",
+      "bondAmount": 7500,
+      "overrideAppFee": 100,
+      "overrideInitialFee": 480,
+      "overrideRenewalFee": 480
+    },
+    "hvac": {
+      "boardFeeNote": "AZ ROC Specialty Commercial (C-39) $580 initial or Dual (CR-39) $850 initial",
+      "bondAmount": 7500,
+      "overrideAppFee": 100,
+      "overrideInitialFee": 480,
+      "overrideRenewalFee": 480
+    },
+    "roofer": {
+      "boardFeeNote": "AZ ROC Specialty Commercial (C-42) $580 initial or Dual (CR-42) $850 initial",
+      "bondAmount": 7500,
+      "overrideAppFee": 100,
+      "overrideInitialFee": 480,
+      "overrideRenewalFee": 480
+    }
+  },
+  "faqs": [
+    {
+      "q": "How does the Arizona ROC surety bond schedule work?",
+      "a": "Arizona ROC sets bond amounts by license classification and contemplated annual gross volume. For Commercial General Contractors, the bond is $5,000 (up to $150k), $15,000 ($150k–$500k), $25,000 ($500k–$1M), $50,000 ($1M–$5M), $75,000 ($5M–$10M), and $100,000 (over $10M)."
+    },
+    {
+      "q": "What is the Arizona ROC Residential Recovery Fund assessment?",
+      "a": "All Residential and Dual license applicants pay a $370 Residential Recovery Fund assessment at initial licensure ($270 on 2-year renewal), even if they qualify for an application fee waiver."
+    }
+  ]
+}

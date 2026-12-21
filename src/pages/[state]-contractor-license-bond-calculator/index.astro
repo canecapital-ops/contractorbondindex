@@ -1,0 +1,350 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import QuoteCards from "../../components/QuoteCards.astro";
+import { getStates, getTrades, formatCurrency, type StateData } from "../../lib/data";
+import { calculateStateCosts } from "../../lib/calculator";
+
+export async function getStaticPaths() {
+  const states = getStates();
+  return states.map((state) => ({
+    params: { state: state.slug },
+    props: { state },
+  }));
+}
+
+interface Props {
+  state: StateData;
+}
+
+const { state } = Astro.props;
+const trades = getTrades();
+const allStates = getStates();
+const defaultTrade = trades.find(t => t.slug === "general-contractor") || trades[0];
+const initialCalc = calculateStateCosts({
+  state,
+  trade: defaultTrade,
+  annualRevenue: 350000,
+  annualPayroll: 80000,
+  creditTier: "good",
+  entityType: "entity",
+});
+
+const canonicalPath = "/" + state.slug + "-contractor-license-bond-calculator/";
+const pageTitle = state.name + " Contractor License, Surety Bond & Insurance Cost Calculator (2026) | ContractorBondIndex";
+const pageDesc = "Calculate verified 2026 " + state.name + " (" + state.boardName + ") contractor license fees, statutory surety bond minimums, General Liability, and Workers' Comp costs by trade.";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": state.name + " Contractor License & Bond Cost Calculator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://contractorbondindex.com" + canonicalPath,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://contractorbondindex.com/" },
+      { "@type": "ListItem", "position": 2, "name": state.name + " Contractor Calculator", "item": "https://contractorbondindex.com" + canonicalPath }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": state.faqs.map(f => ({
+      "@type": "Question",
+      "name": f.q,
+      "acceptedAnswer": { "@type": "Answer", "text": f.a }
+    }))
+  }
+];
+---
+<BaseLayout
+  title={pageTitle}
+  description={pageDesc}
+  canonicalPath={canonicalPath}
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="/">Home</a> &rsaquo; <span>{state.name} ({state.abbr}) Contractor Calculator</span>
+      </div>
+      <span class="verified-pill">&#10003; Verified {state.lastVerifiedDate} &middot; {state.boardName}</span>
+      <h1>{state.name} Contractor License, Surety Bond &amp; Insurance Calculator</h1>
+      <p class="lead">
+        Estimate your exact 2026 statutory {state.name} licensing fees, required surety bond face amount, typical market bond premium by credit tier, and commercial General Liability / Workers' Compensation budget.
+      </p>
+    </div>
+  </section>
+
+  <section class="container calc-panel">
+    <div class="calc-layout">
+      <div class="card">
+        <h2 class="section-title" style="font-size:1.2rem;margin-bottom:14px;">Configure Your {state.name} Business Profile</h2>
+
+        <div class="form-group">
+          <label for="sc-trade">Trade Classification</label>
+          <select id="sc-trade" class="form-control">
+            {trades.map((t) => (
+              <option value={t.slug} selected={t.slug === "general-contractor"}>{t.name}</option>
+            ))}
+          </select>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="sc-entity">Business Structure</label>
+            <select id="sc-entity" class="form-control">
+              <option value="entity" selected>LLC / Corporation</option>
+              <option value="sole">Sole Proprietor</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="sc-credit">Owner Credit Tier (Bond Rate)</label>
+            <select id="sc-credit" class="form-control">
+              <option value="excellent">Excellent (720+ FICO)</option>
+              <option value="good" selected>Good (650–719 FICO)</option>
+              <option value="fair">Fair / Building (&lt;650 FICO)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="sc-revenue">Estimated Annual Revenue ($)</label>
+            <input id="sc-revenue" class="form-control num" type="number" min="25000" max="25000000" step="25000" value="350000" />
+          </div>
+          <div class="form-group">
+            <label for="sc-payroll">Annual W-2 Field Payroll ($)</label>
+            <input id="sc-payroll" class="form-control num" type="number" min="0" max="10000000" step="10000" value="80000" />
+          </div>
+        </div>
+
+        <div class="notice-box" id="sc-trade-note">
+          <strong>Board Rule Note:</strong> {state.tradeOverrides["general-contractor"]?.boardFeeNote || state.fees.extraNotes}
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title" style="font-size:1.2rem;margin-bottom:14px;">Estimated Year-1 Compliance &amp; Coverage Breakdown</h2>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">Verified Board Initial Fee</div>
+            <div class="kpi-value" id="out-init-fee">{formatCurrency(initialCalc.statutoryInitialFee)}</div>
+            <div class="kpi-note" id="out-renew-fee">Renewal: {formatCurrency(initialCalc.statutoryRenewalFee)} / {state.licenseCycleYears} yr</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Statutory Surety Bond</div>
+            <div class="kpi-value" id="out-bond-face">{initialCalc.requiredBondAmount > 0 ? formatCurrency(initialCalc.requiredBondAmount) : "$0 statewide"}</div>
+            <div class="kpi-note" id="out-bond-prem">
+              {initialCalc.bondAnnualLow > 0
+                ? "Est. market premium: " + formatCurrency(initialCalc.bondAnnualLow) + "–" + formatCurrency(initialCalc.bondAnnualHigh) + "/yr"
+                : "No statewide bond required"}
+            </div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Est. General Liability (Market)</div>
+            <div class="kpi-value" id="out-gl">{formatCurrency(initialCalc.glAnnualLow)}–{formatCurrency(initialCalc.glAnnualHigh)}</div>
+            <div class="kpi-note">Typical annual market range</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Est. Workers' Comp (Market)</div>
+            <div class="kpi-value" id="out-wc">{initialCalc.wcTriggered ? formatCurrency(initialCalc.wcAnnualLow) + "–" + formatCurrency(initialCalc.wcAnnualHigh) : "$0 (0 payroll)"}</div>
+            <div class="kpi-note" id="out-wc-note">{initialCalc.wcTriggered ? "Payroll-rated market estimate" : "Verify state zero-employee rules"}</div>
+          </div>
+        </div>
+
+        <div class="kpi-box highlight" style="margin-bottom:14px;">
+          <div class="kpi-label">Total Estimated Year-1 Budget (Statutory Fees + Bond + GL + WC)</div>
+          <div class="kpi-value" id="out-total" style="font-size:1.65rem;">
+            {formatCurrency(initialCalc.totalYearOneLow)} – {formatCurrency(initialCalc.totalYearOneHigh)}
+          </div>
+          <div class="kpi-note">
+            Statutory fees &amp; bond amounts are verified from {state.boardName}. Annual bond premiums and GL/WC costs are illustrative market ranges.
+          </div>
+        </div>
+
+        <a class="btn btn-primary" style="width:100%;" href="#quotes">
+          Compare Live {state.name} Insurance Quotes Below &darr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="section-title" style="font-size:1.25rem;">Official {state.name} Statutory Requirements</h2>
+          <table class="data-table" style="margin-top:10px;">
+            <tbody>
+              <tr>
+                <td><strong>Licensing Authority</strong></td>
+                <td><a href={state.boardUrl} target="_blank" rel="noopener noreferrer">{state.boardName}</a></td>
+              </tr>
+              <tr>
+                <td><strong>Statewide GC License</strong></td>
+                <td>{state.statewideGcLicense ? "Yes (Statewide)" : "No (Local / Trade-Specific)"}</td>
+              </tr>
+              <tr>
+                <td><strong>Fee Schedule Notes</strong></td>
+                <td>{state.fees.extraNotes}</td>
+              </tr>
+              <tr>
+                <td><strong>Surety Bond Rule</strong></td>
+                <td>{state.bond.ruleSummary}</td>
+              </tr>
+              <tr>
+                <td><strong>General Liability Rule</strong></td>
+                <td>{state.insurance.glRequiredByBoard}</td>
+              </tr>
+              <tr>
+                <td><strong>Workers' Comp Rule</strong></td>
+                <td>{state.insurance.wcRule}</td>
+              </tr>
+              <tr>
+                <td><strong>Last Verified</strong></td>
+                <td>{state.lastVerifiedDate} (<a href={state.secondaryUrl} target="_blank" rel="noopener noreferrer">Official source</a>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title" style="font-size:1.25rem;">{state.name} Contractor FAQs</h2>
+          {state.faqs.map((f) => (
+            <div class="faq-item">
+              <h3>{f.q}</h3>
+              <p>{f.a}</p>
+            </div>
+          ))}
+          <div style="margin-top:16px;">
+            <strong style="font-size:0.86rem;color:var(--navy);">Compare Other Top States:</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+              {allStates.filter(s => s.slug !== state.slug).slice(0, 6).map(other => (
+                <a
+                  href={"/" + other.slug + "-contractor-license-bond-calculator/"}
+                  style="font-size:0.82rem;background:var(--slate-100);padding:4px 9px;border-radius:5px;color:var(--navy);font-weight:600;"
+                >
+                  {other.name}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <QuoteCards
+    contextSlug={"state_" + state.slug}
+    heading={"Recommended Commercial Insurance Carriers for " + state.name + " Contractors"}
+    subheading={"Get fast Certificates of Insurance (COI) that meet " + state.boardName + " and commercial GC contract minimums."}
+  />
+
+  <script define:vars={{ state, trades }}>
+    const elTrade = document.getElementById("sc-trade");
+    const elEntity = document.getElementById("sc-entity");
+    const elCredit = document.getElementById("sc-credit");
+    const elRev = document.getElementById("sc-revenue");
+    const elPay = document.getElementById("sc-payroll");
+
+    const outInitFee = document.getElementById("out-init-fee");
+    const outRenewFee = document.getElementById("out-renew-fee");
+    const outBondFace = document.getElementById("out-bond-face");
+    const outBondPrem = document.getElementById("out-bond-prem");
+    const outGl = document.getElementById("out-gl");
+    const outWc = document.getElementById("out-wc");
+    const outWcNote = document.getElementById("out-wc-note");
+    const outTotal = document.getElementById("out-total");
+    const outTradeNote = document.getElementById("sc-trade-note");
+
+    const BOND_RATES = {
+      excellent: [0.005, 0.015],
+      good: [0.015, 0.03],
+      fair: [0.03, 0.06],
+    };
+
+    const fmt = (n) => new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      minimumFractionDigits: Math.abs(n - Math.round(n)) < 0.001 ? 0 : 2,
+      maximumFractionDigits: Math.abs(n - Math.round(n)) < 0.001 ? 0 : 2
+    }).format(n);
+
+    function azBond(rev) {
+      if (rev <= 150000) return 5000;
+      if (rev <= 500000) return 15000;
+      if (rev <= 1000000) return 25000;
+      if (rev <= 5000000) return 50000;
+      if (rev <= 10000000) return 75000;
+      return 100000;
+    }
+
+    function recalc() {
+      const trade = trades.find(t => t.slug === elTrade.value) || trades[0];
+      const entity = elEntity.value;
+      const credit = elCredit.value;
+      const rev = Math.max(0, Number(elRev.value) || 0);
+      const pay = Math.max(0, Number(elPay.value) || 0);
+
+      const ov = state.tradeOverrides[trade.slug] || {};
+      const appFee = ov.overrideAppFee !== undefined ? ov.overrideAppFee : state.fees.applicationFee;
+      const initFee = ov.overrideInitialFee !== undefined
+        ? ov.overrideInitialFee
+        : (entity === "sole" ? state.fees.initialLicenseFeeSole : state.fees.initialLicenseFeeEntity);
+      const statutoryInitial = Math.round((appFee + initFee) * 100) / 100;
+      const statutoryRenew = ov.overrideRenewalFee !== undefined
+        ? ov.overrideRenewalFee
+        : (entity === "sole" ? state.fees.renewalFeeSole : state.fees.renewalFeeEntity);
+
+      let bondAmt = ov.bondAmount !== undefined ? ov.bondAmount : (trade.slug === "general-contractor" ? state.bond.generalAmount : state.bond.specialtyAmount);
+      if (state.slug === "arizona" && ov.volumeBondTiers) bondAmt = azBond(rev);
+      const llcExtra = entity === "entity" ? (state.bond.llcExtraBond || 0) : 0;
+      const totalBondFace = bondAmt + llcExtra;
+
+      const [rLow, rHigh] = BOND_RATES[credit] || BOND_RATES.good;
+      const bLow = totalBondFace > 0 ? Math.max(100, Math.round(totalBondFace * rLow)) : 0;
+      const bHigh = totalBondFace > 0 ? Math.max(150, Math.round(totalBondFace * rHigh)) : 0;
+
+      const revFactor = Math.max(0.85, Math.min(4.5, 0.75 + (rev / 250000) * 0.35));
+      const stateRisk = state.slug === "new-york" ? 1.55 : (state.slug === "california" || state.slug === "florida" ? 1.18 : 1.0);
+      const glLow = Math.round(trade.glMonthlyLow * 12 * revFactor * stateRisk);
+      const glHigh = Math.round(trade.glMonthlyHigh * 12 * revFactor * stateRisk);
+
+      const zeroMandatory = state.insurance.wcMandatoryZeroEmployeesTrades.includes(trade.slug);
+      const wcTrig = pay > 0 || zeroMandatory;
+      const effPay = pay > 0 ? pay : (zeroMandatory ? 45000 : 0);
+      const wcLow = wcTrig ? Math.max(650, Math.round((effPay / 100) * trade.wcRatePer100Low)) : 0;
+      const wcHigh = wcTrig ? Math.max(1100, Math.round((effPay / 100) * trade.wcRatePer100High)) : 0;
+
+      const totLow = Math.round(statutoryInitial + bLow + glLow + wcLow);
+      const totHigh = Math.round(statutoryInitial + bHigh + glHigh + wcHigh);
+
+      outInitFee.textContent = fmt(statutoryInitial);
+      outRenewFee.textContent = "Renewal: " + fmt(statutoryRenew) + " / " + state.licenseCycleYears + " yr";
+      outBondFace.textContent = totalBondFace > 0
+        ? fmt(bondAmt) + (llcExtra > 0 ? " (+ " + fmt(llcExtra) + " LLC)" : "")
+        : "$0 statewide";
+      outBondPrem.textContent = totalBondFace > 0
+        ? "Est. market premium: " + fmt(bLow) + "–" + fmt(bHigh) + "/yr"
+        : "No statewide bond required";
+      outGl.textContent = fmt(glLow) + "–" + fmt(glHigh);
+      outWc.textContent = wcTrig ? fmt(wcLow) + "–" + fmt(wcHigh) : "$0 (0 payroll)";
+      outWcNote.textContent = zeroMandatory && pay === 0
+        ? "Mandatory in " + state.abbr + " for " + trade.name + " even with 0 employees"
+        : (wcTrig ? "Payroll-rated market estimate" : "Verify state zero-employee rules");
+      outTotal.textContent = fmt(totLow) + " – " + fmt(totHigh);
+      outTradeNote.innerHTML = "<strong>Board Rule Note:</strong> " + (ov.boardFeeNote || state.fees.extraNotes);
+    }
+
+    [elTrade, elEntity, elCredit, elRev, elPay].forEach(el => el.addEventListener("input", recalc));
+    [elTrade, elEntity, elCredit].forEach(el => el.addEventListener("change", recalc));
+    recalc();
+  </script>
+</BaseLayout>

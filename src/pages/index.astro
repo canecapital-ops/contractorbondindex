@@ -1,0 +1,214 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import QuoteCards from "../components/QuoteCards.astro";
+import { getStates, getTrades, formatCurrency } from "../lib/data";
+
+const states = getStates();
+const trades = getTrades();
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "ContractorBondIndex",
+    "url": "https://contractorbondindex.com/",
+    "description": "Primary-source US state contractor licensing fee, statutory surety bond, and commercial insurance cost calculator directory."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Contractor Bond & Licensing Cost Estimator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+];
+---
+<BaseLayout
+  title="2026 State Contractor License, Surety Bond & Insurance Cost Directory | ContractorBondIndex"
+  description="Compare verified 2026 state contractor licensing fees, statutory surety bond minimums, General Liability, and Workers' Comp rules across top US states and trades."
+  canonicalPath="/"
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="container">
+      <span class="verified-pill">&#10003; Primary-Source State Board Data &middot; Verified Dec 2026</span>
+      <h1>State Contractor Licensing, Surety Bond &amp; Commercial Insurance Cost Index</h1>
+      <p class="lead">
+        Ungated, primary-source calculators built directly from official state licensing boards (CSLB, TDLR, DBPR, ROC, WA L&amp;I, NCLBGC, IDFPR, NYC DOB). Calculate exact statutory fees, bond minimums, and typical market insurance ranges in seconds.
+      </p>
+    </div>
+  </section>
+
+  <section class="container calc-panel">
+    <div class="card">
+      <h2 class="section-title" style="margin-bottom:4px;">Instant State &amp; Trade Cost Jump-Start</h2>
+      <p class="section-sub" style="margin-bottom:16px;">Select your state and trade to preview verified statutory requirements or launch the full calculator.</p>
+      <div class="grid-3">
+        <div class="form-group">
+          <label for="quick-state">State Licensing Jurisdiction</label>
+          <select id="quick-state" class="form-control">
+            {states.map((s) => (
+              <option value={s.slug}>{s.name} ({s.abbr})</option>
+            ))}
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="quick-trade">Primary Trade</label>
+          <select id="quick-trade" class="form-control">
+            {trades.map((t) => (
+              <option value={t.slug}>{t.name}</option>
+            ))}
+          </select>
+        </div>
+        <div class="form-group" style="display:flex;align-items:flex-end;gap:10px;">
+          <a id="quick-state-link" class="btn btn-primary" style="flex:1;" href="/california-contractor-license-bond-calculator/">
+            Open State Calculator &rarr;
+          </a>
+        </div>
+      </div>
+
+      <div class="kpi-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px;margin-bottom:0;" id="quick-kpis">
+        <div class="kpi-box">
+          <div class="kpi-label">State Board Fee</div>
+          <div class="kpi-value" id="qk-fee">$650</div>
+          <div class="kpi-note" id="qk-cycle">2-year cycle</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Statutory Surety Bond</div>
+          <div class="kpi-value" id="qk-bond">$25,000</div>
+          <div class="kpi-note" id="qk-bond-prem">Est. $125–$500/yr (good credit)</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Board GL Minimum</div>
+          <div class="kpi-value" id="qk-gl">$1,000,000</div>
+          <div class="kpi-note">Verify entity &amp; trade rules</div>
+        </div>
+        <div class="kpi-box highlight">
+          <div class="kpi-label">Trade GL Benchmark</div>
+          <div class="kpi-value" id="qk-trade-gl">$55–$145/mo</div>
+          <div class="kpi-note"><a id="quick-trade-link" href="/electrician-insurance-cost-calculator/">Full trade estimator &rarr;</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="states">
+    <div class="container">
+      <h2 class="section-title">2026 Verified State Contractor Licensing &amp; Bond Matrix</h2>
+      <p class="section-sub">Every statutory fee and bond figure below is verified directly against official state board schedules as of December 20, 2026.</p>
+      <div class="card table-wrap" style="padding:0;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>State</th>
+              <th>Primary Board</th>
+              <th>Initial Board Fee</th>
+              <th>Statutory Surety Bond</th>
+              <th>Statutory GL Minimum</th>
+              <th>Calculator</th>
+            </tr>
+          </thead>
+          <tbody>
+            {states.map((s) => (
+              <tr>
+                <td><strong>{s.name} ({s.abbr})</strong></td>
+                <td><a href={s.boardUrl} target="_blank" rel="noopener noreferrer">{s.boardName}</a></td>
+                <td>{formatCurrency(s.fees.applicationFee + s.fees.initialLicenseFeeSole)}</td>
+                <td>{s.bond.generalAmount > 0 ? formatCurrency(s.bond.generalAmount) : (s.bond.specialtyAmount > 0 ? formatCurrency(s.bond.specialtyAmount) + " (trade)" : "$0 statewide")}</td>
+                <td>{formatCurrency(s.insurance.glMinAmount)}</td>
+                <td>
+                  <a class="btn btn-secondary" style="padding:6px 11px;font-size:0.8rem;" href={"/" + s.slug + "-contractor-license-bond-calculator/"}>
+                    Calculate &rarr;
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="trades" style="padding-top:0;">
+    <div class="container">
+      <h2 class="section-title">High-Intent Trade Insurance Cost Calculators</h2>
+      <p class="section-sub">Estimate typical market General Liability and Workers' Compensation ranges by trade risk class, payroll, and revenue.</p>
+      <div class="grid-3">
+        {trades.map((t) => (
+          <div class="card">
+            <span class="quote-tag">{t.riskTier} Risk Class</span>
+            <h3 style="margin:0 0 6px;color:var(--navy);">{t.name} Insurance Calculator</h3>
+            <p style="font-size:0.88rem;color:var(--slate-700);margin:0 0 12px;">{t.summary}</p>
+            <div style="font-size:0.84rem;color:var(--navy);font-weight:700;margin-bottom:14px;" class="num">
+              Typical Market GL: &#36;{t.glMonthlyLow}–&#36;{t.glMonthlyHigh}/mo &middot; WC: &#36;{t.wcRatePer100Low}–&#36;{t.wcRatePer100High} / $100 payroll
+            </div>
+            <a class="btn btn-secondary" style="width:100%;" href={"/" + t.slug + "-insurance-cost-calculator/"}>
+              Estimate {t.name} Costs &rarr;
+            </a>
+          </div>
+        ))}
+        <div class="card" style="background:var(--navy);color:#fff;border-color:var(--navy);">
+          <span class="quote-tag" style="background:rgba(167,243,208,0.18);color:#A7F3D0;">Flagship Comparison</span>
+          <h3 style="margin:0 0 8px;color:#fff;">Hiscox vs. Thimble vs. Embroker vs. ERGO NEXT</h3>
+          <p style="font-size:0.88rem;color:#CBD5E1;margin:0 0 16px;">
+            Side-by-side matrix of coverage lines, COI issuance speed, multi-policy bundling, and best-fit trade size.
+          </p>
+          <a class="btn btn-primary" style="width:100%;" href="/compare/hiscox-vs-thimble-vs-embroker-vs-next/">
+            Compare Top 4 Carriers &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <QuoteCards
+    contextSlug="homepage"
+    heading="Top Commercial Insurance Carriers for US Contractors"
+    subheading="Compare instant-COI small-business carriers and full-service commercial brokerages."
+  />
+
+  <script define:vars={{ states, trades }}>
+    const stateSel = document.getElementById("quick-state");
+    const tradeSel = document.getElementById("quick-trade");
+    const stateLink = document.getElementById("quick-state-link");
+    const tradeLink = document.getElementById("quick-trade-link");
+    const qkFee = document.getElementById("qk-fee");
+    const qkCycle = document.getElementById("qk-cycle");
+    const qkBond = document.getElementById("qk-bond");
+    const qkBondPrem = document.getElementById("qk-bond-prem");
+    const qkGl = document.getElementById("qk-gl");
+    const qkTradeGl = document.getElementById("qk-trade-gl");
+
+    const fmt = (n) => new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      minimumFractionDigits: Math.abs(n - Math.round(n)) < 0.001 ? 0 : 2,
+      maximumFractionDigits: Math.abs(n - Math.round(n)) < 0.001 ? 0 : 2
+    }).format(n);
+
+    function updateQuick() {
+      const s = states.find(x => x.slug === stateSel.value) || states[0];
+      const t = trades.find(x => x.slug === tradeSel.value) || trades[0];
+      const ov = s.tradeOverrides[t.slug] || {};
+      const appFee = ov.overrideAppFee !== undefined ? ov.overrideAppFee : s.fees.applicationFee;
+      const initFee = ov.overrideInitialFee !== undefined ? ov.overrideInitialFee : s.fees.initialLicenseFeeSole;
+      const bondAmt = ov.bondAmount !== undefined ? ov.bondAmount : s.bond.generalAmount;
+
+      stateLink.setAttribute("href", "/" + s.slug + "-contractor-license-bond-calculator/");
+      tradeLink.setAttribute("href", "/" + t.slug + "-insurance-cost-calculator/");
+      qkFee.textContent = fmt(appFee + initFee);
+      qkCycle.textContent = s.licenseCycleYears + "-year cycle (" + s.abbr + ")";
+      qkBond.textContent = bondAmt > 0 ? fmt(bondAmt) : "$0 statewide";
+      qkBondPrem.textContent = bondAmt > 0
+        ? "Est. " + fmt(Math.max(100, Math.round(bondAmt * 0.005))) + "–" + fmt(Math.max(150, Math.round(bondAmt * 0.02))) + "/yr (strong credit)"
+        : "Check local city bond rules";
+      qkGl.textContent = fmt(s.insurance.glMinAmount);
+      qkTradeGl.textContent = "$" + t.glMonthlyLow + "–$" + t.glMonthlyHigh + "/mo";
+    }
+
+    stateSel.addEventListener("change", updateQuick);
+    tradeSel.addEventListener("change", updateQuick);
+    updateQuick();
+  </script>
+</BaseLayout>

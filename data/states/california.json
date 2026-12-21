@@ -1,0 +1,67 @@
+{
+  "slug": "california",
+  "name": "California",
+  "abbr": "CA",
+  "boardName": "Contractors State License Board (CSLB)",
+  "boardUrl": "https://www.cslb.ca.gov/about_us/library/fees.aspx",
+  "secondaryUrl": "https://www.cslb.ca.gov/contractors/applicants/contractors_license/exam_application/Issuing_My_License.aspx",
+  "lastVerifiedDate": "2026-12-20",
+  "statewideGcLicense": true,
+  "licenseCycleYears": 2,
+  "fees": {
+    "applicationFee": 450,
+    "initialLicenseFeeSole": 200,
+    "initialLicenseFeeEntity": 350,
+    "renewalFeeSole": 450,
+    "renewalFeeEntity": 700,
+    "extraNotes": "C-10 Electrical active timely renewal adds $20 ($470 Sole / $720 Non-Sole). Fingerprinting adds $32 DOJ + $17 FBI + Live Scan rolling fee."
+  },
+  "bond": {
+    "required": true,
+    "generalAmount": 25000,
+    "specialtyAmount": 25000,
+    "llcExtraBond": 100000,
+    "ruleSummary": "Mandatory $25,000 statutory contractor license bond for all active licenses. LLCs must also carry an additional $100,000 LLC Employee/Worker Bond."
+  },
+  "insurance": {
+    "glRequiredByBoard": "Mandatory for LLCs ($1,000,000 minimum for up to 5 personnel, scaling up to $5,000,000); not statutorily required by CSLB for sole proprietors/corporations, though $1M/$2M is standard for contracts.",
+    "glMinAmount": 1000000,
+    "wcRule": "Mandatory for all contractors with employees, AND mandatory regardless of employees for C-8 Concrete, C-20 HVAC, C-22 Asbestos, C-39 Roofing, and D-49 Tree Service.",
+    "wcMandatoryZeroEmployeesTrades": [
+      "hvac",
+      "roofer"
+    ]
+  },
+  "tradeOverrides": {
+    "general-contractor": {
+      "boardFeeNote": "Class B General Building: $450 app + $200/$350 initial fee",
+      "bondAmount": 25000
+    },
+    "electrician": {
+      "boardFeeNote": "Class C-10 Electrical: $450 app + $200/$350 initial; renewal $470/$720",
+      "bondAmount": 25000
+    },
+    "plumber": {
+      "boardFeeNote": "Class C-36 Plumbing: $450 app + $200/$350 initial fee",
+      "bondAmount": 25000
+    },
+    "hvac": {
+      "boardFeeNote": "Class C-20 HVAC: $450 app + $200/$350 initial; Workers' Comp mandatory even with 0 employees",
+      "bondAmount": 25000
+    },
+    "roofer": {
+      "boardFeeNote": "Class C-39 Roofing: $450 app + $200/$350 initial; Workers' Comp mandatory even with 0 employees",
+      "bondAmount": 25000
+    }
+  },
+  "faqs": [
+    {
+      "q": "How much is the California CSLB contractor license bond in 2026?",
+      "a": "California requires a $25,000 contractor license surety bond for every active CSLB license. Typical market annual bond premiums run roughly 0.5% to 2% ($125–$500/year) for strong credit, and 2% to 5%+ ($500–$1,250+/year) for fair or challenged credit. LLCs must also post a separate $100,000 LLC Employee/Worker Bond."
+    },
+    {
+      "q": "What are the official California CSLB application and renewal fees?",
+      "a": "Per the official CSLB fee schedule, the original application fee is $450, plus an initial license fee of $200 (Sole Owner) or $350 (Corporation/LLC/Partnership). Timely 2-year active renewal is $450 (Sole Owner) or $700 (Non-Sole Owner), with an extra $20 for C-10 Electrical licenses."
+    }
+  ]
+}

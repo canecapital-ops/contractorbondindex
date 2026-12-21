@@ -1,0 +1,74 @@
+{
+  "slug": "texas",
+  "name": "Texas",
+  "abbr": "TX",
+  "boardName": "Texas Dept. of Licensing & Regulation (TDLR) & TSBPE",
+  "boardUrl": "https://www.tdlr.texas.gov/electricians/",
+  "secondaryUrl": "https://www.tdlr.texas.gov/acr/",
+  "lastVerifiedDate": "2026-12-20",
+  "statewideGcLicense": false,
+  "licenseCycleYears": 1,
+  "fees": {
+    "applicationFee": 45,
+    "initialLicenseFeeSole": 0,
+    "initialLicenseFeeEntity": 0,
+    "renewalFeeSole": 45,
+    "renewalFeeEntity": 45,
+    "extraNotes": "Texas has no statewide General Contractor license (municipal registration applies). TDLR Electrical Contractor is $45/yr; TDLR Air Conditioning & Refrigeration (HVAC) Contractor is $115 initial / $75 renewal."
+  },
+  "bond": {
+    "required": false,
+    "generalAmount": 0,
+    "specialtyAmount": 0,
+    "llcExtraBond": 0,
+    "ruleSummary": "No statewide contractor license surety bond. Individual Texas cities (such as Austin, Dallas, Houston, or San Antonio) may require local permit/right-of-way bonds of $2,000–$10,000."
+  },
+  "insurance": {
+    "glRequiredByBoard": "Mandatory for state-licensed trades: TDLR Electrical Contractors require $300,000 per occurrence / $600,000 aggregate / $300,000 products & completed operations; TDLR Class A HVAC requires $300,000 per occurrence / $300,000 aggregate; TSBPE Responsible Master Plumbers require $300,000 commercial GL.",
+    "glMinAmount": 300000,
+    "wcRule": "Texas does not mandate Workers' Comp for most private employers, EXCEPT TDLR Electrical Contractors must carry Workers' Compensation (or approved statutory compliance) and public-works contracts require it.",
+    "wcMandatoryZeroEmployeesTrades": []
+  },
+  "tradeOverrides": {
+    "general-contractor": {
+      "boardFeeNote": "No statewide TX GC license ($0 state fee); check local city registration ($50–$150 typical)",
+      "bondAmount": 0,
+      "overrideAppFee": 0,
+      "overrideRenewalFee": 0
+    },
+    "electrician": {
+      "boardFeeNote": "TDLR Electrical Contractor: $45 initial / $45 annual renewal; $300k/$600k GL + Workers' Comp required",
+      "bondAmount": 0,
+      "overrideAppFee": 45,
+      "overrideRenewalFee": 45
+    },
+    "plumber": {
+      "boardFeeNote": "TSBPE Responsible Master Plumber: $300,000 minimum commercial GL required on file",
+      "bondAmount": 0,
+      "overrideAppFee": 75,
+      "overrideRenewalFee": 75
+    },
+    "hvac": {
+      "boardFeeNote": "TDLR ACR Contractor: $115 initial / $75 annual renewal; $300k GL (Class A) or $100k (Class B)",
+      "bondAmount": 0,
+      "overrideAppFee": 115,
+      "overrideRenewalFee": 75
+    },
+    "roofer": {
+      "boardFeeNote": "No statewide TX roofing license ($0 state fee); local city registration and $1M GL standard for storm/commercial work",
+      "bondAmount": 0,
+      "overrideAppFee": 0,
+      "overrideRenewalFee": 0
+    }
+  },
+  "faqs": [
+    {
+      "q": "Does Texas require a statewide General Contractor license or bond?",
+      "a": "No. Texas does not license General Contractors or Roofers at the state level and has no statewide contractor surety bond. However, Electricians (TDLR), HVAC/ACR Contractors (TDLR), and Plumbers (TSBPE) must hold state licenses and maintain statutory General Liability minimums."
+    },
+    {
+      "q": "What are the Texas TDLR insurance minimums for Electrical and HVAC contractors?",
+      "a": "TDLR Electrical Contractors must carry at least $300,000 per occurrence, $600,000 aggregate, and $300,000 products/completed operations plus Workers' Compensation. Class A HVAC contractors must carry at least $300,000 per occurrence and $300,000 aggregate."
+    }
+  ]
+}

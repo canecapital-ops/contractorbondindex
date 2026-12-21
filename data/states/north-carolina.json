@@ -1,0 +1,64 @@
+{
+  "slug": "north-carolina",
+  "name": "North Carolina",
+  "abbr": "NC",
+  "boardName": "North Carolina Licensing Board for General Contractors (NCLBGC)",
+  "boardUrl": "https://nclbgc.org/license-applicants/",
+  "secondaryUrl": "https://nclbgc.org/classifications-and-limitations/",
+  "lastVerifiedDate": "2026-12-20",
+  "statewideGcLicense": true,
+  "licenseCycleYears": 1,
+  "fees": {
+    "applicationFee": 75,
+    "initialLicenseFeeSole": 0,
+    "initialLicenseFeeEntity": 0,
+    "renewalFeeSole": 75,
+    "renewalFeeEntity": 75,
+    "extraNotes": "Annual NCLBGC fees by tier (NCAC Title 21 Ch. 12A .0304): Limited $75 (projects up to $750k), Intermediate $100 (up to $1.5M), Unlimited $125 (no limit). Exam fee up to $100."
+  },
+  "bond": {
+    "required": false,
+    "generalAmount": 175000,
+    "specialtyAmount": 0,
+    "llcExtraBond": 0,
+    "ruleSummary": "Optional in lieu of working capital/net worth: Limited requires $17,000 working capital (or $80,000 net worth) OR a $175,000 surety bond; Intermediate allows a $500,000 bond; Unlimited allows a $1,000,000 bond."
+  },
+  "insurance": {
+    "glRequiredByBoard": "NCLBGC does not statutorily mandate GL for license issuance, but $1,000,000/$2,000,000 GL is standard for NC building permits and commercial bids.",
+    "glMinAmount": 1000000,
+    "wcRule": "Mandatory Workers' Compensation for North Carolina businesses with 3 or more employees.",
+    "wcMandatoryZeroEmployeesTrades": []
+  },
+  "tradeOverrides": {
+    "general-contractor": {
+      "boardFeeNote": "NCLBGC Limited ($75/yr), Intermediate ($100/yr), or Unlimited ($125/yr); surety bond optional in lieu of working capital",
+      "bondAmount": 175000
+    },
+    "electrician": {
+      "boardFeeNote": "NC State Board of Examiners of Electrical Contractors (NCBEEC) separate state license",
+      "bondAmount": 0
+    },
+    "plumber": {
+      "boardFeeNote": "NC State Board of Examiners of Plumbing, Heating & Fire Sprinkler Contractors",
+      "bondAmount": 0
+    },
+    "hvac": {
+      "boardFeeNote": "NC State Board of Examiners of Plumbing, Heating & Fire Sprinkler Contractors (H-1/H-2/H-3)",
+      "bondAmount": 0
+    },
+    "roofer": {
+      "boardFeeNote": "NCLBGC Building or S(Roofing) specialty license required for projects >= $40,000",
+      "bondAmount": 175000
+    }
+  },
+  "faqs": [
+    {
+      "q": "Does North Carolina require a surety bond for General Contractors?",
+      "a": "Only if you choose to post a surety bond instead of meeting NCLBGC's working capital or net worth thresholds. Bond alternatives are $175,000 (Limited), $500,000 (Intermediate), and $1,000,000 (Unlimited)."
+    },
+    {
+      "q": "What are the annual NCLBGC license fees?",
+      "a": "Annual application and renewal fees are $75 for a Limited license (single projects up to $750,000), $100 for Intermediate (up to $1,500,000), and $125 for Unlimited (no project cap)."
+    }
+  ]
+}

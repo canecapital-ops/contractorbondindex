@@ -1,0 +1,64 @@
+{
+  "slug": "florida",
+  "name": "Florida",
+  "abbr": "FL",
+  "boardName": "Florida DBPR — Construction Industry Licensing Board (CILB)",
+  "boardUrl": "https://www2.myfloridalicense.com/construction-industry/faqs/",
+  "secondaryUrl": "https://www2.myfloridalicense.com/pro/cilb/documents/CC_Insert_Current.pdf",
+  "lastVerifiedDate": "2026-12-20",
+  "statewideGcLicense": true,
+  "licenseCycleYears": 2,
+  "fees": {
+    "applicationFee": 245,
+    "initialLicenseFeeSole": 0,
+    "initialLicenseFeeEntity": 0,
+    "renewalFeeSole": 205,
+    "renewalFeeEntity": 205,
+    "extraNotes": "Initial certification fee is $245 (May 1 even year – Aug 31 odd year) or $145 (Sept 1 odd year – Apr 30 even year). Active individual biennial renewal is $205."
+  },
+  "bond": {
+    "required": false,
+    "generalAmount": 0,
+    "specialtyAmount": 0,
+    "llcExtraBond": 0,
+    "ruleSummary": "$0 statutory bond if qualifier's FICO credit score is 660+. If credit score is below 660, DBPR requires a Financially Responsible Officer bond ($20,000 Division I / $10,000 Division II, reducible 50% with an approved financial responsibility course)."
+  },
+  "insurance": {
+    "glRequiredByBoard": "Mandatory: General & Building Contractors must carry at least $300,000 public liability and $50,000 property damage. All other CILB categories (Roofing, Plumbing, Mechanical/HVAC) must carry at least $100,000 public liability and $25,000 property damage.",
+    "glMinAmount": 300000,
+    "wcRule": "Strict construction rule: Workers' Compensation is mandatory for Florida construction businesses with 1 or more employees (including corporate officers unless formally exempt).",
+    "wcMandatoryZeroEmployeesTrades": []
+  },
+  "tradeOverrides": {
+    "general-contractor": {
+      "boardFeeNote": "CILB Certified General Contractor: $245 (or $145 off-cycle) initial / $205 biennial renewal; $300k/$50k GL minimum",
+      "bondAmount": 0
+    },
+    "electrician": {
+      "boardFeeNote": "ECLB Certified Electrical Contractor: separate board under DBPR; $300k/$50k GL + Workers' Comp rules apply",
+      "bondAmount": 0
+    },
+    "plumber": {
+      "boardFeeNote": "CILB Certified Plumbing Contractor: $245 initial / $205 renewal; $100k/$25k statutory GL minimum",
+      "bondAmount": 0
+    },
+    "hvac": {
+      "boardFeeNote": "CILB Certified Class A/B Air Conditioning: $245 initial / $205 renewal; $100k/$25k statutory GL minimum",
+      "bondAmount": 0
+    },
+    "roofer": {
+      "boardFeeNote": "CILB Certified Roofing Contractor: $245 initial / $205 renewal; $100k/$25k statutory GL minimum (carriers/owners typically require $1M)",
+      "bondAmount": 0
+    }
+  },
+  "faqs": [
+    {
+      "q": "What are the Florida DBPR General Liability minimums for contractors?",
+      "a": "Per Florida DBPR CILB rules, Certified General and Building Contractors must maintain at least $300,000 in public liability and $50,000 in property damage. All other CILB categories (including Roofing, Plumbing, and Air Conditioning) must maintain at least $100,000 public liability and $25,000 property damage."
+    },
+    {
+      "q": "When does a Florida contractor need a surety bond?",
+      "a": "Florida does not require a license bond if your FICO credit score is 660 or higher. Applicants below 660 must obtain a $20,000 (Division I) or $10,000 (Division II) surety bond, which can be cut in half by completing a DBPR-approved 14-hour financial responsibility course."
+    }
+  ]
+}

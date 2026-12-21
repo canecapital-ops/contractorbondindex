@@ -1,0 +1,172 @@
+[
+  {
+    "slug": "electrician",
+    "name": "Electrician",
+    "shortName": "Electrical Contractor",
+    "riskTier": "Moderate",
+    "glMonthlyLow": 55,
+    "glMonthlyHigh": 145,
+    "wcRatePer100Low": 2.2,
+    "wcRatePer100High": 5.5,
+    "typicalLimits": "$1,000,000 per occurrence / $2,000,000 aggregate",
+    "topVendorIds": [
+      "next",
+      "hiscox",
+      "thimble"
+    ],
+    "summary": "Electrical contractors face strict state trade licensing (such as California CSLB C-10, Texas TDLR, and Colorado DORA) plus elevated fire and property-damage liability exposure.",
+    "coverageChecklist": [
+      "Commercial General Liability (CGL) with Products & Completed Operations",
+      "Workers' Compensation (mandatory in CA, TX for TDLR electrical contractors, FL, NY, WA, IL)",
+      "Tools & Equipment (Inland Marine) for diagnostic meters, wire pullers, and copper inventory",
+      "Commercial Auto for service vans and bucket trucks",
+      "State License Surety Bond where statutorily required (e.g., $25k CA, $15k WA)"
+    ],
+    "faqs": [
+      {
+        "q": "How much does electrician general liability insurance typically cost?",
+        "a": "For a solo or small electrical contracting business, typical market quotes for a $1M/$2M General Liability policy generally fall between $55 and $145 per month ($660–$1,740/year), depending on state litigation climate, annual revenue, and commercial vs. residential mix."
+      },
+      {
+        "q": "Do electricians need a surety bond in addition to general liability insurance?",
+        "a": "It depends on the state. California ($25,000 CSLB bond), Washington ($15,000 specialty bond), and Arizona ($2,500–$100,000 ROC schedule) mandate surety bonds, whereas Texas TDLR mandates $300k/$600k GL and Workers' Comp with no statewide surety bond."
+      }
+    ]
+  },
+  {
+    "slug": "plumber",
+    "name": "Plumber",
+    "shortName": "Plumbing Contractor",
+    "riskTier": "Moderate-High",
+    "glMonthlyLow": 65,
+    "glMonthlyHigh": 175,
+    "wcRatePer100Low": 2.8,
+    "wcRatePer100High": 6.5,
+    "typicalLimits": "$1,000,000 per occurrence / $2,000,000 aggregate",
+    "topVendorIds": [
+      "next",
+      "thimble",
+      "hiscox"
+    ],
+    "summary": "Plumbing contractors carry high water-damage and completed-operations exposure, making Commercial General Liability with water-damage coverage and Commercial Auto essential.",
+    "coverageChecklist": [
+      "Commercial General Liability (verify no water-damage or underground-work exclusions)",
+      "Workers' Compensation for field technicians and apprentices",
+      "Commercial Auto for stocked plumbing service vans",
+      "Tools & Equipment coverage for drain snakes, hydro-jetters, and press tools",
+      "State or Municipal License Surety Bond (e.g., $25k CA, $15k WA, local city bonds)"
+    ],
+    "faqs": [
+      {
+        "q": "Why does plumber insurance cost more than basic handyman coverage?",
+        "a": "A single burst supply line, failed solder joint, or sewer backup can cause tens of thousands of dollars in structural water damage after a job is finished, driving higher Completed Operations rates."
+      },
+      {
+        "q": "What minimum GL limit do state plumbing boards require?",
+        "a": "Texas TSBPE requires at least $300,000 in commercial general liability for Responsible Master Plumbers, Washington L&I requires $200k/$50k or $250k CSL, and most commercial property managers require $1M/$2M."
+      }
+    ]
+  },
+  {
+    "slug": "hvac",
+    "name": "HVAC",
+    "shortName": "HVAC Contractor",
+    "riskTier": "Moderate-High",
+    "glMonthlyLow": 70,
+    "glMonthlyHigh": 185,
+    "wcRatePer100Low": 3,
+    "wcRatePer100High": 7.2,
+    "typicalLimits": "$1,000,000 per occurrence / $2,000,000 aggregate",
+    "topVendorIds": [
+      "next",
+      "hiscox",
+      "embroker"
+    ],
+    "summary": "HVAC contractors combine electrical, refrigerant, combustion, and rooftop installation risks. Several states (such as California C-20 and Texas TDLR ACR) enforce strict statutory insurance and Workers' Comp rules.",
+    "coverageChecklist": [
+      "Commercial General Liability ($1M/$2M recommended; $300k statutory minimum for TX Class A)",
+      "Workers' Compensation (mandatory in CA for all C-20 HVAC contractors even without employees)",
+      "Installation Floater for condensers, furnaces, and rooftop units in transit or awaiting install",
+      "Commercial Auto for service fleet",
+      "Contractors Pollution Liability (optional for refrigerant/mold exposure)"
+    ],
+    "faqs": [
+      {
+        "q": "Does California require HVAC contractors to carry Workers' Comp even with zero employees?",
+        "a": "Yes. California CSLB mandates Workers' Compensation insurance for C-20 Warm-Air Heating, Ventilating and Air-Conditioning contractors regardless of whether they have employees."
+      },
+      {
+        "q": "What is the typical monthly cost for HVAC contractor insurance?",
+        "a": "Typical market General Liability rates for small HVAC contractors range from $70 to $185/month ($840–$2,220/year), rising with gross revenue, rooftop commercial work, and payroll-based Workers' Comp."
+      }
+    ]
+  },
+  {
+    "slug": "roofer",
+    "name": "Roofer",
+    "shortName": "Roofing Contractor",
+    "riskTier": "High",
+    "glMonthlyLow": 140,
+    "glMonthlyHigh": 350,
+    "wcRatePer100Low": 11,
+    "wcRatePer100High": 26,
+    "typicalLimits": "$1,000,000 per occurrence / $2,000,000 aggregate",
+    "topVendorIds": [
+      "next",
+      "embroker",
+      "thimble"
+    ],
+    "summary": "Roofing is among the highest-rated construction classes for both General Liability (water intrusion, torch-down fire risk) and Workers' Compensation (fall hazards), with dedicated state licensing in California (C-39), Illinois (IDFPR), and Florida.",
+    "coverageChecklist": [
+      "Commercial General Liability with no open-roof or height exclusions that block your work",
+      "Workers' Compensation (highest payroll rate in construction; mandatory in CA C-39 even with 0 employees)",
+      "State Roofing Surety Bond (e.g., $25k CA, $10k–$25k IL IDFPR, $15k WA)",
+      "Commercial Auto for dump trailers and material trucks",
+      "Umbrella / Excess Liability for commercial flat-roof contracts"
+    ],
+    "faqs": [
+      {
+        "q": "Why is roofer Workers' Compensation so expensive?",
+        "a": "Roofing carries the highest fall-injury severity in residential and commercial construction, so typical Workers' Comp class rates commonly run $11 to $26+ per $100 of field payroll depending on state and Experience Modification Rate (EMR)."
+      },
+      {
+        "q": "Which states require a dedicated roofing license and surety bond?",
+        "a": "Illinois IDFPR requires a dedicated roofing license ($125 fee) plus a $10,000 (Limited) or $25,000 (Unlimited) surety bond and $250k/$500k GL. California requires a C-39 license with a $25,000 bond and mandatory Workers' Comp."
+      }
+    ]
+  },
+  {
+    "slug": "general-contractor",
+    "name": "General Contractor",
+    "shortName": "General Contractor (GC)",
+    "riskTier": "Moderate-High",
+    "glMonthlyLow": 85,
+    "glMonthlyHigh": 240,
+    "wcRatePer100Low": 4.5,
+    "wcRatePer100High": 11.5,
+    "typicalLimits": "$1,000,000 per occurrence / $2,000,000 aggregate (+ Umbrella for commercial)",
+    "topVendorIds": [
+      "embroker",
+      "next",
+      "hiscox"
+    ],
+    "summary": "General Contractors coordinate multi-trade residential and commercial builds, requiring statutory state license bonds, COI tracking for every subcontractor, General Liability, Workers' Comp, and Builders Risk.",
+    "coverageChecklist": [
+      "Commercial General Liability ($1M/$2M standard; verify subcontractor COI warranty terms)",
+      "Statutory Contractor License Surety Bond (e.g., $25k CA, $30k WA, $5k–$100k AZ, $175k–$1M NC option)",
+      "Workers' Compensation (covers direct W-2 payroll and protects against uninsured sub claims)",
+      "Builders Risk / Course of Construction for ground-up or major renovation projects",
+      "Commercial Umbrella ($1M–$5M+ excess layer for commercial bids)"
+    ],
+    "faqs": [
+      {
+        "q": "Do General Contractors pay GL premiums on subcontractor costs?",
+        "a": "Yes. Insurers typically rate General Contractor GL policies using both gross receipts/payroll and total insured subcontractor costs. Collecting valid COIs from every sub prevents steep audit surcharges."
+      },
+      {
+        "q": "When should a General Contractor use a commercial broker like Embroker instead of an instant online policy?",
+        "a": "Once annual revenue exceeds ~$1M, when bidding commercial ground-up projects requiring $2M–$5M+ excess umbrella limits, or when operating across multiple states with complex Builders Risk needs."
+      }
+    ]
+  }
+]

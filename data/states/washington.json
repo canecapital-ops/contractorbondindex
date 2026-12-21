@@ -1,0 +1,64 @@
+{
+  "slug": "washington",
+  "name": "Washington",
+  "abbr": "WA",
+  "boardName": "Washington Dept. of Labor & Industries (L&I)",
+  "boardUrl": "https://lni.wa.gov/licensing-permits/contractors/register-as-a-contractor/",
+  "secondaryUrl": "https://lni.wa.gov/licensing-permits/contractors/register-as-a-contractor/",
+  "lastVerifiedDate": "2026-12-20",
+  "statewideGcLicense": true,
+  "licenseCycleYears": 2,
+  "fees": {
+    "applicationFee": 150.2,
+    "initialLicenseFeeSole": 0,
+    "initialLicenseFeeEntity": 0,
+    "renewalFeeSole": 150.2,
+    "renewalFeeEntity": 150.2,
+    "extraNotes": "Official WA L&I 2-year Contractor Registration fee is $150.20. Electrical and Plumbing contractors hold separate trade licenses with additional L&I exam/licensing rules."
+  },
+  "bond": {
+    "required": true,
+    "generalAmount": 30000,
+    "specialtyAmount": 15000,
+    "llcExtraBond": 0,
+    "ruleSummary": "Mandatory Washington Continuous Contractor Surety Bond: $30,000 for General Contractors and $15,000 for Specialty Contractors (updated under HB 1534)."
+  },
+  "insurance": {
+    "glRequiredByBoard": "Mandatory: $200,000 public liability and $50,000 property damage, OR $250,000 Combined Single Limit (CSL), listing WA L&I as certificate holder.",
+    "glMinAmount": 250000,
+    "wcRule": "Washington is a monopolistic Workers' Compensation state: all employers with employees must open an industrial insurance account directly through WA L&I.",
+    "wcMandatoryZeroEmployeesTrades": []
+  },
+  "tradeOverrides": {
+    "general-contractor": {
+      "boardFeeNote": "WA L&I General Contractor Registration: $150.20 (2-yr); $30,000 continuous surety bond required",
+      "bondAmount": 30000
+    },
+    "electrician": {
+      "boardFeeNote": "WA L&I Electrical Contractor license (separate from general construction registration) + $4,000 electrical bond / L&I rules",
+      "bondAmount": 15000
+    },
+    "plumber": {
+      "boardFeeNote": "WA L&I Plumbing Contractor license + $15,000 specialty bond / $250k CSL GL",
+      "bondAmount": 15000
+    },
+    "hvac": {
+      "boardFeeNote": "WA L&I Specialty Contractor Registration: $150.20 (2-yr); $15,000 continuous surety bond + $250k CSL GL",
+      "bondAmount": 15000
+    },
+    "roofer": {
+      "boardFeeNote": "WA L&I Specialty Contractor Registration: $150.20 (2-yr); $15,000 continuous surety bond + $250k CSL GL",
+      "bondAmount": 15000
+    }
+  },
+  "faqs": [
+    {
+      "q": "How much is the Washington L&I contractor surety bond in 2026?",
+      "a": "Washington L&I requires a $30,000 continuous contractor surety bond for General Contractors and a $15,000 continuous surety bond for Specialty Contractors."
+    },
+    {
+      "q": "Can I buy private Workers' Compensation insurance in Washington?",
+      "a": "No. Washington is a monopolistic state fund jurisdiction, meaning employers with covered workers must obtain Workers' Compensation coverage directly from Washington L&I (unless qualified as self-insured)."
+    }
+  ]
+}

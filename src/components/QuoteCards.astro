@@ -1,0 +1,63 @@
+---
+import { getAffiliates, buildVendorUrl } from "../lib/data";
+
+interface Props {
+  contextSlug: string;
+  vendorIds?: string[];
+  heading?: string;
+  subheading?: string;
+}
+
+const {
+  contextSlug,
+  vendorIds = ["next", "hiscox", "thimble", "embroker"],
+  heading = "Compare Verified Contractor Insurance Quotes",
+  subheading = "Fast digital Certificates of Insurance (COI) tailored to trade contractors and state board minimums."
+} = Astro.props;
+
+const affiliates = getAffiliates();
+const selected = vendorIds
+  .map(id => affiliates.vendors.find(v => v.id === id))
+  .filter((v): v is NonNullable<typeof v> => Boolean(v));
+---
+<section class="section" id="quotes">
+  <div class="container">
+    <h2 class="section-title">{heading}</h2>
+    <p class="section-sub">{subheading}</p>
+    <div class={selected.length === 3 ? "grid-3" : "grid-4"}>
+      {selected.map((vendor, idx) => (
+        <div class={"card quote-card" + (idx === 0 ? " featured" : "")}>
+          <div>
+            <span class="quote-tag">{idx === 0 ? "Top Pick" : vendor.coiSpeed.split(" ")[0] + " COI"}</span>
+            <h3>{vendor.name}</h3>
+            <p class="quote-meta">{vendor.tagline}</p>
+            <p style="font-size:0.82rem;color:#334155;margin:0 0 10px;">
+              <strong>Best for:</strong> {vendor.bestFor}
+            </p>
+            <ul class="quote-list">
+              <li><strong>COI speed:</strong> {vendor.coiSpeed}</li>
+              <li><strong>Lines:</strong> {vendor.coverageLines.slice(0, 3).join(", ")}</li>
+            </ul>
+          </div>
+          <div>
+            <a
+              class="btn btn-primary"
+              style="width:100%;"
+              href={buildVendorUrl(vendor, contextSlug + "_" + vendor.id, affiliates.subIdParam)}
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+            >
+              Get {vendor.name.split(" ")[0]} Quote &rarr;
+            </a>
+            <div style="font-size:0.72rem;color:#64748B;margin-top:6px;text-align:center;">
+              Official carrier site &middot; Free online quote
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+    <p style="font-size:0.78rem;color:#64748B;margin-top:12px;">
+      {affiliates.disclosureNote} <a href="/disclosure/">Read our FTC disclosure</a>.
+    </p>
+  </div>
+</section>

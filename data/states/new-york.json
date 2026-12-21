@@ -1,0 +1,64 @@
+{
+  "slug": "new-york",
+  "name": "New York",
+  "abbr": "NY",
+  "boardName": "NYC Dept. of Buildings (DOB) & NYSDOL Contractor Registry",
+  "boardUrl": "https://www.nyc.gov/site/buildings/industry/general-contractor-registration.page",
+  "secondaryUrl": "https://dol.ny.gov/frequently-asked-questions-nysdol-contractor-registry",
+  "lastVerifiedDate": "2026-12-20",
+  "statewideGcLicense": false,
+  "licenseCycleYears": 3,
+  "fees": {
+    "applicationFee": 300,
+    "initialLicenseFeeSole": 0,
+    "initialLicenseFeeEntity": 0,
+    "renewalFeeSole": 240,
+    "renewalFeeEntity": 240,
+    "extraNotes": "New York has no statewide GC license; fees shown reflect NYC DOB General Contractor Registration ($300 initial for 3 years, $240 renewal, $50 late fee). Public-works contractors must also register with NYSDOL."
+  },
+  "bond": {
+    "required": false,
+    "generalAmount": 0,
+    "specialtyAmount": 0,
+    "llcExtraBond": 0,
+    "ruleSummary": "$0 surety bond for standard NYC DOB General Contractor Registration (requires $25,000 bank balance proof or credit/financial documentation). NYC DCWP Home Improvement Contractors require a $20,000 bond or Trust Fund contribution."
+  },
+  "insurance": {
+    "glRequiredByBoard": "Mandatory for NYC DOB Registration: minimum $1,000,000 per occurrence Commercial General Liability on ISO Form CG 0001 (higher limits of $2M–$25M apply to major building permits).",
+    "glMinAmount": 1000000,
+    "wcRule": "Mandatory Workers' Compensation (Form C-105.2 / U-26.3) AND NY Statutory Disability Benefits (Form DB-120.1) for virtually all NY employers with 1+ employees.",
+    "wcMandatoryZeroEmployeesTrades": []
+  },
+  "tradeOverrides": {
+    "general-contractor": {
+      "boardFeeNote": "NYC DOB GC Registration: $300 initial (3-yr) / $240 renewal; $1M ISO CG 0001 GL mandatory",
+      "bondAmount": 0
+    },
+    "electrician": {
+      "boardFeeNote": "Local municipal Master Electrician license (e.g., NYC DOB Master Electrician); $1M+ GL mandatory",
+      "bondAmount": 0
+    },
+    "plumber": {
+      "boardFeeNote": "Local municipal Master Plumber license (e.g., NYC DOB Master Plumber); $1M+ GL mandatory",
+      "bondAmount": 0
+    },
+    "hvac": {
+      "boardFeeNote": "Local municipal licensing; NYC DOB / local permit GL ($1M+) and NY WC/DBL required",
+      "bondAmount": 0
+    },
+    "roofer": {
+      "boardFeeNote": "Local Home Improvement / GC registration; NY Labor Law §§ 240/241 ('Scaffold Law') drives elevated GL rates",
+      "bondAmount": 0
+    }
+  },
+  "faqs": [
+    {
+      "q": "Why is contractor General Liability insurance so much higher in New York?",
+      "a": "New York Labor Law Sections 240 and 241 (the 'Scaffold Law') impose strict liability on owners and general contractors for gravity-related worker injuries, resulting in substantially higher GL and Action-Over premiums compared to other states."
+    },
+    {
+      "q": "What does NYC DOB General Contractor Registration cost?",
+      "a": "Per NYC Department of Buildings, General Contractor Registration is $300 for a 3-year initial term and $240 for renewal ($50 late fee), requiring at least $1,000,000 per occurrence GL (ISO CG 0001) plus NY Workers' Comp and Disability certificates."
+    }
+  ]
+}
