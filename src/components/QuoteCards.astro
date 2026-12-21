@@ -26,9 +26,9 @@ const selected = vendorIds
     <p class="section-sub">{subheading}</p>
     <div class={selected.length === 3 ? "grid-3" : "grid-4"}>
       {selected.map((vendor, idx) => (
-        <div class={"card quote-card" + (idx === 0 ? " featured" : "")}>
+        <div class="card quote-card">
           <div>
-            <span class="quote-tag">{idx === 0 ? "Top Pick" : vendor.coiSpeed.split(" ")[0] + " COI"}</span>
+            <span class="quote-tag">{vendor.coiSpeed}</span>
             <h3>{vendor.name}</h3>
             <p class="quote-meta">{vendor.tagline}</p>
             <p style="font-size:0.82rem;color:#334155;margin:0 0 10px;">
@@ -46,6 +46,9 @@ const selected = vendorIds
               href={buildVendorUrl(vendor, contextSlug + "_" + vendor.id, affiliates.subIdParam)}
               target="_blank"
               rel="noopener noreferrer sponsored"
+              data-partner={vendor.id}
+              data-cta-slot="quote-card"
+              data-page={contextSlug}
             >
               Get {vendor.name.split(" ")[0]} Quote &rarr;
             </a>

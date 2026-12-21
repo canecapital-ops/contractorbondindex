@@ -16,6 +16,8 @@ export const GET: APIRoute = () => {
     "/disclosure/",
     "/privacy/",
     "/terms/",
+    "/data/", "/compare/hiscox-vs-thimble/", "/updates/",
+    "/embed/",
   ];
 
   const xml = [

@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NextSteps from '../../components/NextSteps.astro';
+const path = "/updates/";
+const jsonLd = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "ContractorBondIndex Regulatory & Pricing Updates", "url": "https://contractorbondindex.com/updates/", "description": "Dated, primary-source regulatory and pricing briefs and head-to-head comparisons published by ContractorBondIndex.", "dateModified": "2026-12-20", "publisher": {"@type": "Organization", "name": "Cane Capital LLC"}, "hasPart": [{"@type": "NewsArticle", "headline": "State Contractor License Bond Minimums and Renewal Rules: 10-State Benchmark (2026)", "url": "https://contractorbondindex.com/updates/#state-contractor-license-bond-minimums-renewal-rules", "datePublished": "2026-12-20"}, {"@type": "WebPage", "name": "Hiscox vs. Thimble (2026)", "url": "https://contractorbondindex.com/compare/hiscox-vs-thimble/"}]}, {"@context": "https://schema.org", "@type": "NewsArticle", "headline": "State Contractor License Bond Minimums and Renewal Rules: 10-State Benchmark (2026)", "description": "Primary-source benchmark of statutory contractor license bond minimums, alternatives such as net-worth tests, and license renewal cycles across 10 US states, verified December 2026.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "url": "https://contractorbondindex.com/updates/#state-contractor-license-bond-minimums-renewal-rules", "mainEntityOfPage": "https://contractorbondindex.com/updates/", "author": {"@type": "Organization", "name": "Cane Capital LLC"}, "publisher": {"@type": "Organization", "name": "Cane Capital LLC"}, "citation": ["https://roc.az.gov/bond-information", "https://roc.az.gov/licensing-fees", "https://www.cslb.ca.gov/about_us/library/fees.aspx", "https://www.cslb.ca.gov/contractors/applicants/contractors_license/exam_application/Issuing_My_License.aspx", "https://lni.wa.gov/licensing-permits/contractors/register-as-a-contractor/", "https://idfpr.illinois.gov/profs/roof.html", "https://www2.myfloridalicense.com/construction-industry/faqs/", "https://nclbgc.org/classifications-and-limitations/", "https://sos.ga.gov/state-licensing-board-residential-and-commercial-general-contractors", "https://www.nyc.gov/site/buildings/industry/general-contractor-registration.page"], "isAccessibleForFree": true}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://contractorbondindex.com/"}, {"@type": "ListItem", "position": 2, "name": "Updates", "item": "https://contractorbondindex.com/updates/"}]}];
+---
+<BaseLayout title={"ContractorBondIndex Updates: Regulatory & Pricing Briefs (December 2026)"} description={"Dated primary-source regulatory and pricing updates from ContractorBondIndex, with official source citations, verification dates and links to calculators and comparisons."} canonicalPath={"/updates/"} jsonLd={jsonLd}>
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <span>Updates</span></div>
+      <div class="hero-badge verified-pill">Primary-source briefs &middot; updated December 20, 2026</div>
+      <h1>ContractorBondIndex Updates: Regulatory &amp; Pricing Briefs</h1>
+      <p class="lead">Short, dated briefs built only from official government and vendor sources, each with citations and verification dates. Subscribe via the <a href='/feed.xml'>RSS feed</a>.</p>
+    </div>
+  </section>
+
+  <div class="container">
+  <div class="cc-upd-list">
+    <article class="cc-upd-card" id="state-contractor-license-bond-minimums-renewal-rules">
+      <div class="cc-upd-meta"><span class="cc-tag">Primary-source brief</span><time datetime="2026-12-20">December 20, 2026</time><span>Verified against official sources</span></div>
+      <h2 id="cbi-brief">State Contractor License Bond Minimums and Renewal Rules: 10-State Benchmark (2026)</h2>
+
+<p class="lede">Contractor license bond requirements differ sharply by state: some mandate a fixed bond for every active license, some scale the bond by volume or credit, and some require no statewide bond at all. This brief summarizes the bond rules and license cycles in ContractorBondIndex's 10-state dataset, verified against licensing board sources on December 20, 2026.</p>
+<h2>Key takeaways</h2>
+<ul>
+<li><strong>Fixed statewide bonds:</strong> California requires a <strong>$25,000</strong> contractor license bond for all active licenses, and LLCs must also carry a <strong>$100,000</strong> LLC Employee/Worker Bond. Washington requires <strong>$30,000</strong> for general contractors and <strong>$15,000</strong> for specialty contractors.</li>
+<li><strong>Volume-based bonds:</strong> Arizona commercial general bonds scale from $5,000 to $100,000 based on anticipated volume.</li>
+<li><strong>Credit or net-worth alternatives:</strong> Florida ties its bond requirement to the qualifier's credit score (none at FICO 660+), and Georgia uses minimum net worth instead of a statewide bond.</li>
+<li><strong>No statewide bond:</strong> Texas and Colorado have no statewide contractor license surety bond, though some municipalities require local bonds.</li>
+<li><strong>Bond vs. insurance:</strong> a surety bond protects the public and the licensing board; general liability insurance protects against third-party claims. Boards and contracts often require both.</li>
+</ul>
+<h2>Bond minimums and renewal cycles by state</h2>
+<div class="table-scroll table-wrap card" style="padding:0;overflow-x:auto"><table class="data-table "><thead><tr><th>State</th><th>Licensing authority</th><th>License bond rule</th><th>License cycle</th></tr></thead><tbody>
+<tr><td><strong>Arizona</strong></td><td>Arizona Registrar of Contractors (ROC)</td><td>$5,000–$100,000 commercial general (volume-based); residential general $9,000 or $15,000</td><td>2-year license cycle</td></tr>
+<tr><td><strong>California</strong></td><td>Contractors State License Board (CSLB)</td><td>$25,000 contractor license bond; LLCs add a $100,000 LLC Employee/Worker Bond</td><td>2-year license cycle</td></tr>
+<tr><td><strong>Washington</strong></td><td>Dept. of Labor &amp; Industries (L&amp;I)</td><td>$30,000 general contractor; $15,000 specialty contractor (continuous bond)</td><td>2-year registration cycle</td></tr>
+<tr><td><strong>Illinois</strong></td><td>IDFPR (roofing)</td><td>Roofing: $10,000 limited residential; $25,000 unlimited. Local GC bonds vary.</td><td>2-year cycle</td></tr>
+<tr><td><strong>Florida</strong></td><td>DBPR Construction Industry Licensing Board</td><td>No bond if qualifier FICO is 660+; otherwise $20,000 (Division I) / $10,000 (Division II), reducible 50% with an approved course</td><td>2-year cycle</td></tr>
+<tr><td><strong>North Carolina</strong></td><td>NC Licensing Board for General Contractors</td><td>Optional alternative to working capital/net worth: $175,000 (Limited), $500,000 (Intermediate), $1,000,000 (Unlimited)</td><td>Annual renewal</td></tr>
+<tr><td><strong>Georgia</strong></td><td>State Licensing Board (residential &amp; commercial GC)</td><td>No statewide license surety bond; minimum net worth instead ($150,000 GC; $25,000 Residential Basic)</td><td>2-year cycle</td></tr>
+<tr><td><strong>New York</strong></td><td>NYC Dept. of Buildings</td><td>$0 bond for standard GC registration; NYC DCWP home improvement contractors: $20,000 bond or trust fund</td><td>3-year NYC registration</td></tr>
+<tr><td><strong>Colorado</strong></td><td>DORA + municipal boards</td><td>No statewide contractor license bond; some cities require local bonds typically $2,000–$10,000</td><td>3-year DORA cycle (electrical &amp; plumbing)</td></tr>
+<tr><td><strong>Texas</strong></td><td>TDLR / TSBPE</td><td>No statewide contractor license surety bond; some cities require local permit/right-of-way bonds of $2,000–$10,000</td><td>Annual trade licenses</td></tr>
+</tbody></table></div>
+<p class="small">The bond amount is the required penal sum, not the premium a contractor pays. Premiums depend on credit, bond amount and surety underwriting. Machine-readable values: <a href="/data/">open dataset</a>.</p>
+<div class="cta cc-upd-cta"><h2 style="margin-top:0">Estimate your license, bond and insurance costs</h2><p>Open your state's bond calculator, or compare on-demand and annual general liability options.</p>
+<div class="cc-cta-row"><a class="btn btn-primary" href="/#states">State bond calculators</a> <a class="btn btn-secondary" href="/compare/hiscox-vs-thimble/">Hiscox vs. Thimble comparison &rarr;</a></div></div>
+
+<h2 id="sources">Primary sources</h2>
+<ul class="cc-src-list">
+<li><a href="https://roc.az.gov/bond-information" target="_blank" rel="noopener">Arizona ROC — Bond Information</a> &mdash; verified December 20, 2026</li>
+<li><a href="https://roc.az.gov/licensing-fees" target="_blank" rel="noopener">Arizona ROC — Licensing Fees</a> &mdash; verified December 20, 2026</li>
+<li><a href="https://www.cslb.ca.gov/about_us/library/fees.aspx" target="_blank" rel="noopener">California CSLB — Fees</a> &mdash; verified December 20, 2026</li>
+<li><a href="https://www.cslb.ca.gov/contractors/applicants/contractors_license/exam_application/Issuing_My_License.aspx" target="_blank" rel="noopener">California CSLB — Issuing My License</a> &mdash; verified December 20, 2026</li>
+<li><a href="https://lni.wa.gov/licensing-permits/contractors/register-as-a-contractor/" target="_blank" rel="noopener">Washington L&amp;I — Register as a Contractor</a> &mdash; verified December 20, 2026</li>
+<li><a href="https://idfpr.illinois.gov/profs/roof.html" target="_blank" rel="noopener">Illinois IDFPR — Roofing</a> &mdash; verified December 20, 2026</li>
+<li><a href="https://www2.myfloridalicense.com/construction-industry/faqs/" target="_blank" rel="noopener">Florida DBPR — Construction Industry FAQs</a> &mdash; verified December 20, 2026</li>
+<li><a href="https://nclbgc.org/classifications-and-limitations/" target="_blank" rel="noopener">NCLBGC — Classifications and Limitations</a> &mdash; verified December 20, 2026</li>
+<li><a href="https://sos.ga.gov/state-licensing-board-residential-and-commercial-general-contractors" target="_blank" rel="noopener">Georgia SOS — Residential and Commercial General Contractors</a> &mdash; verified December 20, 2026</li>
+<li><a href="https://www.nyc.gov/site/buildings/industry/general-contractor-registration.page" target="_blank" rel="noopener">NYC DOB — General Contractor Registration</a> &mdash; verified December 20, 2026</li>
+</ul>
+      <p class="small">Published by Cane Capital LLC. Informational estimates only; confirm current figures with the cited primary sources. <a href="/disclosure/">Affiliate disclosure</a>.</p>
+    </article>
+
+    <article class="cc-upd-card">
+      <div class="cc-upd-meta"><span class="cc-tag">Head-to-head comparison</span><time datetime="2026-12-20">December 20, 2026</time></div>
+      <h3><a href="/compare/hiscox-vs-thimble/">Hiscox vs. Thimble (2026)</a></h3>
+      <p>Verified pricing, positioning and best-fit matrix for buyers comparing providers. <a href="/compare/hiscox-vs-thimble/">Read the comparison &rarr;</a></p>
+    </article>
+
+    <article class="cc-upd-card">
+      <div class="cc-upd-meta"><span class="cc-tag">Comparison matrix</span><time datetime="2026-12-20">December 20, 2026</time></div>
+      <h3><a href="/compare/hiscox-vs-thimble-vs-embroker-vs-next/">Hiscox vs. Thimble vs. Embroker vs. ERGO NEXT Carrier Matrix</a></h3>
+      <p>Our flagship multi-provider matrix with verified public pricing. <a href="/compare/hiscox-vs-thimble-vs-embroker-vs-next/">Open the matrix &rarr;</a></p>
+    </article>
+  </div>
+
+  <section class="card" style="margin:22px 0">
+    <h2 style="margin-top:0">Follow updates</h2>
+    <p>New primary-source briefs and comparisons are added regularly. Subscribe with any RSS reader: <a href="/feed.xml">contractorbondindex.com/feed.xml</a>. Machine-readable data: <a href="/data/">open dataset</a> &middot; <a href="/llms.txt">llms.txt</a>.</p>
+  </section>
+  <NextSteps />
+</BaseLayout>
+<style is:global>
+.cc-fresh{--f-ink:var(--p-ink,#0b1220);--f-muted:var(--p-muted,#56657a);--f-line:var(--p-line,#e3e8ef);--f-accent:var(--p-accent,#0f766e);--f-soft:var(--p-accent-soft,#ecfdf5);--f-surface:var(--p-surface,#fff);margin:22px 0 6px}
+.cc-fresh-inner{display:grid;grid-template-columns:auto 1fr;gap:14px 20px;align-items:center;padding:16px 20px;border:1px solid var(--f-line);border-left:4px solid var(--f-accent);border-radius:var(--p-radius,14px);background:var(--f-surface);box-shadow:var(--p-shadow,0 1px 2px rgba(11,18,32,.05))}
+.cc-fresh-label{font-family:var(--p-display,inherit);font-weight:800;color:var(--f-ink);font-size:.95rem;line-height:1.3;display:flex;flex-direction:column;gap:4px;min-width:210px}
+.cc-fresh-label .cc-fresh-live{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--f-accent)}
+.cc-fresh-label .cc-fresh-live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--f-accent);box-shadow:0 0 0 3px var(--f-soft)}
+.cc-fresh-items{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cc-fresh-item{display:block;padding:10px 12px;border-radius:10px;border:1px solid var(--f-line);text-decoration:none!important;color:var(--f-ink)!important;transition:border-color .15s,background .15s}
+.cc-fresh-item:hover,.cc-fresh-item:focus-visible{border-color:var(--f-accent);background:var(--f-soft);outline:none}
+.cc-fresh-item small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--f-muted);margin-bottom:3px}
+.cc-fresh-item span{display:block;font-weight:600;font-size:.9rem;line-height:1.35}
+.cc-fresh-all{grid-column:2;font-size:.82rem;margin-top:-4px}
+@media (max-width:820px){.cc-fresh-inner{grid-template-columns:1fr}.cc-fresh-items{grid-template-columns:1fr}.cc-fresh-all{grid-column:1}}
+.cc-upd-list{display:grid;gap:14px;margin:18px 0}
+.cc-upd-card{border:1px solid var(--p-line,#e3e8ef);border-radius:var(--p-radius,14px);background:var(--p-surface,#fff);padding:20px 22px;box-shadow:var(--p-shadow,none)}
+.cc-upd-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.78rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--p-muted,#56657a);margin-bottom:8px}
+.cc-upd-meta .cc-tag{padding:3px 9px;border-radius:999px;background:var(--p-accent-soft,#ecfdf5);color:var(--p-accent,#0f766e)}
+.cc-upd-card h2,.cc-upd-card h3{margin:0 0 8px;font-size:1.2rem}
+.cc-src-list{font-size:.9rem;line-height:1.6;padding-left:20px}
+.cc-bestfit{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.cc-bestfit{grid-template-columns:1fr}.cc-upd-card{padding:16px}}
+.cc-cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+</style>

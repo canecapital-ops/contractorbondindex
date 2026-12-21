@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import QuoteCards from "../../components/QuoteCards.astro";
 import { getStates, getTrades, formatCurrency, type StateData } from "../../lib/data";
 import { calculateStateCosts } from "../../lib/calculator";
+import NextSteps from '../../components/NextSteps.astro';
 
 export async function getStaticPaths() {
   const states = getStates();
@@ -168,6 +169,59 @@ const jsonLd = [
             Statutory fees &amp; bond amounts are verified from {state.boardName}. Annual bond premiums and GL/WC costs are illustrative market ranges.
           </div>
         </div>
+      <div class="cb" data-cb="cbi-state">
+        <div class="cb-head"><span>Where the year-1 budget goes</span><span data-cb-total></span></div>
+        <div class="cb-stack" aria-hidden="true"></div>
+        <div class="cb-legend"></div>
+        <div class="cb-note">Share of the estimated year-1 budget using the midpoint of each displayed market range. Bond, GL and WC figures are illustrative market estimates; board fees are statutory.</div>
+      </div>
+
+  <script is:inline define:vars={{ cbCfg: {"id": "cbi-state", "type": "stack", "money": true, "totalSuffix": " midpoint", "items": [{"label": "State board fee", "sel": "#out-init-fee", "color": "#0b1f33"}, {"label": "Surety bond premium (est.)", "sel": "#out-bond-prem", "mode": "mid", "color": "#b7791f"}, {"label": "General liability (est.)", "sel": "#out-gl", "mode": "mid", "color": "#e0a93b"}, {"label": "Workers' comp (est.)", "sel": "#out-wc", "mode": "mid", "color": "#64748b"}]} }}>
+  document.addEventListener('DOMContentLoaded', function(){
+    var root=document.querySelector('[data-cb="'+cbCfg.id+'"]'); if(!root) return;
+    function nums(t){ var m=(t||'').match(/\d[\d,]*(\.\d+)?/g)||[]; return m.map(function(s){return parseFloat(s.replace(/,/g,''));}).filter(function(n){return isFinite(n);}); }
+    function val(sel, mode){ var el=document.querySelector(sel); if(!el) return 0; var n=nums(el.textContent); if(!n.length) return 0; if(mode==='mid' && n.length>=2) return (n[0]+n[1])/2; return n[0]; }
+    function fmt(v){ return cbCfg.money ? '$'+Math.round(v).toLocaleString('en-US') : Math.round(v).toLocaleString('en-US'); }
+    function pct(v){ return (v*100).toFixed(1)+'%'; }
+    function draw(){
+      var items=cbCfg.items.map(function(it){ return {label:it.label, color:it.color, alt:it.alt, v: val(it.sel, it.mode||'first')} ; });
+      if(cbCfg.type==='stack'){
+        var tot=items.reduce(function(s,i){return s+Math.max(0,i.v);},0);
+        var stack=root.querySelector('.cb-stack'), leg=root.querySelector('.cb-legend');
+        stack.innerHTML=''; leg.innerHTML='';
+        items.forEach(function(i){
+          var share=tot>0?Math.max(0,i.v)/tot:0;
+          if(i.v>0){ var s=document.createElement('div'); s.className='cb-seg'; s.style.width=(share*100).toFixed(2)+'%'; s.style.background=i.color; s.title=i.label; stack.appendChild(s); }
+          var li=document.createElement('div'); li.className='cb-item';
+          li.innerHTML='<i style="background:'+i.color+'"></i><span></span><b></b>';
+          li.querySelector('span').textContent=i.label; li.querySelector('b').textContent=fmt(i.v)+' · '+pct(share);
+          leg.appendChild(li);
+        });
+        var t=root.querySelector('[data-cb-total]'); if(t) t.textContent=fmt(tot)+(cbCfg.totalSuffix||'');
+        root.hidden = tot<=0;
+      } else {
+        var max=Math.max.apply(null, items.map(function(i){return i.v;}).concat([0]));
+        var rows=root.querySelector('.cb-rows'); rows.innerHTML='';
+        items.forEach(function(i){
+          var r=document.createElement('div'); r.className='cb-row'+(i.alt?' alt':'');
+          r.innerHTML='<div class="cb-meta"><span></span><b></b></div><div class="cb-track"><div class="cb-fill"></div></div>';
+          r.querySelector('.cb-meta span').textContent=i.label; r.querySelector('.cb-meta b').textContent=fmt(i.v)+(cbCfg.rowSuffix||'');
+          r.querySelector('.cb-fill').style.width=(max>0?Math.max(2,i.v/max*100):0).toFixed(2)+'%';
+          rows.appendChild(r);
+        });
+        root.hidden = max<=0;
+      }
+    }
+    draw();
+    var targets=cbCfg.items.map(function(it){return document.querySelector(it.sel);}).filter(Boolean);
+    var mo=new MutationObserver(draw);
+    targets.forEach(function(t){ mo.observe(t,{childList:true,characterData:true,subtree:true}); });
+    document.addEventListener('input', function(){ setTimeout(draw,0); });
+    document.addEventListener('change', function(){ setTimeout(draw,0); });
+    document.addEventListener('click', function(){ setTimeout(draw,0); });
+  });
+  </script>
+
 
         <a class="btn btn-primary" style="width:100%;" href="#quotes">
           Compare Live {state.name} Insurance Quotes Below &darr;
@@ -347,4 +401,5 @@ const jsonLd = [
     [elTrade, elEntity, elCredit].forEach(el => el.addEventListener("change", recalc));
     recalc();
   </script>
+  <NextSteps />
 </BaseLayout>

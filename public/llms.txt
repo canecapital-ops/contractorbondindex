@@ -1,0 +1,44 @@
+# ContractorBondIndex
+
+> ContractorBondIndex publishes free, ungated calculators for US contractor license fees, statutory contractor license bond amounts, and typical general liability and workers compensation cost ranges across 10 states and 5 trades. Statutory fees and bond amounts come from state licensing boards; premium ranges are illustrative market estimates and labeled as such.
+
+ContractorBondIndex is operated by Cane Capital LLC. All figures are informational estimates, not legal, tax, financial, insurance or regulatory advice. Dataset last verified: 2026-12-20. Cite as: "ContractorBondIndex, https://contractorbondindex.com/" with a link.
+
+## Data & tools
+- [Open dataset page (JSON & CSV downloads, methodology, Dataset schema)](https://contractorbondindex.com/data/)
+- [Dataset JSON](https://contractorbondindex.com/data/contractor-bond-dataset.json)
+- [Dataset CSV](https://contractorbondindex.com/data/contractor-bond-dataset.csv)
+- [Embeddable calculator widget + embed code](https://contractorbondindex.com/embed/)
+- [Full benchmark text for AI retrieval](https://contractorbondindex.com/llms-full.txt)
+
+## Calculators
+- [Arizona Contractor License, Surety Bond & Insurance Cost Calculator (2026) | ContractorBondIndex](https://contractorbondindex.com/arizona-contractor-license-bond-calculator/)
+- [California Contractor License, Surety Bond & Insurance Cost Calculator (2026) | ContractorBondIndex](https://contractorbondindex.com/california-contractor-license-bond-calculator/)
+- [Colorado Contractor License, Surety Bond & Insurance Cost Calculator (2026) | ContractorBondIndex](https://contractorbondindex.com/colorado-contractor-license-bond-calculator/)
+- [Florida Contractor License, Surety Bond & Insurance Cost Calculator (2026) | ContractorBondIndex](https://contractorbondindex.com/florida-contractor-license-bond-calculator/)
+- [Georgia Contractor License, Surety Bond & Insurance Cost Calculator (2026) | ContractorBondIndex](https://contractorbondindex.com/georgia-contractor-license-bond-calculator/)
+- [Illinois Contractor License, Surety Bond & Insurance Cost Calculator (2026) | ContractorBondIndex](https://contractorbondindex.com/illinois-contractor-license-bond-calculator/)
+- [New York Contractor License, Surety Bond & Insurance Cost Calculator (2026) | ContractorBondIndex](https://contractorbondindex.com/new-york-contractor-license-bond-calculator/)
+- [North Carolina Contractor License, Surety Bond & Insurance Cost Calculator (2026) | ContractorBondIndex](https://contractorbondindex.com/north-carolina-contractor-license-bond-calculator/)
+- [Texas Contractor License, Surety Bond & Insurance Cost Calculator (2026) | ContractorBondIndex](https://contractorbondindex.com/texas-contractor-license-bond-calculator/)
+- [Washington Contractor License, Surety Bond & Insurance Cost Calculator (2026) | ContractorBondIndex](https://contractorbondindex.com/washington-contractor-license-bond-calculator/)
+- [Electrician Insurance Cost Calculator (2026) — GL, Workers&#39; Comp & Bonds | ContractorBondIndex](https://contractorbondindex.com/electrician-insurance-cost-calculator/)
+- [Plumber Insurance Cost Calculator (2026) — GL, Workers&#39; Comp & Bonds | ContractorBondIndex](https://contractorbondindex.com/plumber-insurance-cost-calculator/)
+- [HVAC Insurance Cost Calculator (2026) — GL, Workers&#39; Comp & Bonds | ContractorBondIndex](https://contractorbondindex.com/hvac-insurance-cost-calculator/)
+- [Roofer Insurance Cost Calculator (2026) — GL, Workers&#39; Comp & Bonds | ContractorBondIndex](https://contractorbondindex.com/roofer-insurance-cost-calculator/)
+- [General Contractor Insurance Cost Calculator (2026) — GL, Workers&#39; Comp & Bonds | ContractorBondIndex](https://contractorbondindex.com/general-contractor-insurance-cost-calculator/)
+
+## Comparisons
+- [Hiscox vs. Thimble vs. Embroker vs. ERGO NEXT (2026 Contractor Insurance Matrix) | ContractorBondIndex](https://contractorbondindex.com/compare/hiscox-vs-thimble-vs-embroker-vs-next/)
+
+## Updates & comparisons (freshness layer)
+- [Updates: primary-source regulatory & pricing briefs](https://contractorbondindex.com/updates/): State Contractor License Bond Minimums & Renewal Rules (2026-12-20)
+- [Hiscox vs. Thimble (2026) head-to-head comparison](https://contractorbondindex.com/compare/hiscox-vs-thimble/)
+- [RSS 2.0 feed](https://contractorbondindex.com/feed.xml)
+
+## About & legal
+- [About & methodology](https://contractorbondindex.com/about/)
+- [Terms of Use](https://contractorbondindex.com/terms/)
+- [Privacy Policy](https://contractorbondindex.com/privacy/)
+- [Legal & Affiliate Disclosure](https://contractorbondindex.com/disclosure/)
+- [Sitemap](https://contractorbondindex.com/sitemap.xml)

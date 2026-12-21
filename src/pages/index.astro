@@ -2,6 +2,8 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import QuoteCards from "../components/QuoteCards.astro";
 import { getStates, getTrades, formatCurrency } from "../lib/data";
+import NextSteps from '../components/NextSteps.astro';
+import LatestUpdates from '../components/LatestUpdates.astro';
 
 const states = getStates();
 const trades = getTrades();
@@ -39,6 +41,8 @@ const jsonLd = [
       </p>
     </div>
   </section>
+
+  <LatestUpdates />
 
   <section class="container calc-panel">
     <div class="card">
@@ -211,4 +215,5 @@ const jsonLd = [
     tradeSel.addEventListener("change", updateQuick);
     updateQuick();
   </script>
+  <NextSteps />
 </BaseLayout>

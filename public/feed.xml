@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>ContractorBondIndex Updates</title>
+    <link>https://contractorbondindex.com/updates/</link>
+    <atom:link href="https://contractorbondindex.com/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Primary-source regulatory and pricing updates, comparisons and open data from ContractorBondIndex, published by Cane Capital LLC.</description>
+    <language>en-us</language>
+    <lastBuildDate>Sun, 20 Dec 2026 22:00:00 -0600</lastBuildDate>
+    <copyright>Copyright 2026 Cane Capital LLC. All rights reserved.</copyright>
+    <item>
+      <title>State Contractor License Bond Minimums and Renewal Rules: 10-State Benchmark (2026)</title>
+      <link>https://contractorbondindex.com/updates/#state-contractor-license-bond-minimums-renewal-rules</link>
+      <guid isPermaLink="true">https://contractorbondindex.com/updates/#state-contractor-license-bond-minimums-renewal-rules</guid>
+      <pubDate>Sun, 20 Dec 2026 22:00:00 -0600</pubDate>
+      <description>Primary-source benchmark of statutory contractor license bond minimums, alternatives such as net-worth tests, and license renewal cycles across 10 US states, verified December 2026.</description>
+    </item>
+    <item>
+      <title>Hiscox vs. Thimble (2026) comparison</title>
+      <link>https://contractorbondindex.com/compare/hiscox-vs-thimble/</link>
+      <guid isPermaLink="true">https://contractorbondindex.com/compare/hiscox-vs-thimble/</guid>
+      <pubDate>Sun, 20 Dec 2026 22:00:00 -0600</pubDate>
+      <description>Head-to-head comparison with verified pricing and best-fit guidance from ContractorBondIndex.</description>
+    </item>
+    <item>
+      <title>ContractorBondIndex Contractor Bond &amp; License Dataset</title>
+      <link>https://contractorbondindex.com/data/</link>
+      <guid isPermaLink="true">https://contractorbondindex.com/data/</guid>
+      <pubDate>Sun, 20 Dec 2026 22:00:00 -0600</pubDate>
+      <description>Open, machine-readable primary-source dataset from ContractorBondIndex (JSON and CSV).</description>
+    </item>
+  </channel>
+</rss>

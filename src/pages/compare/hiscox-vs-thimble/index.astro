@@ -1,0 +1,86 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { getAffiliates, buildVendorUrl, getStates } from "../../../lib/data";
+import NextSteps from '../../../components/NextSteps.astro';
+const affiliates = getAffiliates();
+const v: Record<string, any> = Object.fromEntries(affiliates.vendors.map((x: any) => [x.id, x]));
+const states = getStates();
+const canonicalPath = "/compare/hiscox-vs-thimble/";
+const faqs = [{"q": "Does Hiscox or Thimble offer cheaper general liability?", "a": "Hiscox states general liability insurance starts at $30 per month. Thimble states policies arranged by Thimble start at $17 a month. Actual premiums depend on trade, state, revenue, limits and claims history, so compare quotes for your business."}, {"q": "Can I buy contractor insurance for a single job?", "a": "Thimble advertises contractor insurance by the hour, day, month or year. Hiscox describes general liability policies that can be paid annually or monthly (with no additional fees). Short-term policies may not satisfy state licensing rules that require continuous coverage."}, {"q": "Do Hiscox or Thimble issue contractor license bonds?", "a": "Hiscox does not issue surety bonds directly. Statutory contractor license bonds (for example California's $25,000 CSLB bond) are issued separately through a licensed surety provider."}];
+const jsonLd = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Hiscox or Thimble offer cheaper general liability?", "acceptedAnswer": {"@type": "Answer", "text": "Hiscox states general liability insurance starts at $30 per month. Thimble states policies arranged by Thimble start at $17 a month. Actual premiums depend on trade, state, revenue, limits and claims history, so compare quotes for your business."}}, {"@type": "Question", "name": "Can I buy contractor insurance for a single job?", "acceptedAnswer": {"@type": "Answer", "text": "Thimble advertises contractor insurance by the hour, day, month or year. Hiscox describes general liability policies that can be paid annually or monthly (with no additional fees). Short-term policies may not satisfy state licensing rules that require continuous coverage."}}, {"@type": "Question", "name": "Do Hiscox or Thimble issue contractor license bonds?", "acceptedAnswer": {"@type": "Answer", "text": "Hiscox does not issue surety bonds directly. Statutory contractor license bonds (for example California's $25,000 CSLB bond) are issued separately through a licensed surety provider."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://contractorbondindex.com/"}, {"@type": "ListItem", "position": 2, "name": "Updates", "item": "https://contractorbondindex.com/updates/"}, {"@type": "ListItem", "position": 3, "name": "Hiscox vs. Thimble (2026)", "item": "https://contractorbondindex.com/compare/hiscox-vs-thimble/"}]}, {"@context": "https://schema.org", "@type": "WebPage", "name": "Hiscox vs. Thimble (2026)", "url": "https://contractorbondindex.com/compare/hiscox-vs-thimble/", "dateModified": "2026-12-20", "publisher": {"@type": "Organization", "name": "Cane Capital LLC"}}];
+---
+<BaseLayout title={"Hiscox vs. Thimble (2026): Contractor General Liability, On-Demand vs. Annual Policies | ContractorBondIndex"} description={"Head-to-head comparison of Hiscox and Thimble for contractors: published starting prices, policy terms (annual vs. hourly/daily/monthly/annual), COI and Additional Insured handling, and contractor fit. Verified December 20, 2026."} canonicalPath={"/compare/hiscox-vs-thimble/"} jsonLd={jsonLd}>
+
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="/compare/hiscox-vs-thimble-vs-embroker-vs-next/">Carrier Comparison</a> &rsaquo; <span>Hiscox vs. Thimble</span></div>
+      <span class="verified-pill">&#10003; Verified December 20, 2026 &middot; Official Carrier Pages</span>
+      <h1>Hiscox vs. Thimble: Contractor General Liability Compared</h1>
+      <p class="lead">On-demand vs. annual contractor coverage, published starting prices, COI handling and contractor fit, using statements from each carrier's official website. <a href="/disclosure/">Affiliate disclosure</a>.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="card table-wrap" style="padding:0;margin-bottom:28px;overflow-x:auto">
+        <table class="data-table">
+          <thead><tr><th>Feature</th><th>Hiscox</th><th>Thimble</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Published starting price (GL)</strong></td><td>Starts at $30 per month</td><td>Starts at $17 a month</td></tr>
+            <tr><td><strong>Policy terms</strong></td><td>Annual policies; pay annually or monthly with no additional fees</td><td>By the hour, day, month or year</td></tr>
+            <tr><td><strong>GL limits</strong></td><td>$300,000 to $2,000,000</td><td>$1 million or more in coverage (per Thimble)</td></tr>
+            <tr><td><strong>Certificate of Insurance</strong></td><td>COI provided to show contract requirements are met</td><td>Instant access to COI after purchase; unlimited copies</td></tr>
+            <tr><td><strong>Flexibility</strong></td><td>Direct small-business carrier; GL, BOP and professional liability</td><td>Modify, pause or cancel instantly; optional equipment coverage</td></tr>
+            <tr><td><strong>Surety bonds</strong></td><td>Not issued directly by Hiscox</td><td>Not a surety bond provider</td></tr>
+            <tr><td><strong>Get a quote</strong></td>
+              <td><a class="btn btn-primary" style="padding:7px 12px;font-size:0.82rem;white-space:nowrap;" href={buildVendorUrl(v.hiscox, "compare_hiscox_vs_thimble_hiscox", affiliates.subIdParam)} data-partner="hiscox" data-cta-slot="compare-table" data-page="hiscox-vs-thimble" target="_blank" rel="noopener noreferrer sponsored">Hiscox quote &rarr;</a></td>
+              <td><a class="btn btn-primary" style="padding:7px 12px;font-size:0.82rem;white-space:nowrap;" href={buildVendorUrl(v.thimble, "compare_hiscox_vs_thimble_thimble", affiliates.subIdParam)} data-partner="thimble" data-cta-slot="compare-table" data-page="hiscox-vs-thimble" target="_blank" rel="noopener noreferrer sponsored">Thimble quote &rarr;</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.85rem;color:var(--slate-700);">Sources: <a href="https://www.hiscox.com/small-business-insurance/general-liability-insurance" target="_blank" rel="noopener">Hiscox general liability</a> and <a href="https://www.thimble.com/general-liability-insurance" target="_blank" rel="noopener">Thimble general liability</a> / <a href="https://www.thimble.com/contractor-insurance" target="_blank" rel="noopener">Thimble contractor insurance</a>, read December 20, 2026. Starting prices are not quotes. See also the <a href="/compare/hiscox-vs-thimble-vs-embroker-vs-next/">four-carrier matrix</a>.</p>
+
+      <h2 class="section-title" style="font-size:1.3rem;">Best-fit matrix</h2>
+      <div class="cc-bestfit">
+        <div class="card"><h3 style="margin:0 0 6px;color:var(--navy);">Hiscox may fit if…</h3><ul class="quote-list"><li>You want a year-round annual GL policy with monthly billing and no added fees.</li><li>You need GL plus a Business Owner's Policy or professional liability from one direct carrier.</li></ul></div>
+        <div class="card"><h3 style="margin:0 0 6px;color:var(--navy);">Thimble may fit if…</h3><ul class="quote-list"><li>You work seasonally, part-time or job-by-job and want coverage by the hour, day or month.</li><li>You need an instant COI, and the ability to modify, pause or cancel quickly.</li><li>Check first whether your licensing board or GC contract requires continuous annual coverage.</li></ul></div>
+      </div>
+
+      <h2 class="section-title" style="font-size:1.3rem;margin-top:28px;">Check your state's license bond rules</h2>
+      <p>Insurance quotes are separate from statutory license bonds. Open your state calculator for bond minimums and license fees.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        {states.map((s: any) => <a class="btn btn-secondary" style="padding:6px 12px;font-size:0.84rem;" href={"/" + s.slug + "-contractor-license-bond-calculator/"}>{s.name}</a>)}
+      </div>
+      <p style="margin-top:18px;"><a href="/updates/">Latest regulatory &amp; pricing updates &rarr;</a></p>
+
+      <h2 class="section-title" style="font-size:1.25rem;margin-top:28px;">Hiscox vs. Thimble FAQs</h2>
+      {faqs.map(f => (<div class="faq-item"><h3>{f.q}</h3><p>{f.a}</p></div>))}
+    </div>
+  </section>
+  <NextSteps />
+
+  <div class="container" style="margin-bottom:8px"><p class="small">Prices and terms verified December 20, 2026 from official vendor pages. Informational only; confirm current terms with each vendor.</p></div>
+</BaseLayout>
+<style is:global>
+.cc-fresh{--f-ink:var(--p-ink,#0b1220);--f-muted:var(--p-muted,#56657a);--f-line:var(--p-line,#e3e8ef);--f-accent:var(--p-accent,#0f766e);--f-soft:var(--p-accent-soft,#ecfdf5);--f-surface:var(--p-surface,#fff);margin:22px 0 6px}
+.cc-fresh-inner{display:grid;grid-template-columns:auto 1fr;gap:14px 20px;align-items:center;padding:16px 20px;border:1px solid var(--f-line);border-left:4px solid var(--f-accent);border-radius:var(--p-radius,14px);background:var(--f-surface);box-shadow:var(--p-shadow,0 1px 2px rgba(11,18,32,.05))}
+.cc-fresh-label{font-family:var(--p-display,inherit);font-weight:800;color:var(--f-ink);font-size:.95rem;line-height:1.3;display:flex;flex-direction:column;gap:4px;min-width:210px}
+.cc-fresh-label .cc-fresh-live{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--f-accent)}
+.cc-fresh-label .cc-fresh-live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--f-accent);box-shadow:0 0 0 3px var(--f-soft)}
+.cc-fresh-items{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cc-fresh-item{display:block;padding:10px 12px;border-radius:10px;border:1px solid var(--f-line);text-decoration:none!important;color:var(--f-ink)!important;transition:border-color .15s,background .15s}
+.cc-fresh-item:hover,.cc-fresh-item:focus-visible{border-color:var(--f-accent);background:var(--f-soft);outline:none}
+.cc-fresh-item small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--f-muted);margin-bottom:3px}
+.cc-fresh-item span{display:block;font-weight:600;font-size:.9rem;line-height:1.35}
+.cc-fresh-all{grid-column:2;font-size:.82rem;margin-top:-4px}
+@media (max-width:820px){.cc-fresh-inner{grid-template-columns:1fr}.cc-fresh-items{grid-template-columns:1fr}.cc-fresh-all{grid-column:1}}
+.cc-upd-list{display:grid;gap:14px;margin:18px 0}
+.cc-upd-card{border:1px solid var(--p-line,#e3e8ef);border-radius:var(--p-radius,14px);background:var(--p-surface,#fff);padding:20px 22px;box-shadow:var(--p-shadow,none)}
+.cc-upd-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.78rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--p-muted,#56657a);margin-bottom:8px}
+.cc-upd-meta .cc-tag{padding:3px 9px;border-radius:999px;background:var(--p-accent-soft,#ecfdf5);color:var(--p-accent,#0f766e)}
+.cc-upd-card h2,.cc-upd-card h3{margin:0 0 8px;font-size:1.2rem}
+.cc-src-list{font-size:.9rem;line-height:1.6;padding-left:20px}
+.cc-bestfit{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.cc-bestfit{grid-template-columns:1fr}.cc-upd-card{padding:16px}}
+.cc-cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+</style>

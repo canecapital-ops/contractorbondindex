@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { getAffiliates, buildVendorUrl } from "../../../lib/data";
+import NextSteps from '../../../components/NextSteps.astro';
 
 const affiliates = getAffiliates();
 const vendors = affiliates.vendors;
@@ -86,7 +87,7 @@ const jsonLd = [
                   <a
                     class="btn btn-primary"
                     style="padding:7px 12px;font-size:0.82rem;white-space:nowrap;"
-                    href={buildVendorUrl(v, "compare_matrix_" + v.id, affiliates.subIdParam)}
+                    href={buildVendorUrl(v, "compare_matrix_" + v.id, affiliates.subIdParam)} data-partner={v.id} data-cta-slot="compare-table" data-page="compare"
                     target="_blank"
                     rel="noopener noreferrer sponsored"
                   >
@@ -117,7 +118,7 @@ const jsonLd = [
             </ul>
             <a
               class="btn btn-secondary"
-              href={buildVendorUrl(v, "compare_card_" + v.id, affiliates.subIdParam)}
+              href={buildVendorUrl(v, "compare_card_" + v.id, affiliates.subIdParam)} data-partner={v.id} data-cta-slot="compare-card" data-page="compare"
               target="_blank"
               rel="noopener noreferrer sponsored"
             >
@@ -142,4 +143,5 @@ const jsonLd = [
       </div>
     </div>
   </section>
+  <NextSteps />
 </BaseLayout>
