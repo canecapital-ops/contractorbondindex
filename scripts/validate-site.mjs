@@ -25,9 +25,9 @@ pass("Affiliates JSON validated (" + affiliates.vendors.length + " vendors, trac
 if (trades.length !== 5) fail("Expected 5 trades");
 pass("Trades JSON validated (" + trades.length + " trades)");
 
-if (states.length !== 10) fail("Expected 10 states");
+if (states.length !== 13) fail("Expected 13 states");
 for (const s of states) {
-  if (s.lastVerifiedDate !== "2026-12-20") fail(s.slug + " missing lastVerifiedDate 2026-12-20");
+  if (!["2026-12-20", "2026-12-21"].includes(s.lastVerifiedDate)) fail(s.slug + " missing lastVerifiedDate 2026-12-20");
   if (!s.boardUrl.startsWith("https://")) fail(s.slug + " invalid boardUrl");
 }
 pass("States JSON validated (" + states.length + " states, all lastVerifiedDate 2026-12-20)");

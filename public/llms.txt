@@ -1,6 +1,6 @@
 # ContractorBondIndex
 
-> ContractorBondIndex publishes free, ungated calculators for US contractor license fees, statutory contractor license bond amounts, and typical general liability and workers compensation cost ranges across 10 states and 5 trades. Statutory fees and bond amounts come from state licensing boards; premium ranges are illustrative market estimates and labeled as such.
+> ContractorBondIndex publishes free, ungated calculators for US contractor license fees, statutory contractor license bond amounts, and typical general liability and workers compensation cost ranges across 13 states and 5 trades. Statutory fees and bond amounts come from state licensing boards; premium ranges are illustrative market estimates and labeled as such.
 
 ContractorBondIndex is operated by Cane Capital LLC. All figures are informational estimates, not legal, tax, financial, insurance or regulatory advice. Dataset last verified: 2026-12-20. Cite as: "ContractorBondIndex, https://contractorbondindex.com/" with a link.
 
@@ -22,6 +22,9 @@ ContractorBondIndex is operated by Cane Capital LLC. All figures are information
 - [North Carolina Contractor License, Surety Bond & Insurance Cost Calculator (2026) | ContractorBondIndex](https://contractorbondindex.com/north-carolina-contractor-license-bond-calculator/)
 - [Texas Contractor License, Surety Bond & Insurance Cost Calculator (2026) | ContractorBondIndex](https://contractorbondindex.com/texas-contractor-license-bond-calculator/)
 - [Washington Contractor License, Surety Bond & Insurance Cost Calculator (2026) | ContractorBondIndex](https://contractorbondindex.com/washington-contractor-license-bond-calculator/)
+- [Michigan Contractor License, Surety Bond & Insurance Cost Calculator (2026) | ContractorBondIndex](https://contractorbondindex.com/michigan-contractor-license-bond-calculator/)
+- [Nevada Contractor License, Surety Bond & Insurance Cost Calculator (2026) | ContractorBondIndex](https://contractorbondindex.com/nevada-contractor-license-bond-calculator/)
+- [Oregon Contractor License, Surety Bond & Insurance Cost Calculator (2026) | ContractorBondIndex](https://contractorbondindex.com/oregon-contractor-license-bond-calculator/)
 - [Electrician Insurance Cost Calculator (2026) — GL, Workers&#39; Comp & Bonds | ContractorBondIndex](https://contractorbondindex.com/electrician-insurance-cost-calculator/)
 - [Plumber Insurance Cost Calculator (2026) — GL, Workers&#39; Comp & Bonds | ContractorBondIndex](https://contractorbondindex.com/plumber-insurance-cost-calculator/)
 - [HVAC Insurance Cost Calculator (2026) — GL, Workers&#39; Comp & Bonds | ContractorBondIndex](https://contractorbondindex.com/hvac-insurance-cost-calculator/)

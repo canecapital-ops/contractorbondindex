@@ -3,6 +3,7 @@ import "../styles/global.css";
 import '../styles/design-v2.css';
 import SisterNetwork from '../components/SisterNetwork.astro';
 
+import CroPartnerStrip from '../components/CroPartnerStrip.astro';
 interface Props {
   title: string;
   description: string;
@@ -74,7 +75,9 @@ const isInner = Astro.url.pathname !== '/' && Astro.url.pathname !== '';
       </div>
     </header>
 
-    <main>
+    
+  <CroPartnerStrip />
+<main>
       <slot />
     </main>
 

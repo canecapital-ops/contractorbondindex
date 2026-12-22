@@ -1,0 +1,68 @@
+{
+ "slug": "oregon",
+ "name": "Oregon",
+ "abbr": "OR",
+ "boardName": "Oregon Construction Contractors Board (CCB)",
+ "boardUrl": "https://www.oregon.gov/ccb/Pages/CCB%20License.aspx",
+ "secondaryUrl": "https://www.oregon.gov/ccb/Pages/CCB%20License.aspx",
+ "lastVerifiedDate": "2026-12-21",
+ "statewideGcLicense": true,
+ "licenseCycleYears": 2,
+ "fees": {
+  "applicationFee": 400,
+  "initialLicenseFeeSole": 0,
+  "initialLicenseFeeEntity": 0,
+  "renewalFeeSole": 400,
+  "renewalFeeEntity": 400,
+  "extraNotes": "CCB initial application and two-year renewal fee is $400 (beginning 7/1/2025). The CCB license exam, paid to the exam provider, is $60."
+ },
+ "bond": {
+  "required": true,
+  "generalAmount": 25000,
+  "specialtyAmount": 20000,
+  "llcExtraBond": 0,
+  "ruleSummary": "CCB surety bonds: Residential General Contractor $25,000; Residential Specialty Contractor $20,000; Commercial General Contractor Level 1 $80,000 and Level 2 $25,000; Commercial Specialty Level 1 $55,000 and Level 2 $25,000."
+ },
+ "insurance": {
+  "glRequiredByBoard": "Required general liability per occurrence: Residential General Contractor $500,000; Residential Specialty $300,000; with the CCB named as certificate holder.",
+  "glMinAmount": 500000,
+  "wcRule": "Oregon non-exempt contractors with employees must carry workers' compensation insurance; exempt contractors without employees generally do not.",
+  "wcMandatoryZeroEmployeesTrades": []
+ },
+ "tradeOverrides": {
+  "general-contractor": {
+   "boardFeeNote": "Oregon CCB Residential General Contractor: $400 two-year license; $25,000 bond; $500,000 GL per occurrence",
+   "bondAmount": 25000
+  },
+  "electrician": {
+   "boardFeeNote": "Oregon CCB residential specialty endorsement: $400 two-year license; $20,000 bond (electrical work also requires Oregon BCD electrical licensing)",
+   "bondAmount": 20000
+  },
+  "plumber": {
+   "boardFeeNote": "Oregon CCB residential specialty endorsement: $400 two-year license; $20,000 bond (plumbing work also requires Oregon plumbing licensing)",
+   "bondAmount": 20000
+  },
+  "hvac": {
+   "boardFeeNote": "Oregon CCB Residential Specialty Contractor: $400 two-year license; $20,000 bond; $300,000 GL per occurrence",
+   "bondAmount": 20000
+  },
+  "roofer": {
+   "boardFeeNote": "Oregon CCB Residential Specialty Contractor: $400 two-year license; $20,000 bond; $300,000 GL per occurrence",
+   "bondAmount": 20000
+  }
+ },
+ "faqs": [
+  {
+   "q": "How much is an Oregon CCB contractor license in 2026?",
+   "a": "The Oregon CCB lists a $400 fee for the initial application and for each two-year renewal (effective for applications received beginning July 1, 2025), plus a $60 exam fee paid to the exam provider."
+  },
+  {
+   "q": "How much is the Oregon contractor surety bond?",
+   "a": "Residential General Contractors need a $25,000 bond and Residential Specialty Contractors $20,000. Commercial General Contractor Level 1 requires $80,000 and Level 2 $25,000."
+  },
+  {
+   "q": "How much general liability insurance does Oregon require?",
+   "a": "The CCB requires $500,000 per occurrence for Residential General Contractors and $300,000 per occurrence for Residential Specialty Contractors, naming the CCB as certificate holder."
+  }
+ ]
+}

@@ -10,8 +10,8 @@
   "datasets": [
     {
       "name": "ContractorBondIndex License, Bond & Insurance Dataset",
-      "recordCount": 65,
-      "dateModified": "2026-12-20",
+      "recordCount": 83,
+      "dateModified": "2026-12-21",
       "landingPage": "https://contractorbondindex.com/data/",
       "endpoints": [
         {
@@ -41,7 +41,10 @@
     "https://contractorbondindex.com/plumber-insurance-cost-calculator/",
     "https://contractorbondindex.com/hvac-insurance-cost-calculator/",
     "https://contractorbondindex.com/roofer-insurance-cost-calculator/",
-    "https://contractorbondindex.com/general-contractor-insurance-cost-calculator/"
+    "https://contractorbondindex.com/general-contractor-insurance-cost-calculator/",
+    "https://contractorbondindex.com/michigan-contractor-license-bond-calculator/",
+    "https://contractorbondindex.com/nevada-contractor-license-bond-calculator/",
+    "https://contractorbondindex.com/oregon-contractor-license-bond-calculator/"
   ],
   "comparisons": [
     "https://contractorbondindex.com/compare/hiscox-vs-thimble-vs-embroker-vs-next/"

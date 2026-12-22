@@ -1,0 +1,68 @@
+{
+ "slug": "michigan",
+ "name": "Michigan",
+ "abbr": "MI",
+ "boardName": "Michigan LARA Bureau of Construction Codes — Residential Builders",
+ "boardUrl": "https://www.michigan.gov/lara/bureau-list/bcc/forms/licensing/builders/license-fees",
+ "secondaryUrl": "https://www.michigan.gov/lara/bureau-list/bcc/sections/licensing-section/license-registration-renewals",
+ "lastVerifiedDate": "2026-12-21",
+ "statewideGcLicense": true,
+ "licenseCycleYears": 3,
+ "fees": {
+  "applicationFee": 195,
+  "initialLicenseFeeSole": 0,
+  "initialLicenseFeeEntity": 0,
+  "renewalFeeSole": 195,
+  "renewalFeeEntity": 195,
+  "extraNotes": "LARA Residential Builders FAQ lists $195 for residential builder company license applications. Licenses renew every three (3) years by 5/31. Michigan licenses residential builders; it does not license commercial builders statewide."
+ },
+ "bond": {
+  "required": false,
+  "generalAmount": 0,
+  "specialtyAmount": 0,
+  "llcExtraBond": 0,
+  "ruleSummary": "No statewide surety bond is listed for Michigan residential builder licensing; local municipalities may impose their own requirements."
+ },
+ "insurance": {
+  "glRequiredByBoard": "No statewide general liability minimum is listed by LARA for residential builder licensing; owners and municipalities commonly require coverage by contract.",
+  "glMinAmount": 0,
+  "wcRule": "Michigan employers with employees are generally subject to the Michigan Workers' Disability Compensation Act.",
+  "wcMandatoryZeroEmployeesTrades": []
+ },
+ "tradeOverrides": {
+  "general-contractor": {
+   "boardFeeNote": "Michigan Residential Builder company license: $195 application; 3-year renewal cycle; no statewide bond listed",
+   "bondAmount": 0
+  },
+  "electrician": {
+   "boardFeeNote": "Michigan electrical contractors are licensed by LARA skilled trades (separate from residential builder licensing); no statewide bond modeled",
+   "bondAmount": 0
+  },
+  "plumber": {
+   "boardFeeNote": "Michigan plumbing contractors are licensed by LARA skilled trades (separate from residential builder licensing); no statewide bond modeled",
+   "bondAmount": 0
+  },
+  "hvac": {
+   "boardFeeNote": "Michigan mechanical contractors are licensed by LARA skilled trades; no statewide bond modeled",
+   "bondAmount": 0
+  },
+  "roofer": {
+   "boardFeeNote": "Residential roofing falls under Michigan residential builder / maintenance & alteration licensing; $195 company application",
+   "bondAmount": 0
+  }
+ },
+ "faqs": [
+  {
+   "q": "How much is a Michigan residential builder license?",
+   "a": "The Michigan LARA Residential Builders FAQ lists $195 for residential builder company license applications."
+  },
+  {
+   "q": "How often do Michigan residential builder licenses renew?",
+   "a": "LARA states residential builder/M&A licenses must be renewed every three (3) years by May 31."
+  },
+  {
+   "q": "Does Michigan license commercial builders or require a statewide contractor bond?",
+   "a": "LARA states the Bureau of Construction Codes licenses residential builders, not commercial builders, and no statewide surety bond is listed for residential builder licensing. Municipalities may add local requirements."
+  }
+ ]
+}

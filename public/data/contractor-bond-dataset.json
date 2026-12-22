@@ -2,10 +2,10 @@
   "dataset": "ContractorBondIndex License, Bond & Insurance Dataset",
   "publisher": "Cane Capital LLC",
   "site": "https://contractorbondindex.com/",
-  "description": "State contractor licensing fees, statutory license bond amounts, board general-liability and workers compensation rules for 10 US states, state-by-trade overrides, and illustrative trade insurance premium ranges.",
-  "dateModified": "2026-12-20",
+  "description": "State contractor licensing fees, statutory license bond amounts, board general-liability and workers compensation rules for 13 US states, state-by-trade overrides, and illustrative trade insurance premium ranges.",
+  "dateModified": "2026-12-21",
   "methodology": "Rows of recordType \"state\" hold statewide licensing fees and bond rules from the licensing board pages cited in sourceUrls. Rows of recordType \"state-trade\" hold trade-specific overrides recorded for that state. Rows of recordType \"trade-market-range\" are illustrative market premium ranges used by the calculators (not statutory) and carry no board source.",
-  "recordCount": 65,
+  "recordCount": 83,
   "license": "Free to cite, quote and reuse with attribution to the site name and a link to its /data/ page. Figures are informational estimates compiled from the cited primary sources; underlying government publications remain subject to their publishers' terms. See the site Terms of Use.",
   "records": [
     {
@@ -1682,6 +1682,486 @@
       "calculatorUrl": "https://contractorbondindex.com/general-contractor-insurance-cost-calculator/",
       "sources": [],
       "sourceUrls": ""
+    },
+    {
+      "recordType": "state",
+      "state": "Michigan",
+      "stateCode": "MI",
+      "licensingBoard": "Michigan LARA Bureau of Construction Codes — Residential Builders",
+      "statewideGcLicense": true,
+      "licenseCycleYears": 3,
+      "applicationFeeUsd": 195,
+      "initialLicenseFeeSoleUsd": 0,
+      "initialLicenseFeeEntityUsd": 0,
+      "renewalFeeSoleUsd": 195,
+      "renewalFeeEntityUsd": 195,
+      "bondRequired": false,
+      "bondGeneralAmountUsd": 0,
+      "bondSpecialtyAmountUsd": 0,
+      "llcExtraBondUsd": 0,
+      "bondRuleSummary": "No statewide surety bond is listed for Michigan residential builder licensing; local municipalities may impose their own requirements.",
+      "glRequiredByBoard": "No statewide general liability minimum is listed by LARA for residential builder licensing; owners and municipalities commonly require coverage by contract.",
+      "glMinAmountUsd": 0,
+      "wcRule": "Michigan employers with employees are generally subject to the Michigan Workers' Disability Compensation Act.",
+      "feeNotes": "LARA Residential Builders FAQ lists $195 for residential builder company license applications. Licenses renew every three (3) years by 5/31. Michigan licenses residential builders; it does not license commercial builders statewide.",
+      "lastVerifiedDate": "2026-12-21",
+      "sources": [
+        {
+          "name": "Michigan LARA Bureau of Construction Codes — Residential Builders",
+          "url": "https://www.michigan.gov/lara/bureau-list/bcc/forms/licensing/builders/license-fees"
+        },
+        {
+          "name": "",
+          "url": "https://www.michigan.gov/lara/bureau-list/bcc/sections/licensing-section/license-registration-renewals"
+        }
+      ],
+      "sourceUrls": "https://www.michigan.gov/lara/bureau-list/bcc/forms/licensing/builders/license-fees | https://www.michigan.gov/lara/bureau-list/bcc/sections/licensing-section/license-registration-renewals",
+      "calculatorUrl": "https://contractorbondindex.com/michigan-contractor-license-bond-calculator/"
+    },
+    {
+      "recordType": "state-trade",
+      "state": "Michigan",
+      "stateCode": "MI",
+      "licensingBoard": "Michigan LARA Bureau of Construction Codes — Residential Builders",
+      "lastVerifiedDate": "2026-12-21",
+      "sources": [
+        {
+          "name": "Michigan LARA Bureau of Construction Codes — Residential Builders",
+          "url": "https://www.michigan.gov/lara/bureau-list/bcc/forms/licensing/builders/license-fees"
+        },
+        {
+          "name": "",
+          "url": "https://www.michigan.gov/lara/bureau-list/bcc/sections/licensing-section/license-registration-renewals"
+        }
+      ],
+      "sourceUrls": "https://www.michigan.gov/lara/bureau-list/bcc/forms/licensing/builders/license-fees | https://www.michigan.gov/lara/bureau-list/bcc/sections/licensing-section/license-registration-renewals",
+      "trade": "general-contractor",
+      "tradeBondAmountUsd": 0,
+      "tradeApplicationFeeUsd": 195,
+      "tradeRenewalFeeUsd": 195,
+      "tradeInitialFeeUsd": null,
+      "tradeNote": "Michigan Residential Builder company license: $195 application; 3-year renewal cycle; no statewide bond listed",
+      "calculatorUrl": "https://contractorbondindex.com/michigan-contractor-license-bond-calculator/"
+    },
+    {
+      "recordType": "state-trade",
+      "state": "Michigan",
+      "stateCode": "MI",
+      "licensingBoard": "Michigan LARA Bureau of Construction Codes — Residential Builders",
+      "lastVerifiedDate": "2026-12-21",
+      "sources": [
+        {
+          "name": "Michigan LARA Bureau of Construction Codes — Residential Builders",
+          "url": "https://www.michigan.gov/lara/bureau-list/bcc/forms/licensing/builders/license-fees"
+        },
+        {
+          "name": "",
+          "url": "https://www.michigan.gov/lara/bureau-list/bcc/sections/licensing-section/license-registration-renewals"
+        }
+      ],
+      "sourceUrls": "https://www.michigan.gov/lara/bureau-list/bcc/forms/licensing/builders/license-fees | https://www.michigan.gov/lara/bureau-list/bcc/sections/licensing-section/license-registration-renewals",
+      "trade": "electrician",
+      "tradeBondAmountUsd": 0,
+      "tradeApplicationFeeUsd": 195,
+      "tradeRenewalFeeUsd": 195,
+      "tradeInitialFeeUsd": null,
+      "tradeNote": "Michigan electrical contractors are licensed by LARA skilled trades (separate from residential builder licensing); no statewide bond modeled",
+      "calculatorUrl": "https://contractorbondindex.com/michigan-contractor-license-bond-calculator/"
+    },
+    {
+      "recordType": "state-trade",
+      "state": "Michigan",
+      "stateCode": "MI",
+      "licensingBoard": "Michigan LARA Bureau of Construction Codes — Residential Builders",
+      "lastVerifiedDate": "2026-12-21",
+      "sources": [
+        {
+          "name": "Michigan LARA Bureau of Construction Codes — Residential Builders",
+          "url": "https://www.michigan.gov/lara/bureau-list/bcc/forms/licensing/builders/license-fees"
+        },
+        {
+          "name": "",
+          "url": "https://www.michigan.gov/lara/bureau-list/bcc/sections/licensing-section/license-registration-renewals"
+        }
+      ],
+      "sourceUrls": "https://www.michigan.gov/lara/bureau-list/bcc/forms/licensing/builders/license-fees | https://www.michigan.gov/lara/bureau-list/bcc/sections/licensing-section/license-registration-renewals",
+      "trade": "plumber",
+      "tradeBondAmountUsd": 0,
+      "tradeApplicationFeeUsd": 195,
+      "tradeRenewalFeeUsd": 195,
+      "tradeInitialFeeUsd": null,
+      "tradeNote": "Michigan plumbing contractors are licensed by LARA skilled trades (separate from residential builder licensing); no statewide bond modeled",
+      "calculatorUrl": "https://contractorbondindex.com/michigan-contractor-license-bond-calculator/"
+    },
+    {
+      "recordType": "state-trade",
+      "state": "Michigan",
+      "stateCode": "MI",
+      "licensingBoard": "Michigan LARA Bureau of Construction Codes — Residential Builders",
+      "lastVerifiedDate": "2026-12-21",
+      "sources": [
+        {
+          "name": "Michigan LARA Bureau of Construction Codes — Residential Builders",
+          "url": "https://www.michigan.gov/lara/bureau-list/bcc/forms/licensing/builders/license-fees"
+        },
+        {
+          "name": "",
+          "url": "https://www.michigan.gov/lara/bureau-list/bcc/sections/licensing-section/license-registration-renewals"
+        }
+      ],
+      "sourceUrls": "https://www.michigan.gov/lara/bureau-list/bcc/forms/licensing/builders/license-fees | https://www.michigan.gov/lara/bureau-list/bcc/sections/licensing-section/license-registration-renewals",
+      "trade": "hvac",
+      "tradeBondAmountUsd": 0,
+      "tradeApplicationFeeUsd": 195,
+      "tradeRenewalFeeUsd": 195,
+      "tradeInitialFeeUsd": null,
+      "tradeNote": "Michigan mechanical contractors are licensed by LARA skilled trades; no statewide bond modeled",
+      "calculatorUrl": "https://contractorbondindex.com/michigan-contractor-license-bond-calculator/"
+    },
+    {
+      "recordType": "state-trade",
+      "state": "Michigan",
+      "stateCode": "MI",
+      "licensingBoard": "Michigan LARA Bureau of Construction Codes — Residential Builders",
+      "lastVerifiedDate": "2026-12-21",
+      "sources": [
+        {
+          "name": "Michigan LARA Bureau of Construction Codes — Residential Builders",
+          "url": "https://www.michigan.gov/lara/bureau-list/bcc/forms/licensing/builders/license-fees"
+        },
+        {
+          "name": "",
+          "url": "https://www.michigan.gov/lara/bureau-list/bcc/sections/licensing-section/license-registration-renewals"
+        }
+      ],
+      "sourceUrls": "https://www.michigan.gov/lara/bureau-list/bcc/forms/licensing/builders/license-fees | https://www.michigan.gov/lara/bureau-list/bcc/sections/licensing-section/license-registration-renewals",
+      "trade": "roofer",
+      "tradeBondAmountUsd": 0,
+      "tradeApplicationFeeUsd": 195,
+      "tradeRenewalFeeUsd": 195,
+      "tradeInitialFeeUsd": null,
+      "tradeNote": "Residential roofing falls under Michigan residential builder / maintenance & alteration licensing; $195 company application",
+      "calculatorUrl": "https://contractorbondindex.com/michigan-contractor-license-bond-calculator/"
+    },
+    {
+      "recordType": "state",
+      "state": "Nevada",
+      "stateCode": "NV",
+      "licensingBoard": "Nevada State Contractors Board (NSCB)",
+      "statewideGcLicense": true,
+      "licenseCycleYears": 2,
+      "applicationFeeUsd": 300,
+      "initialLicenseFeeSoleUsd": 600,
+      "initialLicenseFeeEntityUsd": 600,
+      "renewalFeeSoleUsd": 600,
+      "renewalFeeEntityUsd": 600,
+      "bondRequired": true,
+      "bondGeneralAmountUsd": 1000,
+      "bondSpecialtyAmountUsd": 1000,
+      "llcExtraBondUsd": 0,
+      "bondRuleSummary": "The NSCB sets the contractor license bond at approval, from $1,000 to $500,000, based on license type, monetary limit, financial responsibility, experience and character. The calculator uses the $1,000 statutory floor, so actual bond premiums are often higher.",
+      "glRequiredByBoard": "The NSCB application brochure focuses on bond, exams, experience and financial statements; general liability insurance is commonly required by project owners and contracts even where not a board license condition.",
+      "glMinAmountUsd": 0,
+      "wcRule": "Nevada employers with employees must carry workers' compensation insurance through a private carrier.",
+      "feeNotes": "NSCB license application brochure: one-time non-refundable application fee of $300, plus a $600 biennial license fee upon approval. Exam fees are paid separately to PSI.",
+      "lastVerifiedDate": "2026-12-21",
+      "sources": [
+        {
+          "name": "Nevada State Contractors Board (NSCB)",
+          "url": "https://www.nvcontractorsboard.com/licensing/license-requirements/"
+        },
+        {
+          "name": "",
+          "url": "https://www.nvcontractorsboard.com/licensing/bonds/"
+        }
+      ],
+      "sourceUrls": "https://www.nvcontractorsboard.com/licensing/license-requirements/ | https://www.nvcontractorsboard.com/licensing/bonds/",
+      "calculatorUrl": "https://contractorbondindex.com/nevada-contractor-license-bond-calculator/"
+    },
+    {
+      "recordType": "state-trade",
+      "state": "Nevada",
+      "stateCode": "NV",
+      "licensingBoard": "Nevada State Contractors Board (NSCB)",
+      "lastVerifiedDate": "2026-12-21",
+      "sources": [
+        {
+          "name": "Nevada State Contractors Board (NSCB)",
+          "url": "https://www.nvcontractorsboard.com/licensing/license-requirements/"
+        },
+        {
+          "name": "",
+          "url": "https://www.nvcontractorsboard.com/licensing/bonds/"
+        }
+      ],
+      "sourceUrls": "https://www.nvcontractorsboard.com/licensing/license-requirements/ | https://www.nvcontractorsboard.com/licensing/bonds/",
+      "trade": "general-contractor",
+      "tradeBondAmountUsd": 1000,
+      "tradeApplicationFeeUsd": 300,
+      "tradeRenewalFeeUsd": 600,
+      "tradeInitialFeeUsd": null,
+      "tradeNote": "NSCB contractor license: $300 application + $600 biennial license fee; bond set by the Board ($1,000-$500,000)",
+      "calculatorUrl": "https://contractorbondindex.com/nevada-contractor-license-bond-calculator/"
+    },
+    {
+      "recordType": "state-trade",
+      "state": "Nevada",
+      "stateCode": "NV",
+      "licensingBoard": "Nevada State Contractors Board (NSCB)",
+      "lastVerifiedDate": "2026-12-21",
+      "sources": [
+        {
+          "name": "Nevada State Contractors Board (NSCB)",
+          "url": "https://www.nvcontractorsboard.com/licensing/license-requirements/"
+        },
+        {
+          "name": "",
+          "url": "https://www.nvcontractorsboard.com/licensing/bonds/"
+        }
+      ],
+      "sourceUrls": "https://www.nvcontractorsboard.com/licensing/license-requirements/ | https://www.nvcontractorsboard.com/licensing/bonds/",
+      "trade": "electrician",
+      "tradeBondAmountUsd": 1000,
+      "tradeApplicationFeeUsd": 300,
+      "tradeRenewalFeeUsd": 600,
+      "tradeInitialFeeUsd": null,
+      "tradeNote": "NSCB electrical classification (C-2): $300 application + $600 biennial license fee; bond set by the Board ($1,000-$500,000)",
+      "calculatorUrl": "https://contractorbondindex.com/nevada-contractor-license-bond-calculator/"
+    },
+    {
+      "recordType": "state-trade",
+      "state": "Nevada",
+      "stateCode": "NV",
+      "licensingBoard": "Nevada State Contractors Board (NSCB)",
+      "lastVerifiedDate": "2026-12-21",
+      "sources": [
+        {
+          "name": "Nevada State Contractors Board (NSCB)",
+          "url": "https://www.nvcontractorsboard.com/licensing/license-requirements/"
+        },
+        {
+          "name": "",
+          "url": "https://www.nvcontractorsboard.com/licensing/bonds/"
+        }
+      ],
+      "sourceUrls": "https://www.nvcontractorsboard.com/licensing/license-requirements/ | https://www.nvcontractorsboard.com/licensing/bonds/",
+      "trade": "plumber",
+      "tradeBondAmountUsd": 1000,
+      "tradeApplicationFeeUsd": 300,
+      "tradeRenewalFeeUsd": 600,
+      "tradeInitialFeeUsd": null,
+      "tradeNote": "NSCB plumbing classification (C-1): $300 application + $600 biennial license fee; bond set by the Board ($1,000-$500,000)",
+      "calculatorUrl": "https://contractorbondindex.com/nevada-contractor-license-bond-calculator/"
+    },
+    {
+      "recordType": "state-trade",
+      "state": "Nevada",
+      "stateCode": "NV",
+      "licensingBoard": "Nevada State Contractors Board (NSCB)",
+      "lastVerifiedDate": "2026-12-21",
+      "sources": [
+        {
+          "name": "Nevada State Contractors Board (NSCB)",
+          "url": "https://www.nvcontractorsboard.com/licensing/license-requirements/"
+        },
+        {
+          "name": "",
+          "url": "https://www.nvcontractorsboard.com/licensing/bonds/"
+        }
+      ],
+      "sourceUrls": "https://www.nvcontractorsboard.com/licensing/license-requirements/ | https://www.nvcontractorsboard.com/licensing/bonds/",
+      "trade": "hvac",
+      "tradeBondAmountUsd": 1000,
+      "tradeApplicationFeeUsd": 300,
+      "tradeRenewalFeeUsd": 600,
+      "tradeInitialFeeUsd": null,
+      "tradeNote": "NSCB classification license: $300 application + $600 biennial license fee; bond set by the Board ($1,000-$500,000)",
+      "calculatorUrl": "https://contractorbondindex.com/nevada-contractor-license-bond-calculator/"
+    },
+    {
+      "recordType": "state-trade",
+      "state": "Nevada",
+      "stateCode": "NV",
+      "licensingBoard": "Nevada State Contractors Board (NSCB)",
+      "lastVerifiedDate": "2026-12-21",
+      "sources": [
+        {
+          "name": "Nevada State Contractors Board (NSCB)",
+          "url": "https://www.nvcontractorsboard.com/licensing/license-requirements/"
+        },
+        {
+          "name": "",
+          "url": "https://www.nvcontractorsboard.com/licensing/bonds/"
+        }
+      ],
+      "sourceUrls": "https://www.nvcontractorsboard.com/licensing/license-requirements/ | https://www.nvcontractorsboard.com/licensing/bonds/",
+      "trade": "roofer",
+      "tradeBondAmountUsd": 1000,
+      "tradeApplicationFeeUsd": 300,
+      "tradeRenewalFeeUsd": 600,
+      "tradeInitialFeeUsd": null,
+      "tradeNote": "NSCB classification license: $300 application + $600 biennial license fee; bond set by the Board ($1,000-$500,000)",
+      "calculatorUrl": "https://contractorbondindex.com/nevada-contractor-license-bond-calculator/"
+    },
+    {
+      "recordType": "state",
+      "state": "Oregon",
+      "stateCode": "OR",
+      "licensingBoard": "Oregon Construction Contractors Board (CCB)",
+      "statewideGcLicense": true,
+      "licenseCycleYears": 2,
+      "applicationFeeUsd": 400,
+      "initialLicenseFeeSoleUsd": 0,
+      "initialLicenseFeeEntityUsd": 0,
+      "renewalFeeSoleUsd": 400,
+      "renewalFeeEntityUsd": 400,
+      "bondRequired": true,
+      "bondGeneralAmountUsd": 25000,
+      "bondSpecialtyAmountUsd": 20000,
+      "llcExtraBondUsd": 0,
+      "bondRuleSummary": "CCB surety bonds: Residential General Contractor $25,000; Residential Specialty Contractor $20,000; Commercial General Contractor Level 1 $80,000 and Level 2 $25,000; Commercial Specialty Level 1 $55,000 and Level 2 $25,000.",
+      "glRequiredByBoard": "Required general liability per occurrence: Residential General Contractor $500,000; Residential Specialty $300,000; with the CCB named as certificate holder.",
+      "glMinAmountUsd": 500000,
+      "wcRule": "Oregon non-exempt contractors with employees must carry workers' compensation insurance; exempt contractors without employees generally do not.",
+      "feeNotes": "CCB initial application and two-year renewal fee is $400 (beginning 7/1/2025). The CCB license exam, paid to the exam provider, is $60.",
+      "lastVerifiedDate": "2026-12-21",
+      "sources": [
+        {
+          "name": "Oregon Construction Contractors Board (CCB)",
+          "url": "https://www.oregon.gov/ccb/Pages/CCB%20License.aspx"
+        },
+        {
+          "name": "",
+          "url": "https://www.oregon.gov/ccb/Pages/CCB%20License.aspx"
+        }
+      ],
+      "sourceUrls": "https://www.oregon.gov/ccb/Pages/CCB%20License.aspx | https://www.oregon.gov/ccb/Pages/CCB%20License.aspx",
+      "calculatorUrl": "https://contractorbondindex.com/oregon-contractor-license-bond-calculator/"
+    },
+    {
+      "recordType": "state-trade",
+      "state": "Oregon",
+      "stateCode": "OR",
+      "licensingBoard": "Oregon Construction Contractors Board (CCB)",
+      "lastVerifiedDate": "2026-12-21",
+      "sources": [
+        {
+          "name": "Oregon Construction Contractors Board (CCB)",
+          "url": "https://www.oregon.gov/ccb/Pages/CCB%20License.aspx"
+        },
+        {
+          "name": "",
+          "url": "https://www.oregon.gov/ccb/Pages/CCB%20License.aspx"
+        }
+      ],
+      "sourceUrls": "https://www.oregon.gov/ccb/Pages/CCB%20License.aspx | https://www.oregon.gov/ccb/Pages/CCB%20License.aspx",
+      "trade": "general-contractor",
+      "tradeBondAmountUsd": 25000,
+      "tradeApplicationFeeUsd": 400,
+      "tradeRenewalFeeUsd": 400,
+      "tradeInitialFeeUsd": null,
+      "tradeNote": "Oregon CCB Residential General Contractor: $400 two-year license; $25,000 bond; $500,000 GL per occurrence",
+      "calculatorUrl": "https://contractorbondindex.com/oregon-contractor-license-bond-calculator/"
+    },
+    {
+      "recordType": "state-trade",
+      "state": "Oregon",
+      "stateCode": "OR",
+      "licensingBoard": "Oregon Construction Contractors Board (CCB)",
+      "lastVerifiedDate": "2026-12-21",
+      "sources": [
+        {
+          "name": "Oregon Construction Contractors Board (CCB)",
+          "url": "https://www.oregon.gov/ccb/Pages/CCB%20License.aspx"
+        },
+        {
+          "name": "",
+          "url": "https://www.oregon.gov/ccb/Pages/CCB%20License.aspx"
+        }
+      ],
+      "sourceUrls": "https://www.oregon.gov/ccb/Pages/CCB%20License.aspx | https://www.oregon.gov/ccb/Pages/CCB%20License.aspx",
+      "trade": "electrician",
+      "tradeBondAmountUsd": 20000,
+      "tradeApplicationFeeUsd": 400,
+      "tradeRenewalFeeUsd": 400,
+      "tradeInitialFeeUsd": null,
+      "tradeNote": "Oregon CCB residential specialty endorsement: $400 two-year license; $20,000 bond (electrical work also requires Oregon BCD electrical licensing)",
+      "calculatorUrl": "https://contractorbondindex.com/oregon-contractor-license-bond-calculator/"
+    },
+    {
+      "recordType": "state-trade",
+      "state": "Oregon",
+      "stateCode": "OR",
+      "licensingBoard": "Oregon Construction Contractors Board (CCB)",
+      "lastVerifiedDate": "2026-12-21",
+      "sources": [
+        {
+          "name": "Oregon Construction Contractors Board (CCB)",
+          "url": "https://www.oregon.gov/ccb/Pages/CCB%20License.aspx"
+        },
+        {
+          "name": "",
+          "url": "https://www.oregon.gov/ccb/Pages/CCB%20License.aspx"
+        }
+      ],
+      "sourceUrls": "https://www.oregon.gov/ccb/Pages/CCB%20License.aspx | https://www.oregon.gov/ccb/Pages/CCB%20License.aspx",
+      "trade": "plumber",
+      "tradeBondAmountUsd": 20000,
+      "tradeApplicationFeeUsd": 400,
+      "tradeRenewalFeeUsd": 400,
+      "tradeInitialFeeUsd": null,
+      "tradeNote": "Oregon CCB residential specialty endorsement: $400 two-year license; $20,000 bond (plumbing work also requires Oregon plumbing licensing)",
+      "calculatorUrl": "https://contractorbondindex.com/oregon-contractor-license-bond-calculator/"
+    },
+    {
+      "recordType": "state-trade",
+      "state": "Oregon",
+      "stateCode": "OR",
+      "licensingBoard": "Oregon Construction Contractors Board (CCB)",
+      "lastVerifiedDate": "2026-12-21",
+      "sources": [
+        {
+          "name": "Oregon Construction Contractors Board (CCB)",
+          "url": "https://www.oregon.gov/ccb/Pages/CCB%20License.aspx"
+        },
+        {
+          "name": "",
+          "url": "https://www.oregon.gov/ccb/Pages/CCB%20License.aspx"
+        }
+      ],
+      "sourceUrls": "https://www.oregon.gov/ccb/Pages/CCB%20License.aspx | https://www.oregon.gov/ccb/Pages/CCB%20License.aspx",
+      "trade": "hvac",
+      "tradeBondAmountUsd": 20000,
+      "tradeApplicationFeeUsd": 400,
+      "tradeRenewalFeeUsd": 400,
+      "tradeInitialFeeUsd": null,
+      "tradeNote": "Oregon CCB Residential Specialty Contractor: $400 two-year license; $20,000 bond; $300,000 GL per occurrence",
+      "calculatorUrl": "https://contractorbondindex.com/oregon-contractor-license-bond-calculator/"
+    },
+    {
+      "recordType": "state-trade",
+      "state": "Oregon",
+      "stateCode": "OR",
+      "licensingBoard": "Oregon Construction Contractors Board (CCB)",
+      "lastVerifiedDate": "2026-12-21",
+      "sources": [
+        {
+          "name": "Oregon Construction Contractors Board (CCB)",
+          "url": "https://www.oregon.gov/ccb/Pages/CCB%20License.aspx"
+        },
+        {
+          "name": "",
+          "url": "https://www.oregon.gov/ccb/Pages/CCB%20License.aspx"
+        }
+      ],
+      "sourceUrls": "https://www.oregon.gov/ccb/Pages/CCB%20License.aspx | https://www.oregon.gov/ccb/Pages/CCB%20License.aspx",
+      "trade": "roofer",
+      "tradeBondAmountUsd": 20000,
+      "tradeApplicationFeeUsd": 400,
+      "tradeRenewalFeeUsd": 400,
+      "tradeInitialFeeUsd": null,
+      "tradeNote": "Oregon CCB Residential Specialty Contractor: $400 two-year license; $20,000 bond; $300,000 GL per occurrence",
+      "calculatorUrl": "https://contractorbondindex.com/oregon-contractor-license-bond-calculator/"
     }
   ]
 }

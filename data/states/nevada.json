@@ -1,0 +1,68 @@
+{
+ "slug": "nevada",
+ "name": "Nevada",
+ "abbr": "NV",
+ "boardName": "Nevada State Contractors Board (NSCB)",
+ "boardUrl": "https://www.nvcontractorsboard.com/licensing/license-requirements/",
+ "secondaryUrl": "https://www.nvcontractorsboard.com/licensing/bonds/",
+ "lastVerifiedDate": "2026-12-21",
+ "statewideGcLicense": true,
+ "licenseCycleYears": 2,
+ "fees": {
+  "applicationFee": 300,
+  "initialLicenseFeeSole": 600,
+  "initialLicenseFeeEntity": 600,
+  "renewalFeeSole": 600,
+  "renewalFeeEntity": 600,
+  "extraNotes": "NSCB license application brochure: one-time non-refundable application fee of $300, plus a $600 biennial license fee upon approval. Exam fees are paid separately to PSI."
+ },
+ "bond": {
+  "required": true,
+  "generalAmount": 1000,
+  "specialtyAmount": 1000,
+  "llcExtraBond": 0,
+  "ruleSummary": "The NSCB sets the contractor license bond at approval, from $1,000 to $500,000, based on license type, monetary limit, financial responsibility, experience and character. The calculator uses the $1,000 statutory floor, so actual bond premiums are often higher."
+ },
+ "insurance": {
+  "glRequiredByBoard": "The NSCB application brochure focuses on bond, exams, experience and financial statements; general liability insurance is commonly required by project owners and contracts even where not a board license condition.",
+  "glMinAmount": 0,
+  "wcRule": "Nevada employers with employees must carry workers' compensation insurance through a private carrier.",
+  "wcMandatoryZeroEmployeesTrades": []
+ },
+ "tradeOverrides": {
+  "general-contractor": {
+   "boardFeeNote": "NSCB contractor license: $300 application + $600 biennial license fee; bond set by the Board ($1,000-$500,000)",
+   "bondAmount": 1000
+  },
+  "electrician": {
+   "boardFeeNote": "NSCB electrical classification (C-2): $300 application + $600 biennial license fee; bond set by the Board ($1,000-$500,000)",
+   "bondAmount": 1000
+  },
+  "plumber": {
+   "boardFeeNote": "NSCB plumbing classification (C-1): $300 application + $600 biennial license fee; bond set by the Board ($1,000-$500,000)",
+   "bondAmount": 1000
+  },
+  "hvac": {
+   "boardFeeNote": "NSCB classification license: $300 application + $600 biennial license fee; bond set by the Board ($1,000-$500,000)",
+   "bondAmount": 1000
+  },
+  "roofer": {
+   "boardFeeNote": "NSCB classification license: $300 application + $600 biennial license fee; bond set by the Board ($1,000-$500,000)",
+   "bondAmount": 1000
+  }
+ },
+ "faqs": [
+  {
+   "q": "How much does a Nevada contractor license cost?",
+   "a": "The Nevada State Contractors Board lists a one-time non-refundable $300 application fee and a $600 biennial license fee due upon approval, plus separate PSI exam fees."
+  },
+  {
+   "q": "How much is the Nevada contractor license bond?",
+   "a": "The Board determines the bond at license approval. It ranges from $1,000 to $500,000 depending on license type, monetary limit, financial responsibility, experience and character. This calculator shows the $1,000 floor."
+  },
+  {
+   "q": "How long is a Nevada contractor license valid?",
+   "a": "The NSCB license fee is biennial, so licenses renew every 2 years."
+  }
+ ]
+}
