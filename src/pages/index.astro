@@ -5,6 +5,7 @@ import { getStates, getTrades, formatCurrency } from "../lib/data";
 import NextSteps from '../components/NextSteps.astro';
 import LatestUpdates from '../components/LatestUpdates.astro';
 import QuantumSuretyCTA from '../components/QuantumSuretyCTA.astro';
+import HandoffOfferCard from '../components/HandoffOfferCard.astro';
 
 const states = getStates();
 const trades = getTrades();
@@ -170,6 +171,8 @@ const jsonLd = [
   </section>
 
   <QuantumSuretyCTA placement="home-texas-bond-quote" />
+
+  <HandoffOfferCard placement="home" />
 
   <QuoteCards
     contextSlug="homepage"

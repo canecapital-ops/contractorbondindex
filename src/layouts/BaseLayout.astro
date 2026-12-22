@@ -236,25 +236,36 @@ const isInner = Astro.url.pathname !== '/' && Astro.url.pathname !== '';
   </script>
 </body>
 
-  {/* Microsoft Advertising UET: Quantum Surety (Texas bonds) partner CTA clicks (a[data-affiliate="quantum-surety"] or a.quantum-surety-cta) -> custom event "quantum_surety_click" (category "affiliate", label = link href, fallback page path). */}
+  {/* Microsoft Advertising UET: partner CTA clicks -> custom events (category "affiliate", label = link href, fallback page path).
+      a[data-affiliate="quantum-surety"] or a.quantum-surety-cta -> "quantum_surety_click"
+      a[data-affiliate="handoff"]                                -> "handoff_affiliate_click" */}
   <script is:inline>
     (function () {
-      var SEL = 'a[data-affiliate="quantum-surety"], a.quantum-surety-cta';
+      var RULES = [
+        { sel: 'a[data-affiliate="quantum-surety"], a.quantum-surety-cta', ev: 'quantum_surety_click' },
+        { sel: 'a[data-affiliate="handoff"]', ev: 'handoff_affiliate_click' }
+      ];
       var lastA = null, lastT = 0;
       function fire(e) {
         try {
           var t = e.target;
           if (t && t.nodeType === 3) t = t.parentNode;
-          var a = t && t.closest ? t.closest(SEL) : null;
+          if (t && t.nodeType === 3) t = t.parentNode;
+          if (!t || !t.closest) return;
+          var a = null, ev = null;
+          for (var i = 0; i < RULES.length; i++) {
+            a = t.closest(RULES[i].sel);
+            if (a) { ev = RULES[i].ev; break; }
+          }
           if (!a) return;
           var now = Date.now();
           if (a === lastA && now - lastT < 800) return; // de-dupe pointerup + click on the same tap
           lastA = a; lastT = now;
           var label = a.href || a.getAttribute('href') || location.pathname;
           window.uetq = window.uetq || [];
-          window.uetq.push('event', 'quantum_surety_click', {
+          window.uetq.push('event', ev, {
             event_category: 'affiliate',
-            event_action: 'quantum_surety_click',
+            event_action: ev,
             event_label: label
           });
         } catch (err) {}

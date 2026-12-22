@@ -6,6 +6,9 @@ const path = Astro.url.pathname;
 const hide = ['/terms/', '/privacy/', '/disclosure/', '/embed/'].some((p) => path.startsWith(p));
 const showQuantum = path === '/' || path.startsWith('/texas-');
 const QS_URL = "https://quantumsurety.bond/get-bond?ref=QS-ALANSKA79B";
+// Handoff AI (live Dec 21, 2026) -> UET "handoff_affiliate_click"; shown on every content page (no data-partner, keeps URL verbatim).
+import { HANDOFF_AFFILIATE_URL, isHandoffLive } from "../config/affiliates";
+const showHandoff = isHandoffLive();
 ---
 {!hide && (
 <aside class="cro-strip" aria-label="Partner offer and trust badges" data-cro-strip="contractor">
@@ -15,10 +18,17 @@ const QS_URL = "https://quantumsurety.bond/get-bond?ref=QS-ALANSKA79B";
       <li>Updated Dec 2026</li>
       <li>Free Instant Calculator</li>
     </ul>
-    {showQuantum && (
+    {(showQuantum || showHandoff) && (
     <div class="cro-offer">
+      {showQuantum ? (
       <span class="cro-offer-text">Texas contractor bond quotes<small>Quantum Surety &middot; partner link &middot; <a href="/disclosure/">disclosure</a></small></span>
+      ) : (
+      <span class="cro-offer-text">AI estimates &amp; proposals for contractors<small>Handoff AI &middot; partner link &middot; <a href="/disclosure/">disclosure</a></small></span>
+      )}
+      {showQuantum && (
       <a class="cro-btn quantum-surety-cta" href={QS_URL} target="_blank" rel="sponsored noopener" data-affiliate="quantum-surety" data-partner="quantum-surety" data-cta-slot="cro-strip">Get a Texas bond quote &rarr;</a>
+      )}
+      {showHandoff && <a class={"cro-btn" + (showQuantum ? " alt" : "")} href={HANDOFF_AFFILIATE_URL} target="_blank" rel="sponsored noopener noreferrer" data-affiliate="handoff" data-cta-slot="cro-strip">Handoff AI estimates &rarr;</a>}
     </div>
     )}
   </div>

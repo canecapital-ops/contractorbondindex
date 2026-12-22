@@ -1,0 +1,67 @@
+---
+// Handoff AI partner CTA card (Dec 21, 2026): AI construction estimating, proposals & CRM for contractors.
+// CTA links carry data-affiliate="handoff" so the UET listener in BaseLayout records "handoff_affiliate_click".
+// Product facts per handoff.ai (checked Dec 21, 2026): instant AI estimates, AI proposals, AI takeoffs,
+// CRM & pipeline, invoicing; built for home builders, remodelers and trade contractors.
+import { HANDOFF_AFFILIATE_URL, isHandoffLive } from "../config/affiliates";
+
+export interface Props {
+  placement?: string;
+}
+const { placement = "handoff-offer" } = Astro.props;
+const live = isHandoffLive();
+const href = HANDOFF_AFFILIATE_URL.trim();
+const hid = "ho-h-" + placement.replace(/[^a-z0-9-]/gi, "");
+---
+{live && (
+  <section class="section-tight handoff-offer-section" aria-labelledby={hid} data-partner-card="handoff">
+    <div class="container">
+      <div class="handoff-offer">
+        <div class="handoff-offer-copy">
+          <div class="handoff-offer-kicker">Contractor Estimating &amp; CRM &middot; Partner</div>
+          <h2 id={hid} class="handoff-offer-title">Turn more bids into signed jobs with Handoff AI</h2>
+          <p class="handoff-offer-text">
+            Once your bond and insurance costs are clear, winning the work comes down to fast, accurate estimates and proposals.
+            Handoff is an AI estimating and CRM platform for contractors, remodelers and home builders: instant AI estimates,
+            AI takeoffs, client-ready proposals, lead and pipeline tracking, and invoicing in one place.
+            Confirm current plans, free-trial terms and pricing on their site.
+          </p>
+          <ul class="handoff-offer-points">
+            <li>Instant AI estimates &amp; takeoffs</li>
+            <li>Client-ready AI proposals</li>
+            <li>CRM &amp; pipeline for leads and bids</li>
+          </ul>
+        </div>
+        <div class="handoff-offer-action">
+          <a
+            class="btn btn-primary handoff-affiliate-cta"
+            href={href}
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+            data-affiliate="handoff"
+            data-cta-slot={placement}
+          >
+            Try Handoff AI for estimates &rarr;
+          </a>
+          <div class="handoff-offer-foot">
+            Affiliate link: Cane Capital LLC may earn a commission if you sign up through this link, at no extra cost to you. <a href="/disclosure/">Affiliate disclosure</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+<style>
+.handoff-offer-section{padding-top:10px;padding-bottom:10px}
+.handoff-offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);gap:24px;align-items:center;padding:24px 26px;border-radius:var(--p-radius,14px);background:linear-gradient(135deg,#eef6ff 0%,#fff 58%);border:1px solid #c7dbf5;border-left:5px solid #1d5fc2;box-shadow:var(--p-shadow,0 1px 2px rgba(11,18,32,.05))}
+.handoff-offer-kicker{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#174c9c}
+.handoff-offer-title{margin:8px 0 8px;font-family:var(--p-display);font-size:clamp(1.15rem,2.2vw,1.45rem);font-weight:800;letter-spacing:-.015em;color:var(--p-ink,#0b1220);line-height:1.25}
+.handoff-offer-text{margin:0;font-size:.93rem;line-height:1.55;color:var(--p-muted,#56657a)}
+.handoff-offer-points{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;padding:0;margin:12px 0 0}
+.handoff-offer-points li{position:relative;padding-left:18px;font-size:.84rem;font-weight:600;color:var(--p-ink,#0b1220)}
+.handoff-offer-points li::before{content:"\2713";position:absolute;left:0;color:#1d5fc2;font-weight:800}
+.handoff-offer-action{display:flex;flex-direction:column;gap:8px;text-align:center}
+.handoff-offer-action .btn{width:100%}
+.handoff-offer-foot{font-size:.76rem;line-height:1.45;color:var(--p-muted,#56657a)}
+@media (max-width:760px){.handoff-offer{grid-template-columns:1fr;padding:20px 18px;gap:16px}}
+</style>

@@ -2,6 +2,7 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { getAffiliates, buildVendorUrl } from "../../../lib/data";
 import NextSteps from '../../../components/NextSteps.astro';
+import HandoffOfferCard from '../../../components/HandoffOfferCard.astro';
 
 const affiliates = getAffiliates();
 const vendors = affiliates.vendors;
@@ -143,5 +144,6 @@ const jsonLd = [
       </div>
     </div>
   </section>
+  <HandoffOfferCard placement="compare_matrix" />
   <NextSteps />
 </BaseLayout>

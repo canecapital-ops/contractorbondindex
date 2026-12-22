@@ -2,6 +2,7 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { getAffiliates, buildVendorUrl, getStates } from "../../../lib/data";
 import NextSteps from '../../../components/NextSteps.astro';
+import HandoffOfferCard from '../../../components/HandoffOfferCard.astro';
 const affiliates = getAffiliates();
 const v: Record<string, any> = Object.fromEntries(affiliates.vendors.map((x: any) => [x.id, x]));
 const states = getStates();
@@ -57,6 +58,7 @@ const jsonLd = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEnti
       {faqs.map(f => (<div class="faq-item"><h3>{f.q}</h3><p>{f.a}</p></div>))}
     </div>
   </section>
+  <HandoffOfferCard placement="compare_hiscox_thimble" />
   <NextSteps />
 
   <div class="container" style="margin-bottom:8px"><p class="small">Prices and terms verified December 20, 2026 from official vendor pages. Informational only; confirm current terms with each vendor.</p></div>
