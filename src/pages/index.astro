@@ -4,6 +4,7 @@ import QuoteCards from "../components/QuoteCards.astro";
 import { getStates, getTrades, formatCurrency } from "../lib/data";
 import NextSteps from '../components/NextSteps.astro';
 import LatestUpdates from '../components/LatestUpdates.astro';
+import TalkingShort from '../components/TalkingShort.astro';
 import QuantumSuretyCTA from '../components/QuantumSuretyCTA.astro';
 import HandoffOfferCard from '../components/HandoffOfferCard.astro';
 
@@ -45,6 +46,8 @@ const jsonLd = [
   </section>
 
   <LatestUpdates />
+
+  <TalkingShort brand="ContractorBondIndex" src="/video/contractorbondindex-talking-short.mp4" poster="/video/contractorbondindex-talking-short-poster.jpg" youtube="https://youtube.com/shorts/KaZ07vL_Lys" heading="See ContractorBondIndex in 26 seconds" blurb="A quick look at how ContractorBondIndex tracks statutory contractor license fees, surety bond amounts and insurance costs by state. Then use the free calculators below." />
 
   <section class="container calc-panel">
     <div class="card">
