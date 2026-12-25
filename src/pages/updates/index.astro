@@ -16,7 +16,34 @@ const jsonLd = [{"@context": "https://schema.org", "@type": "CollectionPage", "n
   </section>
 
   <div class="container">
+    <div id="cc-confirmed-banner" class="cc-pdf-banner" hidden role="status" aria-live="polite">
+    <div class="cc-pdf-banner-copy">
+      <span class="cc-pdf-badge">Subscription confirmed</span>
+      <h2>Your Free 2027 Cheat Sheet PDF Is Ready</h2>
+      <p>Thanks for confirming your email. Download the 1-page <strong>2027 State Contractor Bond & License Fee Cheat Sheet (1-Page PDF)</strong> below—zero gating, bookmark anytime.</p>
+    </div>
+    <a class="cc-pdf-btn" href="/downloads/contractorbondindex-2027-state-bond-license-cheatsheet.pdf" download data-download="lead-magnet-2027">Download Free 1-Page PDF</a>
+  </div>
   <div class="cc-upd-list">
+    <article class="cc-upd-card cc-pdf-callout" id="free-2027-cheatsheet-pdf">
+      <div class="cc-upd-meta"><span class="cc-tag">Free 2027 Reference PDF</span><time datetime="2026-12-25">December 25, 2026</time><span>1-page print-ready cheat sheet</span></div>
+      <h2>2027 State Contractor Bond & License Fee Cheat Sheet (1-Page PDF)</h2>
+      <p>State licensing board fees, surety bond minimums (including California's $100,000 LLC extra bond), and trade GL/Workers' Comp ranges verified from state boards.</p>
+      <div class="cc-cta-row">
+        <a class="cc-pdf-btn" href="/downloads/contractorbondindex-2027-state-bond-license-cheatsheet.pdf" download data-download="lead-magnet-2027">Download Free 1-Page PDF</a>
+      </div>
+    </article>
+    <article class="cc-upd-card">
+      <div class="cc-upd-meta"><span class="cc-tag">2027 Comparison</span><time datetime="2026-12-25">December 25, 2026</time><span>Verified repo dataset</span></div>
+      <h3><a href="/compare/california-llc-vs-sole-prop-contractor-bond-cost/">California Contractor LLC ($100k Bond) vs. Sole Proprietor Cost (2027)</a></h3>
+      <p>Exact CSLB startup/renewal fees, $25,000 vs. $125,000 combined surety bonds, and mandatory $1M+ GL rules for LLCs. <a href="/compare/california-llc-vs-sole-prop-contractor-bond-cost/">Read the comparison &rarr;</a></p>
+    </article>
+    <article class="cc-upd-card">
+      <div class="cc-upd-meta"><span class="cc-tag">2027 Comparison</span><time datetime="2026-12-25">December 25, 2026</time><span>Verified repo dataset</span></div>
+      <h3><a href="/compare/electrician-vs-plumber-vs-hvac-vs-roofer-insurance-cost/">Electrician vs. Plumber vs. HVAC vs. Roofer Insurance Cost (2027)</a></h3>
+      <p>Verified 5-trade General Liability ($55–$350/mo) and Workers' Comp (2.2%–26% per $100 payroll) benchmark matrix. <a href="/compare/electrician-vs-plumber-vs-hvac-vs-roofer-insurance-cost/">Read the comparison &rarr;</a></p>
+    </article>
+
     <article class="cc-upd-card" id="state-contractor-license-bond-minimums-renewal-rules">
       <div class="cc-upd-meta"><span class="cc-tag">Primary-source brief</span><time datetime="2026-12-20">December 20, 2026</time><span>Verified against official sources</span></div>
       <h2 id="cbi-brief">State Contractor License Bond Minimums and Renewal Rules: 10-State Benchmark (2026)</h2>
@@ -63,6 +90,7 @@ const jsonLd = [{"@context": "https://schema.org", "@type": "CollectionPage", "n
       <p class="small">Published by Cane Capital LLC. Informational estimates only; confirm current figures with the cited primary sources. <a href="/disclosure/">Affiliate disclosure</a>.</p>
     </article>
 
+
     <article class="cc-upd-card">
       <div class="cc-upd-meta"><span class="cc-tag">Head-to-head comparison</span><time datetime="2026-12-20">December 20, 2026</time></div>
       <h3><a href="/compare/hiscox-vs-thimble/">Hiscox vs. Thimble (2026)</a></h3>
@@ -105,4 +133,27 @@ const jsonLd = [{"@context": "https://schema.org", "@type": "CollectionPage", "n
 .cc-bestfit{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:720px){.cc-bestfit{grid-template-columns:1fr}.cc-upd-card{padding:16px}}
 .cc-cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+</style>
+<script is:inline>
+  (function () {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('confirmed') === '1') {
+        var b = document.getElementById('cc-confirmed-banner');
+        if (b) b.hidden = false;
+      }
+    } catch (e) {}
+  })();
+</script>
+<style is:global>
+.cc-pdf-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;margin:18px 0 8px;padding:18px 20px;border-radius:14px;background:#ecfdf5;border:1px solid #a7f3d0;border-left:4px solid #059669;color:#0f172a;box-sizing:border-box;max-width:100%}
+.cc-pdf-banner[hidden]{display:none}
+.cc-pdf-banner-copy{flex:1 1 240px;min-width:0}
+.cc-pdf-badge{display:inline-block;padding:3px 9px;border-radius:999px;background:#059669;color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+.cc-pdf-banner h2{margin:0 0 6px;font-size:1.15rem;color:#0f172a}
+.cc-pdf-banner p{margin:0;font-size:.92rem;line-height:1.5;color:#334155}
+.cc-pdf-callout{border-left:4px solid #059669}
+.cc-pdf-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:9px;background:#059669;color:#fff!important;font-weight:700;font-size:.92rem;text-decoration:none!important;white-space:nowrap;box-sizing:border-box;max-width:100%}
+.cc-pdf-btn:hover,.cc-pdf-btn:focus-visible{background:#047857;outline:none}
+@media (max-width:520px){.cc-pdf-btn{width:100%;white-space:normal;text-align:center}}
 </style>

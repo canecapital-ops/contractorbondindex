@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import tradesData from '../../../../data/trades.json';
+import HandoffOfferCard from '../../../components/HandoffOfferCard.astro';
+import KitNewsletter from '../../../components/KitNewsletter.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+const canonicalPath = '/compare/electrician-vs-plumber-vs-hvac-vs-roofer-insurance-cost/';
+const faqs = [
+  { q: 'Which construction trade has the highest Workers’ Compensation rate per $100 of payroll?', a: 'Roofing carries the highest Workers’ Compensation benchmark in our dataset at 11.0%–26.0% per $100 of payroll—roughly 4x to 5x the benchmark range for electrical contractors (2.2%–5.5% per $100 of payroll)—due to fall-height severity risk.' },
+  { q: 'What are typical monthly General Liability insurance ranges for electricians, plumbers, HVAC techs, and roofers?', a: 'For a standard $1,000,000 per occurrence / $2,000,000 aggregate policy, benchmark small-contractor ranges are $55–$145/mo for electricians, $65–$175/mo for plumbers, $70–$185/mo for HVAC contractors, $85–$240/mo for general contractors, and $140–$350/mo for roofers.' },
+  { q: 'Does a surety bond replace General Liability insurance?', a: 'No. A contractor license surety bond protects the state and consumers against licensing law violations and must be repaid by the contractor if a claim is paid. Commercial General Liability insurance covers third-party bodily injury and property damage claims.' }
+];
+const jsonLd = [
+  { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://contractorbondindex.com/" }, { "@type": "ListItem", "position": 2, "name": "Updates", "item": "https://contractorbondindex.com/updates/" }, { "@type": "ListItem", "position": 3, "name": "Contractor Insurance Cost by Trade", "item": "https://contractorbondindex.com/compare/electrician-vs-plumber-vs-hvac-vs-roofer-insurance-cost/" }] },
+  { "@context": "https://schema.org", "@type": "WebPage", "name": "Electrician vs. Plumber vs. HVAC vs. Roofer Insurance Cost (2027 Trade Benchmarks)", "url": "https://contractorbondindex.com/compare/electrician-vs-plumber-vs-hvac-vs-roofer-insurance-cost/", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "publisher": { "@type": "Organization", "name": "Cane Capital LLC" } }
+];
+---
+<BaseLayout
+  title="Electrician vs. Plumber vs. HVAC vs. Roofer Insurance Cost (2027)"
+  description="Compare 2027 contractor General Liability ($55–$350/mo) and Workers' Comp (2.2%–26% per $100 payroll) benchmarks across Electrician, Plumber, HVAC, Roofer, and GC trades."
+  canonicalPath={canonicalPath}
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="/updates/">Updates</a> &rsaquo; <span>Contractor Insurance Cost by Trade</span></div>
+      <div class="hero-badge verified-pill">Verified December 2026 &middot; 5-Trade Insurance Matrix</div>
+      <h1>Electrician vs. Plumber vs. HVAC vs. Roofer Insurance Cost (2027)</h1>
+      <p class="lead">Trade risk class drives massive spreads in contractor insurance pricing—from <strong>$55–$145/mo GL</strong> and <strong>2.2%–5.5% Workers&rsquo; Comp</strong> for electricians up to <strong>$140–$350/mo GL</strong> and <strong>11%–26% Workers&rsquo; Comp</strong> for roofers. <a href="/disclosure/">Affiliate disclosure</a>.</p>
+    </div>
+  </section>
+  <div class="container" style="padding: 28px 0 40px;">
+    <section class="card" style="margin-bottom: 24px;">
+      <h2>2027 Contractor Insurance Benchmarks by Trade</h2>
+      <div style="overflow-x:auto; margin-top:12px;">
+        <table class="data-table">
+          <thead><tr><th>Trade</th><th>Risk Tier</th><th>GL Monthly Range ($1M/$2M)</th><th>GL Annual Est.</th><th>Workers&rsquo; Comp / $100 Payroll</th><th>Trade Calculator</th></tr></thead>
+          <tbody>
+            {tradesData.map((t: any) => (
+              <tr>
+                <td><strong>{t.name}</strong></td>
+                <td>{t.riskTier}</td>
+                <td>${t.glMonthlyLow}&ndash;${t.glMonthlyHigh}/mo</td>
+                <td>${(t.glMonthlyLow * 12).toLocaleString('en-US')}&ndash;${(t.glMonthlyHigh * 12).toLocaleString('en-US')}/yr</td>
+                <td><strong>{t.wcRatePer100Low}%&ndash;{t.wcRatePer100High}%</strong></td>
+                <td><a href={`/${t.slug}-insurance-cost-calculator/`}>{t.name} Calculator &rarr;</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.88rem;color:var(--slate-600,#475569);margin-top:12px;">Ranges reflect typical $1,000,000 per occurrence / $2,000,000 aggregate General Liability benchmarks and state NCCI/bureau Workers&rsquo; Comp class spreads for small contracting firms. Actual quotes depend on state, claims history, payroll, and revenue.</p>
+    </section>
+    <HandoffOfferCard placement="compare-trade-insurance" />
+    <section class="card" style="margin: 24px 0;">
+      <h2>Frequently Asked Questions</h2>
+      {faqs.map((f) => (
+        <div style="margin-bottom:14px;">
+          <h3 style="font-size:1.02rem;margin:0 0 4px;">{f.q}</h3>
+          <p style="margin:0;color:var(--slate-600,#475569);">{f.a}</p>
+        </div>
+      ))}
+    </section>
+    <KitNewsletter />
+    <NextSteps currentPath={canonicalPath} />
+  </div>
+</BaseLayout>

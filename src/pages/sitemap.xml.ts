@@ -12,6 +12,8 @@ export const GET: APIRoute = () => {
     ...states.map(s => "/" + s.slug + "-contractor-license-bond-calculator/"),
     ...trades.map(t => "/" + t.slug + "-insurance-cost-calculator/"),
     "/compare/hiscox-vs-thimble-vs-embroker-vs-next/",
+    "/compare/california-llc-vs-sole-prop-contractor-bond-cost/",
+    "/compare/electrician-vs-plumber-vs-hvac-vs-roofer-insurance-cost/",
     "/about/",
     "/disclosure/",
     "/privacy/",

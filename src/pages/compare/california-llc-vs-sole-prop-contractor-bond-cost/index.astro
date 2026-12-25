@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import caData from '../../../../data/states/california.json';
+import HandoffOfferCard from '../../../components/HandoffOfferCard.astro';
+import KitNewsletter from '../../../components/KitNewsletter.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+const canonicalPath = '/compare/california-llc-vs-sole-prop-contractor-bond-cost/';
+const soleInitialTotal = caData.fees.applicationFee + caData.fees.initialLicenseFeeSole;
+const llcInitialTotal = caData.fees.applicationFee + caData.fees.initialLicenseFeeEntity;
+const llcTotalBond = caData.bond.generalAmount + caData.bond.llcExtraBond;
+const faqs = [
+  { q: 'How much extra surety bond does a California contractor LLC require compared to a sole proprietor?', a: 'Every active California CSLB license requires a $25,000 contractor license bond. An LLC contractor license must also carry an additional $100,000 LLC Employee/Worker Bond—bringing total required surety bonds to $125,000.' },
+  { q: 'What are the CSLB licensing and renewal fee differences between a sole proprietor and an LLC?', a: 'CSLB charges a $450 application fee for both. The initial 2-year license fee is $200 for a sole proprietor ($650 combined) versus $350 for an LLC/entity ($800 combined). Active timely 2-year renewal is $450 for a sole proprietor versus $700 for an LLC/entity (C-10 Electrical adds $20).' },
+  { q: 'Is General Liability insurance statutorily required by CSLB for California contractor LLCs?', a: 'Yes. CSLB mandates at least $1,000,000 in commercial general liability insurance for LLCs with up to 5 personnel (scaling up to $5,000,000 for larger personnel counts), whereas CSLB does not statutorily mandate GL for sole proprietors—though commercial GCs and homeowners routinely require $1M/$2M GL by contract.' }
+];
+const jsonLd = [
+  { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqs.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://contractorbondindex.com/" }, { "@type": "ListItem", "position": 2, "name": "Updates", "item": "https://contractorbondindex.com/updates/" }, { "@type": "ListItem", "position": 3, "name": "California LLC vs. Sole Proprietor Contractor Bond Cost", "item": "https://contractorbondindex.com/compare/california-llc-vs-sole-prop-contractor-bond-cost/" }] },
+  { "@context": "https://schema.org", "@type": "WebPage", "name": "California Contractor LLC vs. Sole Proprietor Bond & CSLB Fee Cost (2027)", "url": "https://contractorbondindex.com/compare/california-llc-vs-sole-prop-contractor-bond-cost/", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "publisher": { "@type": "Organization", "name": "Cane Capital LLC" } }
+];
+---
+<BaseLayout
+  title="California Contractor LLC ($100k Bond) vs. Sole Proprietor Cost (2027)"
+  description="Exact CSLB fee, surety bond ($25,000 vs. $125,000 combined), and $1M General Liability statutory differences between a California contractor LLC and sole proprietor."
+  canonicalPath={canonicalPath}
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="/updates/">Updates</a> &rsaquo; <span>California LLC vs. Sole Proprietor Bond Cost</span></div>
+      <div class="hero-badge verified-pill">Verified December 2026 &middot; Official CSLB Schedule</div>
+      <h1>California Contractor LLC vs. Sole Proprietor Bond &amp; License Cost (2027)</h1>
+      <p class="lead">California&rsquo;s Contractors State License Board (CSLB) imposes a <strong>$100,000 LLC Employee/Worker Bond</strong> and mandatory <strong>$1M+ General Liability</strong> on LLC licenses—bringing combined statutory bond coverage to <strong>$125,000</strong> versus <strong>$25,000</strong> for sole proprietors. <a href="/disclosure/">Affiliate disclosure</a>.</p>
+    </div>
+  </section>
+  <div class="container" style="padding: 28px 0 40px;">
+    <section class="card" style="margin-bottom: 24px;">
+      <h2>CSLB Statutory Fee, Bond &amp; Insurance Comparison</h2>
+      <div style="overflow-x:auto; margin-top:12px;">
+        <table class="data-table">
+          <thead><tr><th>Statutory Requirement</th><th>Sole Proprietor (CSLB)</th><th>Contractor LLC (CSLB)</th><th>LLC Difference</th></tr></thead>
+          <tbody>
+            <tr><td><strong>CSLB Application Fee</strong></td><td>${caData.fees.applicationFee}</td><td>${caData.fees.applicationFee}</td><td>$0</td></tr>
+            <tr><td><strong>Initial 2-Year License Fee</strong></td><td>${caData.fees.initialLicenseFeeSole}</td><td>${caData.fees.initialLicenseFeeEntity}</td><td>+${caData.fees.initialLicenseFeeEntity - caData.fees.initialLicenseFeeSole}</td></tr>
+            <tr><td><strong>Combined Startup CSLB Fees</strong></td><td><strong>${soleInitialTotal}</strong></td><td><strong>${llcInitialTotal}</strong></td><td><strong>+${llcInitialTotal - soleInitialTotal}</strong></td></tr>
+            <tr><td><strong>Active Timely 2-Year Renewal</strong></td><td>${caData.fees.renewalFeeSole}</td><td>${caData.fees.renewalFeeEntity}</td><td>+${caData.fees.renewalFeeEntity - caData.fees.renewalFeeSole} / 2 yrs</td></tr>
+            <tr><td><strong>Standard Contractor License Bond</strong></td><td>${caData.bond.generalAmount.toLocaleString('en-US')}</td><td>${caData.bond.generalAmount.toLocaleString('en-US')}</td><td>Same</td></tr>
+            <tr><td><strong>LLC Employee/Worker Extra Bond</strong></td><td>$0 (Not required)</td><td><strong>${caData.bond.llcExtraBond.toLocaleString('en-US')}</strong></td><td><strong>+${caData.bond.llcExtraBond.toLocaleString('en-US')} bond face</strong></td></tr>
+            <tr><td><strong>Total Required Surety Bonds</strong></td><td>${caData.bond.generalAmount.toLocaleString('en-US')}</td><td><strong>${llcTotalBond.toLocaleString('en-US')}</strong></td><td>5&times; bond face amount</td></tr>
+            <tr><td><strong>CSLB Statutory GL Minimum</strong></td><td>Not statutorily mandated by CSLB ($1M/$2M contract norm)</td><td><strong>${caData.insurance.glMinAmount.toLocaleString('en-US')}+ mandatory</strong> (up to $5M by personnel count)</td><td>Mandatory proof on file</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.88rem;color:var(--slate-600,#475569);margin-top:12px;">{caData.fees.extraNotes} {caData.insurance.wcRule} Source: <a href={caData.boardUrl} target="_blank" rel="noopener">{caData.boardName}</a>. <a href="/california-contractor-license-bond-calculator/">Run the interactive California Contractor Bond Calculator &rarr;</a></p>
+    </section>
+    <HandoffOfferCard placement="compare-ca-llc-vs-sole" />
+    <section class="card" style="margin: 24px 0;">
+      <h2>Frequently Asked Questions</h2>
+      {faqs.map((f) => (
+        <div style="margin-bottom:14px;">
+          <h3 style="font-size:1.02rem;margin:0 0 4px;">{f.q}</h3>
+          <p style="margin:0;color:var(--slate-600,#475569);">{f.a}</p>
+        </div>
+      ))}
+    </section>
+    <KitNewsletter />
+    <NextSteps currentPath={canonicalPath} />
+  </div>
+</BaseLayout>
