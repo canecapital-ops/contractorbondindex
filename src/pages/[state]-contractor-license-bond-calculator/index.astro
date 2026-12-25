@@ -7,6 +7,7 @@ import { calculateStateCosts } from "../../lib/calculator";
 import NextSteps from '../../components/NextSteps.astro';
 import QuantumSuretyCTA from '../../components/QuantumSuretyCTA.astro';
 import HandoffOfferCard from '../../components/HandoffOfferCard.astro';
+import KitResultCapture from '../../components/KitResultCapture.astro';
 
 export async function getStaticPaths() {
   const states = getStates();
@@ -177,6 +178,7 @@ const jsonLd = [
         <div class="cb-stack" aria-hidden="true"></div>
         <div class="cb-legend"></div>
         <div class="cb-note">Share of the estimated year-1 budget using the midpoint of each displayed market range. Bond, GL and WC figures are illustrative market estimates; board fees are statutory.</div>
+        <KitResultCapture uid="state" />
       </div>
 
   <script is:inline define:vars={{ cbCfg: {"id": "cbi-state", "type": "stack", "money": true, "totalSuffix": " midpoint", "items": [{"label": "State board fee", "sel": "#out-init-fee", "color": "#0b1f33"}, {"label": "Surety bond premium (est.)", "sel": "#out-bond-prem", "mode": "mid", "color": "#b7791f"}, {"label": "General liability (est.)", "sel": "#out-gl", "mode": "mid", "color": "#e0a93b"}, {"label": "Workers' comp (est.)", "sel": "#out-wc", "mode": "mid", "color": "#64748b"}]} }}>
@@ -270,6 +272,12 @@ const jsonLd = [
               </tr>
             </tbody>
           </table>
+          {state.slug === "washington" && (
+            <div style="margin-top:16px;">
+              <strong style="font-size:0.86rem;color:var(--navy);">Renewing a Washington registration?</strong>
+              <p style="font-size:0.9rem;margin:6px 0 0;">Washington L&amp;I contractor registrations are valid for two years. See the <a href="/washington-contractor-license-renewal/">Washington contractor license renewal guide</a> for L&amp;I's renewal steps, the renewal fee, and a 2027 expiration calendar.</p>
+            </div>
+          )}
         </div>
 
         <div class="card">
@@ -314,6 +322,7 @@ const jsonLd = [
     const elCredit = document.getElementById("sc-credit");
     const elRev = document.getElementById("sc-revenue");
     const elPay = document.getElementById("sc-payroll");
+    if (!elTrade || !elEntity || !elCredit || !elRev || !elPay) return;
 
     const outInitFee = document.getElementById("out-init-fee");
     const outRenewFee = document.getElementById("out-renew-fee");

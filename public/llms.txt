@@ -22,6 +22,7 @@ ContractorBondIndex is operated by Cane Capital LLC. All figures are information
 - [North Carolina Contractor License, Surety Bond & Insurance Cost Calculator (2026) | ContractorBondIndex](https://contractorbondindex.com/north-carolina-contractor-license-bond-calculator/)
 - [Texas Contractor License, Surety Bond & Insurance Cost Calculator (2026) | ContractorBondIndex](https://contractorbondindex.com/texas-contractor-license-bond-calculator/)
 - [Washington Contractor License, Surety Bond & Insurance Cost Calculator (2026) | ContractorBondIndex](https://contractorbondindex.com/washington-contractor-license-bond-calculator/)
+- [Washington Contractor License Renewal 2027: L&I Requirements, Fees & Expiration Calendar | ContractorBondIndex](https://contractorbondindex.com/washington-contractor-license-renewal/)
 - [Michigan Contractor License, Surety Bond & Insurance Cost Calculator (2026) | ContractorBondIndex](https://contractorbondindex.com/michigan-contractor-license-bond-calculator/)
 - [Nevada Contractor License, Surety Bond & Insurance Cost Calculator (2026) | ContractorBondIndex](https://contractorbondindex.com/nevada-contractor-license-bond-calculator/)
 - [Oregon Contractor License, Surety Bond & Insurance Cost Calculator (2026) | ContractorBondIndex](https://contractorbondindex.com/oregon-contractor-license-bond-calculator/)
@@ -36,6 +37,7 @@ ContractorBondIndex is operated by Cane Capital LLC. All figures are information
 
 ## Updates & comparisons (freshness layer)
 - [Updates: primary-source regulatory & pricing briefs](https://contractorbondindex.com/updates/): State Contractor License Bond Minimums & Renewal Rules (2026-12-20)
+- [Hiscox vs. ERGO NEXT (NEXT Insurance) (2026) head-to-head comparison](https://contractorbondindex.com/compare/hiscox-vs-next/)
 - [Hiscox vs. Thimble (2026) head-to-head comparison](https://contractorbondindex.com/compare/hiscox-vs-thimble/)
 - [RSS 2.0 feed](https://contractorbondindex.com/feed.xml)
 

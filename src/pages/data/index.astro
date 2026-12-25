@@ -126,7 +126,7 @@ const datasetLd = {"@context": "https://schema.org", "@type": "Dataset", "name":
   </section>
 <style is:global>
 .od-dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:8px 0 28px}
-.od-card{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px 22px 20px;border-radius:var(--p-radius,14px);background:#fff;border:1px solid var(--p-line,#e3e8ef);box-shadow:var(--p-shadow)}
+.od-card{min-width:0;position:relative;display:flex;flex-direction:column;gap:10px;padding:22px 22px 20px;border-radius:var(--p-radius,14px);background:#fff;border:1px solid var(--p-line,#e3e8ef);box-shadow:var(--p-shadow)}
 .od-card::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 4px 4px 0;background:var(--p-accent)}
 .od-fmt{display:inline-flex;align-self:flex-start;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.08em;background:var(--p-accent-soft);color:var(--p-accent-ink,var(--p-accent))}
 .od-card h3{margin:0;font-size:1.1rem}
@@ -144,11 +144,12 @@ const datasetLd = {"@context": "https://schema.org", "@type": "Dataset", "name":
 .od-table td{padding:10px 12px;border-top:1px solid var(--p-line,#e3e8ef);vertical-align:top}
 .od-table tr:nth-child(even) td{background:#f8fafc}
 .od-src{columns:2;column-gap:28px;padding-left:18px;font-size:.88rem}
-.od-src li{break-inside:avoid;margin:0 0 6px}
+.od-src li{break-inside:avoid;margin:0 0 6px;overflow-wrap:anywhere;word-break:break-word}
+.od-src a{overflow-wrap:anywhere;word-break:break-word}
 .od-embed{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
 .od-code{position:relative;background:linear-gradient(160deg,var(--p-hero1),var(--p-hero2));color:#e2e8f0;border-radius:12px;padding:16px 16px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8rem;line-height:1.55;white-space:pre-wrap;word-break:break-all;border:1px solid rgba(255,255,255,.08)}
 .od-copy{margin-top:10px;cursor:pointer}
-@media (max-width:860px){.od-dl,.od-embed{grid-template-columns:1fr}.od-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.od-src{columns:1}}
+@media (max-width:860px){.od-dl,.od-embed{grid-template-columns:minmax(0,1fr)}.od-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.od-src{columns:1}}
 .od-cite-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:12px 0 28px}
 .od-cite-grid>div{min-width:0}
 .od-cite-label{margin:0 0 6px;font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--p-muted,#475569)}

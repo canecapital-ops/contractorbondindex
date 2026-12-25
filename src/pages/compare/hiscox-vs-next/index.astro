@@ -1,0 +1,85 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { getAffiliates, buildVendorUrl, getStates } from "../../../lib/data";
+import NextSteps from '../../../components/NextSteps.astro';
+import HandoffOfferCard from '../../../components/HandoffOfferCard.astro';
+const affiliates = getAffiliates();
+const v: Record<string, any> = Object.fromEntries(affiliates.vendors.map((x: any) => [x.id, x]));
+const states = getStates();
+const canonicalPath = "/compare/hiscox-vs-next/";
+const faqs = [{"q":"Is Hiscox or ERGO NEXT cheaper for contractor general liability insurance?","a":"Hiscox states general liability insurance starts at $30 per month for small businesses (with sample consultant quotes shown at $29.17/mo or $350/year for $0 deductible). ERGO NEXT states general liability starts at $19 per month for low-risk businesses, and publishes general contractor general liability starting at $73 per month with half of general contractor customers paying $161 or less per month. Actual quotes depend on trade, state, payroll, revenue, limits and claims history."},{"q":"Which carrier offers tools and equipment or workers' compensation add-ons for contractors?","a":"ERGO NEXT offers optional Tools & Equipment (inland marine) coverage starting at $19/month (median $47/month) as an add-on to general liability, plus Workers' Compensation, Contractor's E&O, Commercial Property and Commercial Umbrella, with bundle discounts up to 25%. Hiscox offers general liability, Business Owner's Policies (BOP) and professional liability, and notes that commercial auto and workers' compensation are not covered under a Hiscox general liability policy."},{"q":"How fast can I get a Certificate of Insurance (COI) from Hiscox vs. ERGO NEXT?","a":"Both carriers provide fast digital COIs. Hiscox issues your policy via email with your certificate of insurance included in the welcome documents, and supports Additional Insured endorsements. ERGO NEXT activates coverage immediately after payment (typically about 10 minutes online) and provides unlimited shareable COIs at no extra cost 24/7 via its online portal and iOS/Android mobile app."},{"q":"Do Hiscox or ERGO NEXT issue state contractor license surety bonds?","a":"No. Neither Hiscox nor ERGO NEXT replaces statutory contractor license surety bonds (such as California's $25,000 CSLB bond or Washington's $30,000 general contractor bond). License bonds protect the public and licensing board and must be purchased separately from a licensed surety provider."}];
+const jsonLd = [{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Hiscox or ERGO NEXT cheaper for contractor general liability insurance?","acceptedAnswer":{"@type":"Answer","text":"Hiscox states general liability insurance starts at $30 per month for small businesses (with sample consultant quotes shown at $29.17/mo or $350/year for $0 deductible). ERGO NEXT states general liability starts at $19 per month for low-risk businesses, and publishes general contractor general liability starting at $73 per month with half of general contractor customers paying $161 or less per month. Actual quotes depend on trade, state, payroll, revenue, limits and claims history."}},{"@type":"Question","name":"Which carrier offers tools and equipment or workers' compensation add-ons for contractors?","acceptedAnswer":{"@type":"Answer","text":"ERGO NEXT offers optional Tools & Equipment (inland marine) coverage starting at $19/month (median $47/month) as an add-on to general liability, plus Workers' Compensation, Contractor's E&O, Commercial Property and Commercial Umbrella, with bundle discounts up to 25%. Hiscox offers general liability, Business Owner's Policies (BOP) and professional liability, and notes that commercial auto and workers' compensation are not covered under a Hiscox general liability policy."}},{"@type":"Question","name":"How fast can I get a Certificate of Insurance (COI) from Hiscox vs. ERGO NEXT?","acceptedAnswer":{"@type":"Answer","text":"Both carriers provide fast digital COIs. Hiscox issues your policy via email with your certificate of insurance included in the welcome documents, and supports Additional Insured endorsements. ERGO NEXT activates coverage immediately after payment (typically about 10 minutes online) and provides unlimited shareable COIs at no extra cost 24/7 via its online portal and iOS/Android mobile app."}},{"@type":"Question","name":"Do Hiscox or ERGO NEXT issue state contractor license surety bonds?","acceptedAnswer":{"@type":"Answer","text":"No. Neither Hiscox nor ERGO NEXT replaces statutory contractor license surety bonds (such as California's $25,000 CSLB bond or Washington's $30,000 general contractor bond). License bonds protect the public and licensing board and must be purchased separately from a licensed surety provider."}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://contractorbondindex.com/"},{"@type":"ListItem","position":2,"name":"Updates","item":"https://contractorbondindex.com/updates/"},{"@type":"ListItem","position":3,"name":"Hiscox vs. ERGO NEXT (2026)","item":"https://contractorbondindex.com/compare/hiscox-vs-next/"}]},{"@context":"https://schema.org","@type":"WebPage","name":"Hiscox vs. ERGO NEXT (NEXT Insurance) (2026)","url":"https://contractorbondindex.com/compare/hiscox-vs-next/","dateModified":"2026-12-22","publisher":{"@type":"Organization","name":"Cane Capital LLC"}}];
+---
+<BaseLayout title={"Hiscox vs. ERGO NEXT (NEXT Insurance) (2026): Contractor General Liability, Tools & Equipment, Pricing & COIs | ContractorBondIndex"} description={"Primary-source head-to-head comparison of Hiscox and ERGO NEXT (formerly NEXT Insurance) for contractors: verified starting prices, ERGO NEXT general contractor median costs, tools & equipment add-ons, COI access, and contractor fit. Verified December 22, 2026."} canonicalPath={"/compare/hiscox-vs-next/"} jsonLd={jsonLd}>
+
+  <section class="hero">
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a> &rsaquo; <a href="/compare/hiscox-vs-thimble-vs-embroker-vs-next/">Carrier Comparison</a> &rsaquo; <span>Hiscox vs. ERGO NEXT</span></div>
+      <span class="verified-pill">&#10003; Verified December 22, 2026 &middot; Official Carrier Pages</span>
+      <h1>Hiscox vs. ERGO NEXT (NEXT Insurance): Contractor General Liability Compared</h1>
+      <p class="lead">Published starting prices, ERGO NEXT's general contractor cost benchmarks, Tools &amp; Equipment and Workers' Comp add-ons, COI delivery, and best-fit trade guidance—verified directly from each carrier's official website. <a href="/disclosure/">Affiliate disclosure</a>.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="card table-wrap" style="padding:0;margin-bottom:28px;overflow-x:auto">
+        <table class="data-table">
+          <thead><tr><th>Feature</th><th>Hiscox</th><th>ERGO NEXT (NEXT Insurance)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Published starting price (GL)</strong></td><td>Starts at $30/month (sample consultant policies shown at $29.17/mo / $350/yr, $0 deductible)</td><td>Starts at $19/month for low-risk businesses</td></tr>
+            <tr><td><strong>Published General Contractor GL pricing</strong></td><td>Custom quote by trade, state, payroll and coverage limits</td><td>Starts at $73/month; half of general contractor customers pay $161/month or less</td></tr>
+            <tr><td><strong>Policy terms &amp; billing</strong></td><td>Annual policies; pay annually or monthly (Visa, MasterCard, Amex) with no additional fees</td><td>Pay monthly or annually; buy 100% online in about 10 minutes and cancel anytime</td></tr>
+            <tr><td><strong>GL limits &amp; built-in protections</strong></td><td>Limits up to $2M aggregate; defense costs covered without reducing limit of liability; up to $5,000/person medical expenses; up to $250/day loss of earnings for claim investigation</td><td>Customizable per-occurrence and aggregate limits (including $1M per-occurrence options) plus Commercial Umbrella available</td></tr>
+            <tr><td><strong>Contractor add-ons &amp; bundles</strong></td><td>General Liability, Business Owner's Policy (BOP) and Professional Liability; commercial auto and workers' comp not included under GL</td><td>Optional Tools &amp; Equipment (inland marine), Contractor's E&amp;O, Workers' Compensation, Commercial Property, BOP and Umbrella; up to 25% bundle discounts</td></tr>
+            <tr><td><strong>Certificate of Insurance (COI) &amp; Additional Insured</strong></td><td>Instant COI included in welcome documents via email; Additional Insured endorsements supported on COI</td><td>Coverage effective immediately after payment; unlimited shareable COIs at no extra cost 24/7 online or via iOS/Android app</td></tr>
+            <tr><td><strong>Quote &amp; service channels</strong></td><td>Direct online quotes or licensed phone advisors (1-866-283-7545, 7 days/week); 4.7/5 Feefo rating</td><td>100% online self-service bind (~10 minutes) with 24/7 online account and mobile app claims/policy management</td></tr>
+            <tr><td><strong>Statutory license surety bonds</strong></td><td>Not issued directly by Hiscox; obtain separately from a licensed surety</td><td>Not a statutory contractor license bond; obtain separately from a licensed surety</td></tr>
+            <tr><td><strong>Get a quote</strong></td>
+              <td><a class="btn btn-primary" style="padding:7px 12px;font-size:0.82rem;white-space:nowrap;" href={buildVendorUrl(v.hiscox, "compare_hiscox_vs_next_hiscox", affiliates.subIdParam)} data-partner="hiscox" data-cta-slot="compare-table" data-page="hiscox-vs-next" target="_blank" rel="noopener noreferrer sponsored">Hiscox quote &rarr;</a></td>
+              <td><a class="btn btn-primary" style="padding:7px 12px;font-size:0.82rem;white-space:nowrap;" href={buildVendorUrl(v.next, "compare_hiscox_vs_next_next", affiliates.subIdParam)} data-partner="next" data-cta-slot="compare-table" data-page="hiscox-vs-next" target="_blank" rel="noopener noreferrer sponsored">ERGO NEXT quote &rarr;</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.85rem;color:var(--slate-700);">Primary sources: <a href="https://www.hiscox.com/small-business-insurance/general-liability-insurance" target="_blank" rel="noopener">Hiscox General Liability Insurance</a>, <a href="https://www.nextinsurance.com/general-liability-insurance/" target="_blank" rel="noopener">ERGO NEXT General Liability Insurance</a>, and <a href="https://www.nextinsurance.com/business/general-contractor-insurance/" target="_blank" rel="noopener">ERGO NEXT General Contractor Insurance</a>, verified December 22, 2026. Starting and median prices are published benchmarks, not binding quotes. See also <a href="/compare/hiscox-vs-thimble/">Hiscox vs. Thimble</a> and the <a href="/compare/hiscox-vs-thimble-vs-embroker-vs-next/">four-carrier matrix</a>.</p>
+
+      <h2 class="section-title" style="font-size:1.3rem;margin-top:28px;">ERGO NEXT Published General Contractor Cost Benchmarks</h2>
+      <p>Unlike carriers that publish only a low-risk baseline, ERGO NEXT publishes starting and median monthly prices specifically for general contractors (verified December 22, 2026):</p>
+      <div class="card table-wrap" style="padding:0;margin-bottom:24px;overflow-x:auto">
+        <table class="data-table">
+          <thead><tr><th>Coverage Line (General Contractors)</th><th>Published Starting Price</th><th>Median (Half of Customers Pay or Less)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>General Liability Insurance</strong></td><td>$73/month</td><td>$161/month</td></tr>
+            <tr><td><strong>Tools &amp; Equipment Insurance (Inland Marine)</strong></td><td>$19/month</td><td>$47/month</td></tr>
+            <tr><td><strong>Commercial Property Insurance</strong></td><td>$20/month</td><td>$61/month</td></tr>
+            <tr><td><strong>Business Owner's Policy (BOP)</strong></td><td>$114/month</td><td>$245/month</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title" style="font-size:1.3rem;">Best-fit matrix</h2>
+      <div class="cc-bestfit">
+        <div class="card"><h3 style="margin:0 0 6px;color:var(--navy);">Hiscox may fit if…</h3><ul class="quote-list"><li>You want a direct small-business carrier with monthly billing at no added fees and $0-deductible GL options.</li><li>You value phone access to licensed advisors 7 days a week alongside online quoting.</li><li>Your trade is lower-hazard (handyman, consulting, landscaping, light contracting) and you want GL paired with a BOP or professional liability.</li></ul></div>
+        <div class="card"><h3 style="margin:0 0 6px;color:var(--navy);">ERGO NEXT may fit if…</h3><ul class="quote-list"><li>You are a general contractor or specialty trade needing Tools &amp; Equipment (inland marine), Workers' Compensation, or Contractor's E&amp;O under one roof with up to 25% bundle discounts.</li><li>You frequently send COIs to GCs, property managers, or municipalities and want unlimited 24/7 self-service certificates from a mobile app.</li><li>You want 10-minute online binding with month-to-month cancel-anytime flexibility.</li></ul></div>
+      </div>
+
+      <h2 class="section-title" style="font-size:1.3rem;margin-top:28px;">Check your state's license bond rules</h2>
+      <p>General liability insurance is separate from statutory contractor license surety bonds. Open your state calculator for bond minimums, license fees, and renewal cycles:</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        {states.map((s: any) => <a class="btn btn-secondary" style="padding:6px 12px;font-size:0.84rem;" href={"/" + s.slug + "-contractor-license-bond-calculator/"}>{s.name}</a>)}
+      </div>
+      <p style="margin-top:18px;"><a href="/updates/">Latest regulatory &amp; pricing updates &rarr;</a></p>
+
+      <h2 class="section-title" style="font-size:1.25rem;margin-top:28px;">Hiscox vs. ERGO NEXT FAQs</h2>
+      {faqs.map(f => (<div class="faq-item"><h3>{f.q}</h3><p>{f.a}</p></div>))}
+    </div>
+  </section>
+  <HandoffOfferCard placement="compare_hiscox_next" />
+  <NextSteps />
+
+  <div class="container" style="margin-bottom:8px"><p class="small">Prices and terms verified December 22, 2026 from official carrier pages. Informational only; confirm current underwriting and terms with each carrier.</p></div>
+</BaseLayout>
+<style is:global>
+.cc-bestfit{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.cc-bestfit{grid-template-columns:1fr}}
+</style>

@@ -3,7 +3,7 @@ import { getStates, getTrades } from "../lib/data";
 
 export const GET: APIRoute = () => {
   const site = "https://contractorbondindex.com";
-  const lastmod = "2026-12-20";
+  const lastmod = "2026-12-22";
   const states = getStates();
   const trades = getTrades();
 
@@ -18,8 +18,9 @@ export const GET: APIRoute = () => {
     "/disclosure/",
     "/privacy/",
     "/terms/",
-    "/data/", "/compare/hiscox-vs-thimble/", "/updates/",
+    "/data/", "/compare/hiscox-vs-thimble/", "/compare/hiscox-vs-next/", "/updates/", "/advertise/",
     "/embed/",
+    "/washington-contractor-license-renewal/",
   ];
 
   const xml = [

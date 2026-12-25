@@ -3,10 +3,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import QuoteCards from "../components/QuoteCards.astro";
 import { getStates, getTrades, formatCurrency } from "../lib/data";
 import NextSteps from '../components/NextSteps.astro';
+import KitNewsletter from '../components/KitNewsletter.astro';
 import LatestUpdates from '../components/LatestUpdates.astro';
 import TalkingShort from '../components/TalkingShort.astro';
 import QuantumSuretyCTA from '../components/QuantumSuretyCTA.astro';
 import HandoffOfferCard from '../components/HandoffOfferCard.astro';
+import KitResultCapture from '../components/KitResultCapture.astro';
 
 const states = getStates();
 const trades = getTrades();
@@ -45,6 +47,8 @@ const jsonLd = [
     </div>
   </section>
 
+  <KitNewsletter contained featured />
+
   <LatestUpdates />
 
   <TalkingShort brand="ContractorBondIndex" src="/video/contractorbondindex-talking-short.mp4" poster="/video/contractorbondindex-talking-short-poster.jpg" youtube="https://youtube.com/shorts/KaZ07vL_Lys" heading="See ContractorBondIndex in 26 seconds" blurb="A quick look at how ContractorBondIndex tracks statutory contractor license fees, surety bond amounts and insurance costs by state. Then use the free calculators below." />
@@ -77,7 +81,7 @@ const jsonLd = [
         </div>
       </div>
 
-      <div class="kpi-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px;margin-bottom:0;" id="quick-kpis">
+      <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-top:8px;margin-bottom:0;" id="quick-kpis">
         <div class="kpi-box">
           <div class="kpi-label">State Board Fee</div>
           <div class="kpi-value" id="qk-fee">$650</div>
@@ -99,6 +103,7 @@ const jsonLd = [
           <div class="kpi-note"><a id="quick-trade-link" href="/electrician-insurance-cost-calculator/">Full trade estimator &rarr;</a></div>
         </div>
       </div>
+      <KitResultCapture uid="home" />
     </div>
   </section>
 
