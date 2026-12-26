@@ -1,0 +1,78 @@
+---
+// In-result CTA card (Dec 25, 2026): rendered INSIDE contractor calculator results.
+// Primary = big-ticket bond/insurance quote path (Quantum Surety Texas bond quote on Texas; otherwise the
+// on-page carrier quote cards). Secondary/additive = Handoff AI estimating & proposal software, framed as an
+// add-on workflow tool so it never competes with the bond/insurance checkout. Never gates the calculator.
+import { HANDOFF_AFFILIATE_URL, isHandoffLive } from "../config/affiliates";
+import { QUANTUM_SURETY_URL } from "./QuantumSuretyCTA.astro";
+
+interface Props {
+  kind: "state" | "trade";
+  /** State slug for state calculators. */
+  stateSlug?: string;
+  label: string;
+}
+const { kind, stateSlug, label } = Astro.props;
+const handoff = isHandoffLive() ? HANDOFF_AFFILIATE_URL.trim() : "";
+const isTexas = kind === "state" && stateSlug === "texas";
+const dynamicTexas = kind === "trade";
+---
+<div class="crc" data-result-partner-cta="contractor">
+  <div class="crc-primary">
+    <div class="crc-kicker">Next step &middot; Bond &amp; insurance quotes</div>
+    {(isTexas || dynamicTexas) && (
+      <div class="crc-primary-option" data-crc-texas hidden={dynamicTexas}>
+        <p class="crc-title">Get a Texas bond quote for your {label} work</p>
+        <p class="crc-text">Texas has no statewide general contractor bond, but many Texas cities and project owners require a local bond. Quantum Surety quotes Texas contractor license and city permit bonds online.</p>
+        <a class="btn crc-btn quantum-surety-cta" href={QUANTUM_SURETY_URL} target="_blank" rel="sponsored noopener" data-affiliate="quantum-surety" data-partner="quantum-surety" data-cta-slot="result-primary">Get a Texas Bond Quote &rarr;</a>
+      </div>
+    )}
+    {!isTexas && (
+      <div class="crc-primary-option" data-crc-nontexas>
+        <p class="crc-title">Compare bond &amp; insurance quotes for {label}</p>
+        <p class="crc-text">Use your estimated year-1 budget above to compare surety bond and contractor insurance quotes from the carriers listed on this page.</p>
+        <a class="btn crc-btn" href="#quotes" data-cta-slot="result-primary-quotes">Compare Quote Options &darr;</a>
+      </div>
+    )}
+  </div>
+  {handoff && (
+    <div class="crc-secondary" data-additive-offer="handoff">
+      <p class="crc-secondary-label">Optional add-on &middot; Estimating software</p>
+      <p class="crc-secondary-text">Separate from your bond and insurance: Handoff AI helps contractors build estimates, takeoffs and client proposals faster once coverage is in place.</p>
+      <a class="crc-secondary-link handoff-affiliate-cta" href={handoff} target="_blank" rel="sponsored noopener noreferrer" data-affiliate="handoff" data-cta-slot="result-secondary-additive">Try Handoff AI for estimates &rarr;</a>
+      <p class="crc-disc">Affiliate link: Cane Capital LLC may earn a commission if you sign up through this link, at no extra cost to you. <a href="/disclosure/">Affiliate disclosure</a></p>
+    </div>
+  )}
+</div>
+<style>
+.crc{margin:16px 0 4px;border:1px solid #f1d7a6;border-radius:12px;overflow:hidden;background:#fff}
+.crc-primary{padding:16px 18px;background:linear-gradient(135deg,#fff7e6 0%,#fff 70%);border-left:5px solid #8a5a10}
+.crc-primary-option[hidden]{display:none!important}
+.crc-kicker{font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#7a4f0d}
+.crc-title{margin:6px 0 6px;font-size:1.08rem;font-weight:800;color:#0b1220;line-height:1.3}
+.crc-text{margin:0 0 12px;font-size:.9rem;line-height:1.5;color:#334155}
+.crc-btn{display:inline-flex;align-items:center;justify-content:center;width:100%;max-width:420px;padding:12px 18px;border-radius:10px;background:#8a5a10;color:#fff!important;font-weight:800;font-size:.98rem;text-decoration:none!important;border:0}
+.crc-btn:hover{background:#6f480c}
+.crc-secondary{padding:12px 18px 14px;border-top:1px solid #e2e8f0;background:#f8fafc}
+.crc-secondary-label{margin:0 0 4px;font-size:.76rem;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.05em}
+.crc-secondary-text{margin:0 0 8px;font-size:.86rem;line-height:1.5;color:#334155}
+.crc-secondary-link{display:inline-flex;align-items:center;padding:8px 12px;border-radius:9px;border:1px solid #94a3b8;background:#fff;color:#1e3a5f;font-weight:700;font-size:.86rem;text-decoration:underline;min-height:40px}
+.crc-disc{margin:8px 0 0;font-size:.76rem;line-height:1.45;color:#475569}
+.crc-disc a{color:#475569;text-decoration:underline}
+</style>
+{dynamicTexas && (
+<script is:inline>
+(function(){
+  function sync(){
+    var sel=document.getElementById('tc-state'); if(!sel) return;
+    var opt=sel.options[sel.selectedIndex];
+    var v=((sel.value||'')+' '+(opt?opt.textContent:'')).toLowerCase();
+    var tx=/texas|\btx\b/.test(v);
+    document.querySelectorAll('[data-crc-texas]').forEach(function(el){ el.hidden=!tx; });
+    document.querySelectorAll('[data-crc-nontexas]').forEach(function(el){ el.hidden=tx; });
+  }
+  function start(){ var sel=document.getElementById('tc-state'); if(sel){ sel.addEventListener('change',sync); } sync(); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+})();
+</script>
+)}

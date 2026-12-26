@@ -8,6 +8,7 @@ import NextSteps from '../../components/NextSteps.astro';
 import QuantumSuretyCTA from '../../components/QuantumSuretyCTA.astro';
 import HandoffOfferCard from '../../components/HandoffOfferCard.astro';
 import KitResultCapture from '../../components/KitResultCapture.astro';
+import ResultQuoteCta from '../../components/ResultQuoteCta.astro';
 
 export async function getStaticPaths() {
   const states = getStates();
@@ -178,6 +179,7 @@ const jsonLd = [
         <div class="cb-stack" aria-hidden="true"></div>
         <div class="cb-legend"></div>
         <div class="cb-note">Share of the estimated year-1 budget using the midpoint of each displayed market range. Bond, GL and WC figures are illustrative market estimates; board fees are statutory.</div>
+        <ResultQuoteCta kind="state" stateSlug={state.slug} label={state.name} />
         <KitResultCapture uid="state" />
       </div>
 
