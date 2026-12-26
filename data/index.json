@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0",
+  "name": "ContractorBondIndex",
+  "url": "https://contractorbondindex.com/",
+  "publisher": {
+    "name": "Cane Capital LLC"
+  },
+  "description": "Contractor license, statutory bond and insurance cost benchmarks. Free, ungated, primary-source data with official source URLs and last-verified dates.",
+  "lastVerified": "2026-12-20",
+  "datasets": [
+    {
+      "name": "ContractorBondIndex License, Bond & Insurance Dataset",
+      "recordCount": 83,
+      "dateModified": "2026-12-21",
+      "landingPage": "https://contractorbondindex.com/data/",
+      "endpoints": [
+        {
+          "url": "https://contractorbondindex.com/data/contractor-bond-dataset.json",
+          "format": "application/json"
+        },
+        {
+          "url": "https://contractorbondindex.com/data/contractor-bond-dataset.csv",
+          "format": "text/csv"
+        }
+      ],
+      "license": "Free to cite, quote and reuse with attribution to the site name and a link to its /data/ page. Figures are informational estimates compiled from the cited primary sources; underlying government publications remain subject to their publishers' terms. See the site Terms of Use."
+    }
+  ],
+  "calculators": [
+    "https://contractorbondindex.com/arizona-contractor-license-bond-calculator/",
+    "https://contractorbondindex.com/california-contractor-license-bond-calculator/",
+    "https://contractorbondindex.com/colorado-contractor-license-bond-calculator/",
+    "https://contractorbondindex.com/florida-contractor-license-bond-calculator/",
+    "https://contractorbondindex.com/georgia-contractor-license-bond-calculator/",
+    "https://contractorbondindex.com/illinois-contractor-license-bond-calculator/",
+    "https://contractorbondindex.com/new-york-contractor-license-bond-calculator/",
+    "https://contractorbondindex.com/north-carolina-contractor-license-bond-calculator/",
+    "https://contractorbondindex.com/texas-contractor-license-bond-calculator/",
+    "https://contractorbondindex.com/washington-contractor-license-bond-calculator/",
+    "https://contractorbondindex.com/electrician-insurance-cost-calculator/",
+    "https://contractorbondindex.com/plumber-insurance-cost-calculator/",
+    "https://contractorbondindex.com/hvac-insurance-cost-calculator/",
+    "https://contractorbondindex.com/roofer-insurance-cost-calculator/",
+    "https://contractorbondindex.com/general-contractor-insurance-cost-calculator/",
+    "https://contractorbondindex.com/michigan-contractor-license-bond-calculator/",
+    "https://contractorbondindex.com/nevada-contractor-license-bond-calculator/",
+    "https://contractorbondindex.com/oregon-contractor-license-bond-calculator/"
+  ],
+  "comparisons": [
+    "https://contractorbondindex.com/compare/hiscox-vs-thimble-vs-embroker-vs-next/"
+  ],
+  "discovery": {
+    "sitemap": "https://contractorbondindex.com/sitemap.xml",
+    "robots": "https://contractorbondindex.com/robots.txt",
+    "llmsTxt": "https://contractorbondindex.com/llms.txt",
+    "llmsFullTxt": "https://contractorbondindex.com/llms-full.txt",
+    "dataCatalog": "https://contractorbondindex.com/data/index.json",
+    "agentManifest": "https://contractorbondindex.com/.well-known/agent-manifest.json",
+    "embeddableWidget": "https://contractorbondindex.com/embed/",
+    "manifest": "https://contractorbondindex.com/manifest.webmanifest"
+  },
+  "pages": {
+    "about": "https://contractorbondindex.com/about/",
+    "terms": "https://contractorbondindex.com/terms/",
+    "privacy": "https://contractorbondindex.com/privacy/",
+    "disclosure": "https://contractorbondindex.com/disclosure/"
+  },
+  "usage": "Quote and cite with attribution to ContractorBondIndex and a link. See https://contractorbondindex.com/terms/ for terms, including restrictions on commercial cloning and bulk scraping.",
+  "contact": "https://contractorbondindex.com/about/"
+}
