@@ -1,6 +1,8 @@
 import type { APIRoute } from "astro";
 import { getStates, getTrades } from "../lib/data";
 
+// /embed/ is intentionally excluded: it is noindex,follow (iframe embed widget), and listing it
+// in sitemap.xml triggers Search Console "Submitted URL marked 'noindex'" errors.
 export const GET: APIRoute = () => {
   const site = "https://contractorbondindex.com";
   const lastmod = "2026-12-22";
@@ -19,7 +21,6 @@ export const GET: APIRoute = () => {
     "/privacy/",
     "/terms/",
     "/data/", "/compare/hiscox-vs-thimble/", "/compare/hiscox-vs-next/", "/updates/", "/advertise/",
-    "/embed/",
     "/washington-contractor-license-renewal/",
   ];
 
