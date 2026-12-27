@@ -6,8 +6,15 @@
     <atom:link href="https://contractorbondindex.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Primary-source regulatory and pricing updates, comparisons and open data from ContractorBondIndex, published by Cane Capital LLC.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 22 Dec 2026 02:00:00 -0600</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 02:00:00 -0600</lastBuildDate>
     <copyright>Copyright 2026 Cane Capital LLC. All rights reserved.</copyright>
+    <item>
+      <title>ERGO NEXT (NEXT Insurance) vs. Thimble (2026) comparison</title>
+      <link>https://contractorbondindex.com/compare/next-vs-thimble/</link>
+      <guid isPermaLink="true">https://contractorbondindex.com/compare/next-vs-thimble/</guid>
+      <pubDate>Sun, 27 Dec 2026 02:00:00 -0600</pubDate>
+      <description>Primary-source head-to-head comparison of ERGO NEXT (NEXT Insurance) and Thimble for contractors: published GL prices, ERGO NEXT general contractor cost benchmarks, hourly/daily/job-based vs. annual policy terms, tools &amp; equipment coverage, COI and Additional Insured handling, and best-fit trade guidance.</description>
+    </item>
     <item>
       <title>Hiscox vs. ERGO NEXT (NEXT Insurance) (2026) comparison</title>
       <link>https://contractorbondindex.com/compare/hiscox-vs-next/</link>

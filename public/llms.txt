@@ -37,6 +37,7 @@ ContractorBondIndex is operated by Cane Capital LLC. All figures are information
 
 ## Updates & comparisons (freshness layer)
 - [Updates: primary-source regulatory & pricing briefs](https://contractorbondindex.com/updates/): State Contractor License Bond Minimums & Renewal Rules (2026-12-20)
+- [ERGO NEXT (NEXT Insurance) vs. Thimble (2026) head-to-head comparison](https://contractorbondindex.com/compare/next-vs-thimble/): ERGO NEXT GL from $19/mo for some low-risk businesses, general contractor GL from $73/mo (median $161/mo), annual policies paid monthly or annually, cancel anytime; Thimble GL policies from $17/mo (about $42/mo average), contractor coverage by the hour, day, month or year (verified 2026-12-27)
 - [Hiscox vs. ERGO NEXT (NEXT Insurance) (2026) head-to-head comparison](https://contractorbondindex.com/compare/hiscox-vs-next/)
 - [Hiscox vs. Thimble (2026) head-to-head comparison](https://contractorbondindex.com/compare/hiscox-vs-thimble/)
 - [RSS 2.0 feed](https://contractorbondindex.com/feed.xml)

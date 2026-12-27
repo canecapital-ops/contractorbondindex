@@ -6,6 +6,7 @@ import { getStates, getTrades } from "../lib/data";
 export const GET: APIRoute = () => {
   const site = "https://contractorbondindex.com";
   const lastmod = "2026-12-22";
+  const changed27 = ["/", "/updates/", "/compare/next-vs-thimble/"];
   const states = getStates();
   const trades = getTrades();
 
@@ -20,7 +21,7 @@ export const GET: APIRoute = () => {
     "/disclosure/",
     "/privacy/",
     "/terms/",
-    "/data/", "/compare/hiscox-vs-thimble/", "/compare/hiscox-vs-next/", "/updates/", "/advertise/",
+    "/data/", "/compare/hiscox-vs-thimble/", "/compare/hiscox-vs-next/", "/compare/next-vs-thimble/", "/updates/", "/advertise/",
     "/washington-contractor-license-renewal/",
   ];
 
@@ -30,7 +31,7 @@ export const GET: APIRoute = () => {
     ...paths.map(p => [
       "  <url>",
       "    <loc>" + site + p + "</loc>",
-      "    <lastmod>" + lastmod + "</lastmod>",
+      "    <lastmod>" + (changed27.includes(p) ? "2026-12-27" : lastmod) + "</lastmod>",
       "  </url>",
     ].join("\n")),
     "</urlset>",

@@ -53,6 +53,11 @@ const expectedRoutes = [
   "/compare/hiscox-vs-thimble-vs-embroker-vs-next/",
   "/compare/hiscox-vs-thimble/",
   "/compare/hiscox-vs-next/",
+  "/compare/next-vs-thimble/",
+  "/compare/california-llc-vs-sole-prop-contractor-bond-cost/",
+  "/compare/electrician-vs-plumber-vs-hvac-vs-roofer-insurance-cost/",
+  "/advertise/",
+  "/support/",
   "/washington-contractor-license-renewal/",
   "/about/",
   "/disclosure/",
@@ -87,8 +92,13 @@ for (const route of expectedRoutes) {
   for (const m of hrefMatches) {
     let target = m[1];
     if (target.startsWith("/_astro/") || target === "/sitemap.xml" || target === "/robots.txt" || target === "/data/" || target === "/embed/" || target.startsWith("/data/") || target === "/llms.txt" || target === "/llms-full.txt" || target === "/manifest.webmanifest" || target.startsWith("/icons/") || target === "/favicon.png" || target === "/favicon.svg" || target === "/og-image.png" || target === "/data/index.json" || target === "/feed.xml" || target === "/updates/" || target === "/updates" || target.startsWith("/compare/hiscox-vs-thimble/")) continue; // growth-stack + freshness routes
-    if (!target.endsWith("/")) target += "/";
-    if (!routeSet.has(target)) {
+    // Resolve against the built output on disk (routes, static files such as /fonts/*.woff2 and
+    // /downloads/*.pdf, and directory indexes), so valid links added after the route list was written
+    // are not reported as broken while genuinely missing targets still fail.
+    const rel = decodeURIComponent(target).replace(/^\//, "");
+    const candidates = [path.join(distDir, rel), path.join(distDir, rel, "index.html")];
+    const resolves = candidates.some(c => fs.existsSync(c) && fs.statSync(c).isFile());
+    if (!resolves) {
       fail("Broken internal link on " + route + " -> " + m[1]);
     }
   }
